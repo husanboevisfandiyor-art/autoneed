@@ -354,6 +354,46 @@
     b.innerHTML = `<span class="ihb__dot" aria-hidden="true"></span><span class="ihb__label">${b.innerHTML}</span><span class="ihb__hover" aria-hidden="true"><span>${text}</span>${ARROW}</span>`;
   });
 
+  /* ===== Меню-капсула: стеклянная подсветка едет за курсором,
+     а без курсора стоит на разделе, который сейчас на экране ===== */
+  const nav = $("#nav"), pill = $(".nav__pill", nav), navLinks = $$("a", nav);
+  let hovered = null, current = null;
+
+  function placePill() {
+    const target = hovered || current;
+    navLinks.forEach((a) => a.classList.toggle("is-hot", a === target));
+    nav.classList.toggle("has-pill", !!target);
+    if (!target) return;
+    pill.style.width = target.offsetWidth + "px";
+    pill.style.transform = `translateX(${target.offsetLeft}px)`;
+  }
+  navLinks.forEach((a) => {
+    a.addEventListener("mouseenter", () => { hovered = a; placePill(); });
+    a.addEventListener("focus", () => { hovered = a; placePill(); });
+    a.addEventListener("blur", () => { hovered = null; placePill(); });
+  });
+  nav.addEventListener("mouseleave", () => { hovered = null; placePill(); });
+
+  let spyTick = false;
+  function spy() {
+    const mid = window.innerHeight * 0.45;
+    const found = navLinks.find((a) => {
+      const sec = document.querySelector(a.getAttribute("href"));
+      if (!sec) return false;
+      const r = sec.getBoundingClientRect();
+      return r.top <= mid && r.bottom > mid;
+    }) || null;
+    if (found !== current) { current = found; placePill(); }
+  }
+  window.addEventListener("scroll", () => {
+    if (spyTick) return;
+    spyTick = true;
+    requestAnimationFrame(() => { spy(); spyTick = false; });
+  }, { passive: true });
+  window.addEventListener("resize", placePill);
+  document.fonts && document.fonts.ready.then(placePill);
+  spy();
+
   toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   $("#year").textContent = new Date().getFullYear();
 

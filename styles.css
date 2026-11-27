@@ -89,9 +89,54 @@ svg { display: block; width: 100%; height: 100%; }
 .header__inner { height: 100%; display: flex; align-items: center; gap: 28px; }
 .logo { display: block; height: 38px; aspect-ratio: 1135 / 315; transition: transform .2s; }
 .logo:hover { transform: scale(1.04); }
-.nav { display: flex; gap: 28px; margin-left: auto; font-weight: 600; font-size: 15px; }
-.nav a { opacity: .7; transition: opacity .2s, color .2s; }
-.nav a:hover { opacity: 1; color: var(--green); }
+/* меню-капсула с плавающей стеклянной подсветкой */
+.nav {
+  position: relative; display: flex; align-items: center; gap: 2px; margin-left: auto;
+  padding: 5px; border-radius: 999px; font-weight: 600; font-size: 14.5px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 8px 30px -12px rgba(0,0,0,.5);
+  transition: background .35s, border-color .35s, box-shadow .35s;
+}
+.nav a {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 16px; border-radius: 999px; white-space: nowrap;
+  color: rgba(255,255,255,.62); transition: color .3s;
+}
+.nav a svg {
+  width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .45s cubic-bezier(.3,1.6,.5,1), color .3s;
+}
+.nav a.is-hot { color: var(--white); }
+.nav a.is-hot svg { color: var(--green); transform: scale(1.15) rotate(-8deg); }
+
+.nav__pill {
+  position: absolute; z-index: 0; top: 5px; left: 0; height: 40px; width: 0;
+  border-radius: 999px; opacity: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.25), 0 6px 20px -6px rgba(34,197,94,.55);
+  transition: transform .45s cubic-bezier(.3,1.3,.4,1), width .45s cubic-bezier(.3,1.3,.4,1), opacity .25s;
+}
+/* переливающаяся обводка, как у стекла */
+.nav__pill::before {
+  content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit;
+  background: conic-gradient(from var(--a, 0deg), #22c55e, #b9f6d0, #ffffff, #4ade80, #0ea5e9, #22c55e);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: pillSpin 4s linear infinite;
+}
+@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes pillSpin { to { --a: 360deg; } }
+.nav.has-pill .nav__pill { opacity: 1; }
+
+/* на светлом фоне шапки */
+.header.is-light .nav { background: rgba(10,10,11,.04); border-color: rgba(10,10,11,.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 8px 24px -14px rgba(0,0,0,.25); }
+.header.is-light .nav a { color: #6b6f68; }
+.header.is-light .nav a.is-hot { color: var(--black); }
+.header.is-light .nav a.is-hot svg { color: var(--green-d); }
+@media (max-width: 1180px) { .nav a { padding: 0 12px; gap: 6px; } .nav { font-size: 14px; } }
+.header.is-light .nav__pill { background: var(--white); box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 18px -6px rgba(34,197,94,.45); }
 
 /* ===== 1. HERO ===== */
 .hero { height: 260vh; background: var(--black); color: var(--white); }
