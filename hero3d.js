@@ -7,6 +7,8 @@
    ========================================================= */
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { FontLoader } from "three/addons/loaders/FontLoader.js";
+import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
 
 const stage = document.querySelector(".hero__stage");
 const hero = document.querySelector(".hero");
@@ -238,6 +240,118 @@ if (renderer) {
   ];
   items.forEach((it) => scene.add(it.obj));
 
+  /* ---------- большой масляный фильтр ---------- */
+  function oilFilter() {
+    const g = new THREE.Group();
+    const R = 0.7, H = 1.82, r = 0.12;
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x111311, roughness: 0.26, metalness: 0.55 });
+    const ribMat = new THREE.MeshStandardMaterial({ color: 0x2a2d28, roughness: 0.4, metalness: 0.5 });
+
+    // корпус: скруглённое дно, прямые стенки, лёгкий бортик сверху
+    const prof = [new THREE.Vector2(0, -H / 2)];
+    for (let i = 0; i <= 10; i++) { const a = -Math.PI / 2 + (i / 10) * (Math.PI / 2); prof.push(new THREE.Vector2(R - r + Math.cos(a) * r, -H / 2 + r + Math.sin(a) * r)); }
+    prof.push(new THREE.Vector2(R, H / 2 - 0.06), new THREE.Vector2(R - 0.02, H / 2), new THREE.Vector2(0, H / 2));
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 72), bodyMat));
+
+    // рифление для ключа внизу
+    const rib = new THREE.BoxGeometry(0.06, 0.3, 0.035);
+    for (let i = 0; i < 40; i++) {
+      const a = (i / 40) * Math.PI * 2;
+      const m = new THREE.Mesh(rib, ribMat);
+      m.position.set(Math.sin(a) * (R + 0.006), -H / 2 + 0.36, Math.cos(a) * (R + 0.006));
+      m.rotation.y = a;
+      g.add(m);
+    }
+
+    // зелёная лента с надписью
+    const lbl = labelTexture(1024, 200, (x, w, h) => {
+      const gr = x.createLinearGradient(0, 0, w, 0);
+      gr.addColorStop(0, "#15803d"); gr.addColorStop(0.5, "#4ade80"); gr.addColorStop(1, "#15803d");
+      x.fillStyle = gr; x.fillRect(0, 0, w, h);
+      x.fillStyle = "rgba(0,0,0,.35)"; x.fillRect(0, 0, w, 6); x.fillRect(0, h - 6, w, 6);
+      x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#0a0a0b";
+      x.font = FONT.replace("{s}", 74); x.fillText("AUTONEED", w / 2, h / 2 - 12);
+      x.font = FONT.replace("{s}", 26); x.fillStyle = "rgba(0,0,0,.6)"; x.fillText("OIL FILTER", w / 2, h / 2 + 52);
+    });
+    lbl.wrapS = THREE.RepeatWrapping;
+    const band = new THREE.Mesh(
+      new THREE.CylinderGeometry(R + 0.008, R + 0.008, 0.5, 72, 1, true, Math.PI, Math.PI * 2),
+      new THREE.MeshStandardMaterial({ map: lbl, roughness: 0.35, metalness: 0.15, emissive: 0x0b4d22, emissiveIntensity: 0.2 })
+    );
+    band.position.y = 0.08;
+    g.add(band);
+    for (const y of [0.33, -0.17]) {
+      const e = new THREE.Mesh(new THREE.TorusGeometry(R + 0.008, 0.012, 8, 72), bodyMat);
+      e.rotation.x = Math.PI / 2; e.position.y = y; g.add(e);
+    }
+
+    // верхняя крышка: завальцовка, пластина, резиновое кольцо, 8 отверстий, резьба
+    const top = H / 2;
+    const seam = new THREE.Mesh(new THREE.TorusGeometry(R - 0.03, 0.045, 12, 72), M.steel);
+    seam.rotation.x = Math.PI / 2; seam.position.y = top; g.add(seam);
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.06, R - 0.06, 0.05, 72), M.steel);
+    plate.position.y = top + 0.005; g.add(plate);
+    const gasket = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.055, 14, 72), M.rubber);
+    gasket.rotation.x = Math.PI / 2; gasket.position.y = top + 0.045; g.add(gasket);
+    const inner = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, 0.06, 64), M.steel);
+    inner.position.y = top + 0.03; g.add(inner);
+    const holeMat = new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.9 });
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.02, 20), holeMat);
+      hole.position.set(Math.cos(a) * 0.3, top + 0.055, Math.sin(a) * 0.3); g.add(hole);
+    }
+    const boss = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.16, 0.1, 40), M.steel);
+    boss.position.y = top + 0.07; g.add(boss);
+    const bore = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.02, 32), holeMat);
+    bore.position.y = top + 0.121; g.add(bore);
+    for (let k = 0; k < 3; k++) {
+      const th = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.012, 6, 32), M.steel);
+      th.rotation.x = Math.PI / 2; th.position.y = top + 0.11 - k * 0.025; g.add(th);
+    }
+    return g;
+  }
+
+  // делаем материалы копиями, чтобы плавно проявлять модель, не трогая остальные
+  function fadeable(group) {
+    const mats = [];
+    group.traverse((o) => {
+      if (!o.isMesh && !o.isLineSegments) return;
+      o.material = o.material.clone();
+      o.material.transparent = true;
+      o.material.userData.base = o.material.opacity;
+      mats.push(o.material);
+    });
+    return (a) => mats.forEach((m) => { m.opacity = m.userData.base * a; m.visible = a > 0.01; });
+  }
+
+  const oil = oilFilter();
+  const oilFade = fadeable(oil);
+  scene.add(oil);
+  stage.classList.add("has-3d-oil");
+
+  /* ---------- объёмные буквы AUTO / NEED сзади ---------- */
+  const words = [];
+  new FontLoader().loadAsync("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json").then((font) => {
+    const make = (text, edgeColor, edgeOpacity, side) => {
+      const geo = new TextGeometry(text, { font, size: 1, depth: 0.28, curveSegments: 6, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.015, bevelSegments: 2 });
+      geo.computeBoundingBox();
+      const b = geo.boundingBox;
+      // точка привязки: AUTO — правый край, NEED — левый край, по высоте — центр
+      geo.translate(side < 0 ? -b.max.x : -b.min.x, -(b.min.y + b.max.y) / 2, -0.14);
+      const width = b.max.x - b.min.x;
+      const fill = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x0c1a10, roughness: 0.25, metalness: 0.7, opacity: 0.55 }));
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: edgeColor, opacity: edgeOpacity }));
+      const grp = new THREE.Group();
+      grp.add(fill, edges);
+      scene.add(grp);
+      return { grp, width, side, fade: fadeable(grp) };
+    };
+    words.push(make("AUTO", 0xffffff, 0.45, -1), make("NEED", 0x22c55e, 0.85, 1));
+    stage.classList.add("has-3d-words");
+    if (!running) render(performance.now());
+  }).catch(() => { /* шрифт не загрузился — остаются обычные контурные буквы */ });
+
   /* ---------- размер ---------- */
   let W = 1, H = 1, viewW = 1, viewH = 1;
   function resize() {
@@ -293,7 +407,33 @@ if (renderer) {
       }
     });
 
-    renderer.domElement.style.opacity = String(Math.max(0, 1 - p * 0.6));
+
+    // большой масляный фильтр (проявляется после логотипа, растёт и поворачивается)
+    const appear = Math.min(1, Math.max(0, (p - 0.1) * 6));
+    const basePx = mobile ? 0.58 * W : Math.min(340, Math.max(200, 0.3 * vmin));
+    oil.scale.setScalar(((basePx * (0.7 + 0.6 * p)) / W) * viewW / 2.0);
+    const bobPx = reduced ? 0 : Math.sin(t * 1.25) * 6;
+    const yPx = (mobile ? 0.13 * H : 0.1 * H) + p * 0.06 * H + bobPx;
+    oil.position.set(mouse.x * 0.2, (yPx / H) * viewH, 0);
+    oil.rotation.set(0.55 + mouse.y * 0.15, (reduced ? 0 : t * 0.35) + p * 2.2 + mouse.x * 0.3, p * 0.49);
+    oilFade(appear);
+
+    // объёмные буквы AUTO / NEED: разъезжаются в стороны при прокрутке
+    if (words.length) {
+      const fs = mobile ? 0.3 * W : Math.min(340, Math.max(90, 0.22 * W));
+      const zW = -2.5;
+      const upp = (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.position.z - zW)) / H;
+      const a = Math.min(1, Math.max(0, (p - 0.08) * 6));
+      words.forEach((w) => {
+        const s = fs * upp;
+        w.grp.scale.setScalar(s);
+        const ww = w.width * s, shift = p * 0.6 * W * upp;
+        const x = w.side < 0 ? 0.08 * ww - shift : -0.08 * ww + shift;
+        w.grp.position.set(x + mouse.x * 0.3, -mouse.y * 0.15, zW);
+        w.grp.rotation.set(mouse.y * 0.08, -w.side * 0.28 + mouse.x * 0.12, 0);
+        w.fade(a);
+      });
+    }
     renderer.render(scene, camera);
   }
 

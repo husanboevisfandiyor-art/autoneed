@@ -52,6 +52,7 @@ svg { display: block; width: 100%; height: 100%; }
 .hero3d { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; display: block; animation: fadeIn3d .8s ease both; }
 @keyframes fadeIn3d { from { opacity: 0; } }
 .has-3d .hero__float { display: none; }
+.has-3d-oil .hero__filter, .has-3d-words .hero__word { visibility: hidden; }
 
 /* ===== Velaris — живой WebGL-фон ===== */
 .velaris { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; opacity: .8; }
