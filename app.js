@@ -344,6 +344,16 @@
   /* ===== Ссылки ===== */
   $$(".js-tg").forEach((a) => (a.href = CONFIG.telegram));
   $$(".js-phone").forEach((a) => { a.href = "tel:" + CONFIG.phone; a.textContent = CONFIG.phoneLabel; });
+
+  /* ===== Кнопки с анимацией при наведении =====
+     Текст уезжает вправо, точка разрастается и заливает кнопку,
+     а слева въезжает тот же текст со стрелкой. */
+  const ARROW = '<svg class="ihb__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+  $$(".ihb").forEach((b) => {
+    const text = b.textContent.trim();
+    b.innerHTML = `<span class="ihb__dot" aria-hidden="true"></span><span class="ihb__label">${b.innerHTML}</span><span class="ihb__hover" aria-hidden="true"><span>${text}</span>${ARROW}</span>`;
+  });
+
   toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   $("#year").textContent = new Date().getFullYear();
 
