@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoNeed — автомобильные фильтры</title>
+  <meta name="description" content="Масляные, воздушные, салонные, топливные фильтры и фильтры трансмиссии AUTONEED." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo" data-svg="wordmark" aria-label="AutoNeed"></a>
+      <nav class="nav">
+        <a href="#how">Как работает</a>
+        <a href="#types">Фильтры</a>
+        <a href="#why">Почему мы</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <a class="btn btn--accent btn--sm js-tg" href="#" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.1-7.4c.9-.3 1.7.2 1.4 1.8z"/></svg><span>Telegram</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== 1. HERO (pinned, scroll-driven) ===== -->
+    <section class="hero" data-scroll>
+      <div class="sticky hero__stage">
+        <div class="hero__grid"></div>
+        <div class="hero__glow"></div>
+
+        <div class="hero__word hero__word--l">AUTO</div>
+        <div class="hero__word hero__word--r">NEED</div>
+
+        <div class="hero__float hero__float--a" data-svg="air"></div>
+        <div class="hero__float hero__float--b" data-svg="fuel"></div>
+        <div class="hero__float hero__float--c" data-svg="cabin"></div>
+
+        <div class="hero__logo" data-svg="logo"></div>
+        <div class="hero__filter" data-svg="oil"></div>
+
+        <div class="hero__copy">
+          <span class="badge"><i></i>Работаем с 09:00 до 21:00</span>
+          <h1>Чистое масло.<br /><span class="accent">Чистый воздух.</span><br />Долгая жизнь мотора.</h1>
+        </div>
+
+        <div class="hero__hint">
+          <span class="mouse"><span></span></span>
+          Листайте вниз
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. Statement (words light up) ===== -->
+    <section class="statement" data-scroll>
+      <div class="sticky statement__stage">
+        <div class="container">
+          <span class="eyebrow">01 — Зачем нужен фильтр</span>
+          <p class="statement__text" id="statement">Фильтр — самая маленькая деталь под капотом, которая защищает самое дорогое в машине: двигатель. Пыль, песок и металлическая стружка остаются в фильтре, а мотор получает только чистое.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. How it works (pinned + canvas) ===== -->
+    <section class="how" id="how" data-scroll>
+      <div class="sticky how__stage">
+        <div class="container how__inner">
+          <div class="how__visual">
+            <canvas id="flow"></canvas>
+            <div class="how__labels">
+              <span>Грязное</span>
+              <span class="accent">Чистое</span>
+            </div>
+          </div>
+          <div class="how__steps">
+            <span class="eyebrow">02 — Как это работает</span>
+            <div class="step is-active" data-step="0">
+              <b>01</b>
+              <h3>Поток с грязью</h3>
+              <p>В масло, воздух и топливо постоянно попадают пыль, сажа и мелкие частицы металла.</p>
+            </div>
+            <div class="step" data-step="1">
+              <b>02</b>
+              <h3>Фильтрующий слой</h3>
+              <p>Гофрированная бумага и синтетика задерживают частицы размером в десятки микрон.</p>
+            </div>
+            <div class="step" data-step="2">
+              <b>03</b>
+              <h3>Мотор дышит чисто</h3>
+              <p>Дальше проходит только чистый поток — меньше износа, ровная работа и экономия топлива.</p>
+            </div>
+            <div class="how__bar"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. Horizontal gallery ===== -->
+    <section class="types" id="types" data-scroll>
+      <div class="sticky types__stage">
+        <div class="types__head container">
+          <span class="eyebrow">03 — Ассортимент</span>
+          <h2>Пять видов фильтров.<br /><span class="muted">Для легковых и грузовых.</span></h2>
+        </div>
+        <div class="track" id="track">
+          <article class="tcard">
+            <div class="tcard__img" data-svg="oil"></div>
+            <div class="tcard__body">
+              <span class="tcard__n">01</span>
+              <h3>Масляные фильтры</h3>
+              <p>Очищают моторное масло от продуктов износа и сажи. Меняются вместе с маслом.</p>
+            </div>
+          </article>
+          <article class="tcard tcard--dark">
+            <div class="tcard__img" data-svg="air"></div>
+            <div class="tcard__body">
+              <span class="tcard__n">02</span>
+              <h3>Воздушные фильтры</h3>
+              <p>Не пускают пыль и песок в цилиндры. Особенно важны на пыльных дорогах.</p>
+            </div>
+          </article>
+          <article class="tcard">
+            <div class="tcard__img" data-svg="cabin"></div>
+            <div class="tcard__body">
+              <span class="tcard__n">03</span>
+              <h3>Салонные фильтры</h3>
+              <p>Чистый воздух в салоне: задерживают пыль, пыльцу и запахи с дороги.</p>
+            </div>
+          </article>
+          <article class="tcard tcard--dark">
+            <div class="tcard__img" data-svg="fuel"></div>
+            <div class="tcard__body">
+              <span class="tcard__n">04</span>
+              <h3>Топливные фильтры</h3>
+              <p>Защищают форсунки и насос от грязи и воды в топливе.</p>
+            </div>
+          </article>
+          <article class="tcard tcard--green">
+            <div class="tcard__img" data-svg="trans"></div>
+            <div class="tcard__body">
+              <span class="tcard__n">05</span>
+              <h3>Фильтры трансмиссии</h3>
+              <p>Продлевают жизнь АКПП: держат масло коробки чистым.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. Brands marquee ===== -->
+    <section class="brands" data-scroll>
+      <p class="brands__title container">Подбираем для популярных марок</p>
+      <div class="marquee marquee--a"><div class="marquee__row" id="rowA"></div></div>
+      <div class="marquee marquee--b"><div class="marquee__row" id="rowB"></div></div>
+    </section>
+
+    <!-- ===== 6. Why us ===== -->
+    <section class="why" id="why">
+      <div class="container">
+        <span class="eyebrow reveal">04 — Почему AutoNeed</span>
+        <h2 class="reveal">Быстро, выгодно<br />и <span class="accent">без лишних вопросов</span></h2>
+        <div class="why__grid">
+          <div class="why__card reveal">
+            <div class="why__num"><span data-count="1">0</span><small>день</small></div>
+            <h3>Доставка в течение дня</h3>
+            <p>Заказали утром — фильтр у вас уже вечером.</p>
+          </div>
+          <div class="why__card why__card--dark reveal">
+            <div class="why__num"><span data-count="1">0</span><small>млн сум</small></div>
+            <h3>Бесплатная доставка</h3>
+            <p>При заказе от 1 миллиона сум доставка за наш счёт.</p>
+          </div>
+          <div class="why__card why__card--green reveal">
+            <div class="why__num">−<span data-count="5">0</span><small>%</small></div>
+            <h3>Скидка за самовывоз</h3>
+            <p>Заберите заказ сами и сэкономьте 5%.</p>
+          </div>
+          <div class="why__card reveal">
+            <div class="why__num"><span data-count="12">0</span><small>часов</small></div>
+            <h3>Работаем каждый день</h3>
+            <p>С 09:00 до 21:00 — на связи и в будни, и в выходные.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. CTA ===== -->
+    <section class="cta" id="contact" data-scroll>
+      <div class="cta__ring" data-svg="logo"></div>
+      <div class="container cta__inner">
+        <h2 class="reveal">Не знаете,<br />что подойдёт?</h2>
+        <p class="reveal">Пришлите VIN или модель авто — менеджер подберёт фильтр за пару минут.</p>
+        <div class="cta__btns reveal">
+          <a class="btn btn--accent btn--lg js-tg" href="#" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.1-7.4c.9-.3 1.7.2 1.4 1.8z"/></svg>Перейти в Telegram</a>
+          <a class="btn btn--line btn--lg js-phone" href="#">+998 00 000 00 00</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__logo" data-svg="wordmark"></span>
+      <span>© <span id="year"></span> AutoNeed</span>
+      <span>Автомобильные фильтры AUTONEED</span>
+    </div>
+  </footer>
+
+  <button class="totop" id="toTop" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>

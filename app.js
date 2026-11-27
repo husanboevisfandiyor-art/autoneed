@@ -1,0 +1,356 @@
+(() => {
+  "use strict";
+
+  /* ===== Контакты — поменяйте на свои ===== */
+  const CONFIG = {
+    telegram: "https://t.me/autoneed_app",      // ссылка на Telegram-бота, например https://t.me/autoneed_bot
+    phone: "+998000000000",
+    phoneLabel: "+998 00 000 00 00",
+  };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  let uid = 0;
+
+  /* =========================================================
+     Иллюстрации фильтров (SVG)
+     ========================================================= */
+  /* Логотип AutoNeed: AUT + колесо + NEED, силуэт машины, круг.
+     Зелёные части — фирменный акцент, NEED — currentColor (белый на тёмном, чёрный на светлом). */
+  const G = "#22c55e";
+  const logoWheel = (cx, cy) => {
+    const spokes = Array.from({ length: 7 }, (_, k) => {
+      const a = (k / 7) * Math.PI * 2 - Math.PI / 2;
+      const c = Math.cos(a), s = Math.sin(a);
+      return `<path d="M${cx + c * 17} ${cy + s * 17} L${cx + c * 44} ${cy + s * 44}" stroke="${G}" stroke-width="11" stroke-linecap="round"/>`;
+    }).join("");
+    return `<circle cx="${cx}" cy="${cy}" r="62" fill="none" stroke="${G}" stroke-width="13"/>
+      <circle cx="${cx}" cy="${cy}" r="47" fill="none" stroke="${G}" stroke-width="4"/>
+      ${spokes}<circle cx="${cx}" cy="${cy}" r="10" fill="${G}"/>`;
+  };
+  const logoCar = `
+    <path d="M163 551 C250 505 350 488 470 486 C560 440 650 420 735 420 C830 421 905 446 968 472 C1050 481 1112 505 1133 551 C1100 515 1040 498 965 488 C900 470 820 440 735 438 C660 438 580 455 497 487 L690 500 C560 506 470 505 400 503 C300 505 230 520 163 551 Z" fill="${G}"/>
+    <path d="M678 551 C740 510 820 482 882 470 C810 480 740 505 678 551 Z" fill="${G}"/>`;
+  const logoWord = (id) => `
+    <g transform="translate(0 705) skewX(-12) translate(0 -705)" font-family="Manrope, Arial Black, sans-serif" font-weight="800" font-size="178">
+      <text x="88" y="705" textLength="385" lengthAdjust="spacingAndGlyphs" fill="${G}">AUT</text>
+      <text x="676" y="705" textLength="515" lengthAdjust="spacingAndGlyphs" fill="currentColor">NEED</text>
+    </g>
+    ${logoWheel(592, 640)}`;
+
+  const SVG = {
+    // полный логотип с кругом
+    logo: () => `<svg viewBox="60 170 1140 850" fill="none" role="img" aria-label="AutoNeed">
+      <path d="M220 476 A405 405 0 0 1 1026 458" stroke="${G}" stroke-width="11" stroke-linecap="round"/>
+      <path d="M230 746 A405 405 0 0 0 1024 746" stroke="${G}" stroke-width="11" stroke-linecap="round"/>
+      ${logoCar}${logoWord()}</svg>`,
+    // компактный: машина + надпись (для шапки и подвала)
+    wordmark: () => `<svg viewBox="70 405 1135 315" fill="none" role="img" aria-label="AutoNeed">${logoCar}${logoWord()}</svg>`,
+
+    mark: () => `<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="currentColor"/><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 3v7M20 30v7M3 20h7M30 20h7"/></g></svg>`,
+
+    oil: () => {
+      const i = ++uid;
+      const holes = Array.from({ length: 8 }, (_, k) => {
+        const a = (k / 8) * Math.PI * 2;
+        return `<ellipse cx="${100 + Math.cos(a) * 33}" cy="${40 + Math.sin(a) * 8.5}" rx="4.6" ry="1.7" fill="#0b0b0b"/>`;
+      }).join("");
+      const ribs = Array.from({ length: 13 }, (_, k) => {
+        const x = 36 + k * 10.6;
+        return `<path d="M${x} 196 V226" stroke="rgba(255,255,255,${k % 2 ? .05 : .1})" stroke-width="3"/>`;
+      }).join("");
+      return `<svg viewBox="0 0 200 260">
+        <defs>
+          <linearGradient id="ob${i}" x1="0" x2="1">
+            <stop offset="0" stop-color="#050505"/><stop offset=".22" stop-color="#2f322e"/>
+            <stop offset=".38" stop-color="#55594f"/><stop offset=".55" stop-color="#1b1c1a"/>
+            <stop offset="1" stop-color="#050505"/></linearGradient>
+          <linearGradient id="og${i}" x1="0" x2="1">
+            <stop offset="0" stop-color="#0d7a36"/><stop offset=".3" stop-color="#3fe07c"/>
+            <stop offset=".45" stop-color="#9af5bb"/><stop offset=".6" stop-color="#22c55e"/>
+            <stop offset="1" stop-color="#0b6b2f"/></linearGradient>
+          <linearGradient id="om${i}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f2f3f0"/><stop offset=".5" stop-color="#9ea39a"/><stop offset="1" stop-color="#d9dcd5"/></linearGradient>
+          <radialGradient id="os${i}"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="100" cy="246" rx="82" ry="12" fill="url(#os${i})"/>
+        <path d="M30 40 V228 A70 16 0 0 0 170 228 V40 Z" fill="url(#ob${i})"/>
+        ${ribs}
+        <rect x="30" y="118" width="140" height="44" fill="url(#og${i})"/>
+        <path d="M30 118 h140 M30 162 h140" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>
+        <text x="100" y="146" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="17" letter-spacing="2" fill="#0a0a0b">AUTONEED</text>
+        <path d="M44 60 V210" stroke="rgba(255,255,255,.18)" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="100" cy="40" rx="70" ry="16" fill="url(#om${i})"/>
+        <ellipse cx="100" cy="40" rx="58" ry="12.6" fill="none" stroke="#1d1f1c" stroke-width="5"/>
+        <ellipse cx="100" cy="40" rx="45" ry="10" fill="#c7cbc2"/>
+        ${holes}
+        <ellipse cx="100" cy="40" rx="17" ry="4.6" fill="#7f857a"/>
+        <ellipse cx="100" cy="40.6" rx="11" ry="3" fill="#0b0b0b"/>
+      </svg>`;
+    },
+
+    air: (dark = false) => {
+      const i = ++uid;
+      const n = 16, w = 200 / n;
+      const pleats = Array.from({ length: n }, (_, k) =>
+        `<rect x="${30 + k * w}" y="34" width="${w / 2}" height="132" fill="url(#ap${i}a)"/><rect x="${30 + k * w + w / 2}" y="34" width="${w / 2}" height="132" fill="url(#ap${i}b)"/>`
+      ).join("");
+      const [l1, l2, d1, d2] = dark ? ["#4a4d47", "#383a35", "#20221f", "#151614"] : ["#fbfbf6", "#ecebdf", "#cfd1c4", "#b7baab"];
+      return `<svg viewBox="0 0 260 200">
+        <defs>
+          <linearGradient id="ap${i}a" y2="1" x2="0"><stop offset="0" stop-color="${l1}"/><stop offset="1" stop-color="${l2}"/></linearGradient>
+          <linearGradient id="ap${i}b" y2="1" x2="0"><stop offset="0" stop-color="${d1}"/><stop offset="1" stop-color="${d2}"/></linearGradient>
+          <linearGradient id="af${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2d28"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>
+          <radialGradient id="as${i}"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="130" cy="188" rx="120" ry="10" fill="url(#as${i})"/>
+        <rect x="14" y="18" width="232" height="164" rx="16" fill="url(#af${i})"/>
+        <rect x="14" y="18" width="232" height="164" rx="16" fill="none" stroke="#22c55e" stroke-width="5"/>
+        ${pleats}
+        <rect x="30" y="34" width="200" height="132" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
+        <rect x="30" y="34" width="200" height="30" fill="rgba(255,255,255,.12)"/>
+        <rect x="96" y="172" width="68" height="8" rx="4" fill="#22c55e"/>
+      </svg>`;
+    },
+
+    cabin: () => SVG.air(true),
+
+    fuel: () => {
+      const i = ++uid;
+      return `<svg viewBox="0 0 200 260">
+        <defs>
+          <linearGradient id="fb${i}" x1="0" x2="1">
+            <stop offset="0" stop-color="#7c8278"/><stop offset=".25" stop-color="#f3f4f1"/>
+            <stop offset=".45" stop-color="#c3c7bf"/><stop offset=".75" stop-color="#5b6058"/><stop offset="1" stop-color="#2c2f2a"/></linearGradient>
+          <linearGradient id="fn${i}" x1="0" x2="1"><stop offset="0" stop-color="#111"/><stop offset=".4" stop-color="#4a4d47"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>
+          <radialGradient id="fs${i}"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="100" cy="248" rx="60" ry="9" fill="url(#fs${i})"/>
+        <rect x="90" y="6" width="20" height="34" rx="4" fill="url(#fn${i})"/>
+        <rect x="86" y="14" width="28" height="5" rx="2" fill="#22c55e"/>
+        <rect x="90" y="214" width="20" height="30" rx="4" fill="url(#fn${i})"/>
+        <rect x="86" y="230" width="28" height="5" rx="2" fill="#22c55e"/>
+        <path d="M54 46 Q54 34 70 34 H130 Q146 34 146 46 V206 Q146 218 130 218 H70 Q54 218 54 206 Z" fill="url(#fb${i})"/>
+        <rect x="54" y="92" width="92" height="66" fill="#0a0a0b"/>
+        <path d="M86 106 v24 M86 106 l-7 9 M86 106 l7 9" stroke="#22c55e" stroke-width="4" stroke-linecap="round" fill="none" transform="rotate(180 86 120)"/>
+        <text x="122" y="129" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="13" fill="#fff">AN</text>
+        <path d="M54 60 H146 M54 196 H146" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
+      </svg>`;
+    },
+
+    trans: () => {
+      const i = ++uid;
+      const mesh = Array.from({ length: 14 }, (_, k) => `<path d="M${46 + k * 13} 74 L${34 + k * 13} 148" stroke="rgba(255,255,255,.07)" stroke-width="2"/>`).join("");
+      return `<svg viewBox="0 0 260 200">
+        <defs>
+          <linearGradient id="tb${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f38"/><stop offset=".5" stop-color="#151614"/><stop offset="1" stop-color="#050505"/></linearGradient>
+          <linearGradient id="tt${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5f56"/><stop offset="1" stop-color="#1c1d1b"/></linearGradient>
+          <radialGradient id="ts${i}"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="130" cy="184" rx="118" ry="11" fill="url(#ts${i})"/>
+        <path d="M30 70 L230 60 L244 150 L18 162 Z" fill="url(#tb${i})"/>
+        <path d="M30 70 L230 60 L232 76 L28 86 Z" fill="#22c55e"/>
+        ${mesh}
+        <path d="M18 162 L244 150 L244 160 L18 172 Z" fill="#050505"/>
+        <ellipse cx="170" cy="40" rx="22" ry="9" fill="url(#tt${i})"/>
+        <rect x="148" y="40" width="44" height="30" fill="url(#tt${i})"/>
+        <ellipse cx="170" cy="40" rx="22" ry="9" fill="#22c55e"/>
+        <ellipse cx="170" cy="40" rx="14" ry="5.5" fill="#0a0a0b"/>
+      </svg>`;
+    },
+  };
+  $$("[data-svg]").forEach((el) => (el.innerHTML = SVG[el.dataset.svg]()));
+
+  /* =========================================================
+     Текст, загорающийся по словам
+     ========================================================= */
+  const stmt = $("#statement");
+  const HL = ["двигатель.", "чистое."];
+  stmt.innerHTML = stmt.textContent.trim().split(/\s+/)
+    .map((w) => `<span class="w${HL.includes(w.toLowerCase()) ? " hl" : ""}">${w}</span>`).join(" ");
+  const words = $$(".w", stmt);
+
+  /* =========================================================
+     Марки (бегущая строка, двигается от скролла)
+     ========================================================= */
+  const BRANDS = ["Chevrolet", "BYD", "Kia", "Hyundai", "Toyota", "Isuzu", "MAN", "КАМАЗ", "Volkswagen", "Mercedes-Benz", "Daewoo", "Lexus"];
+  const rowHTML = (list) => list.concat(list).map((b) => `<span>${b}</span><i></i>`).join("");
+  $("#rowA").innerHTML = rowHTML(BRANDS);
+  $("#rowB").innerHTML = rowHTML([...BRANDS].reverse());
+
+  /* =========================================================
+     Анимация потока (canvas)
+     ========================================================= */
+  const canvas = $("#flow");
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0, DPR = 1;
+  const parts = [];
+  let howP = 0, howVisible = false;
+
+  function sizeCanvas() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function spawn() {
+    const dirty = Math.random() < 0.55;
+    const k = clamp(W / 640, .55, 1); // мельче частицы на маленьком экране
+    parts.push({
+      x: -10, y: H * 0.18 + Math.random() * H * 0.7,
+      vx: (1.2 + Math.random() * 1.6) * k, vy: (Math.random() - .5) * .4,
+      r: (dirty ? 2.6 + Math.random() * 3 : 1.4 + Math.random() * 1.2) * k,
+      dirty, stuck: false, life: 0,
+    });
+  }
+  function drawFlow() {
+    if (howVisible) {
+      ctx.clearRect(0, 0, W, H);
+      const mx = W * 0.52;                 // позиция фильтра
+      const strength = clamp(howP * 1.6);  // насколько «включён» фильтр
+      const rate = W < 500 ? 1 + Math.round(howP * 2) : 2 + Math.round(howP * 3);
+      for (let k = 0; k < rate; k++) spawn();
+
+      // поток
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.life++;
+        if (!p.stuck) {
+          p.x += p.vx * (1 + howP); p.y += p.vy + Math.sin((p.x + p.life) * .03) * .3;
+          if (p.dirty && p.x > mx - 14 - p.r && Math.random() < strength + .05) {
+            p.stuck = true; p.x = mx - 14 - p.r - Math.random() * (6 + 30 * howP);
+          }
+        }
+        if (p.x > W + 20 || p.life > 900) parts.splice(i, 1);
+      }
+      if (parts.length > 900) parts.splice(0, parts.length - 900);
+
+      for (const p of parts) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        if (p.dirty) ctx.fillStyle = p.stuck ? "rgba(140,128,108,.85)" : "rgba(170,160,140,.75)";
+        else ctx.fillStyle = p.x > mx ? "rgba(34,197,94,.95)" : "rgba(200,230,210,.55)";
+        ctx.fill();
+      }
+
+      // фильтрующая мембрана (гофра)
+      const top = H * 0.12, bot = H * 0.92, folds = 22;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = `rgba(34,197,94,${.25 + strength * .75})`;
+      ctx.beginPath();
+      for (let f = 0; f <= folds; f++) {
+        const y = top + (bot - top) * (f / folds);
+        ctx.lineTo(mx + (f % 2 ? 1 : -1) * (W < 500 ? 8 : 12), y);
+      }
+      ctx.stroke();
+      ctx.fillStyle = `rgba(34,197,94,${.05 + strength * .1})`;
+      ctx.fillRect(mx - 14, top, 28, bot - top);
+      // свечение
+      const g = ctx.createLinearGradient(mx, 0, W, 0);
+      g.addColorStop(0, `rgba(34,197,94,${.12 * strength})`); g.addColorStop(1, "rgba(34,197,94,0)");
+      ctx.fillStyle = g; ctx.fillRect(mx + 14, top, W - mx, bot - top);
+    }
+    requestAnimationFrame(drawFlow);
+  }
+
+  /* =========================================================
+     Scroll-движок
+     ========================================================= */
+  const header = $("#header"), progress = $("#progress"), toTop = $("#toTop");
+  const sections = $$("[data-scroll]");
+  const typesSec = $(".types"), track = $("#track");
+  const howSec = $(".how"), steps = $$(".step");
+  const rowA = $("#rowA"), rowB = $("#rowB"), brands = $(".brands");
+  const darkSections = $$(".hero, .how, .cta, .footer");
+
+  function sizeTypes() {
+    // высота секции = горизонтальная длина дорожки + экран
+    const dist = Math.max(0, track.scrollWidth - window.innerWidth);
+    typesSec.style.height = `${window.innerHeight + dist}px`;
+  }
+
+  function progressOf(el) {
+    const r = el.getBoundingClientRect();
+    const range = r.height - window.innerHeight;
+    return range > 0 ? clamp(-r.top / range) : clamp((window.innerHeight - r.top) / (window.innerHeight + r.height));
+  }
+
+  function update() {
+    const y = window.scrollY, vh = window.innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
+    progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    toTop.classList.toggle("show", y > vh * 1.5);
+
+    sections.forEach((s) => s.style.setProperty("--p", progressOf(s).toFixed(4)));
+
+    // статья по словам
+    const sp = progressOf($(".statement"));
+    const lit = Math.floor(clamp((sp - .05) / .8) * words.length);
+    words.forEach((w, i) => w.classList.toggle("on", i < lit));
+
+    // как работает
+    howP = progressOf(howSec);
+    const r = howSec.getBoundingClientRect();
+    howVisible = r.top < vh && r.bottom > 0;
+    const active = Math.min(2, Math.floor(howP * 3));
+    steps.forEach((s, i) => s.classList.toggle("is-active", i === active));
+
+    // горизонтальная галерея
+    const tp = progressOf(typesSec);
+    track.style.transform = `translate3d(${-tp * Math.max(0, track.scrollWidth - window.innerWidth)}px,0,0)`;
+
+    // марки
+    const br = brands.getBoundingClientRect();
+    const shift = (vh - br.top) * 0.5;
+    rowA.style.transform = `translate3d(${-shift}px,0,0)`;
+    rowB.style.transform = `translate3d(${shift - rowB.scrollWidth / 2}px,0,0)`;
+
+    // шапка: тёмная или светлая в зависимости от фона под ней
+    const probe = header.offsetHeight / 2;
+    const overDark = darkSections.some((s) => { const b = s.getBoundingClientRect(); return b.top <= probe && b.bottom >= probe; });
+    header.classList.toggle("is-light", !overDark);
+    header.classList.toggle("is-dark", overDark && y > 40);
+  }
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { update(); ticking = false; });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", () => { sizeCanvas(); sizeTypes(); update(); });
+
+  /* ===== Появление и счётчики ===== */
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    $$("[data-count]", e.target).forEach(countUp);
+    io.unobserve(e.target);
+  }), { rootMargin: "0px 0px -10% 0px" });
+  $$(".reveal").forEach((el) => io.observe(el));
+
+  function countUp(el) {
+    const to = +el.dataset.count, t0 = performance.now(), dur = 1400;
+    const tick = (t) => {
+      const k = clamp((t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(to * e);
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* ===== Ссылки ===== */
+  $$(".js-tg").forEach((a) => (a.href = CONFIG.telegram));
+  $$(".js-phone").forEach((a) => { a.href = "tel:" + CONFIG.phone; a.textContent = CONFIG.phoneLabel; });
+  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  $("#year").textContent = new Date().getFullYear();
+
+  /* ===== Старт ===== */
+  sizeCanvas();
+  sizeTypes();
+  update();
+  requestAnimationFrame(drawFlow);
+  document.fonts && document.fonts.ready.then(() => { sizeTypes(); update(); });
+})();
