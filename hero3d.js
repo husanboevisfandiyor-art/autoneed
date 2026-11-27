@@ -42,17 +42,17 @@ if (renderer) {
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
   camera.position.set(0, 0, 14);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x0b2a16, 0.6));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x183b2b, 0.6));
   const key = new THREE.DirectionalLight(0xffffff, 1.6);
   key.position.set(-4, 6, 8);
   scene.add(key);
-  const rim = new THREE.PointLight(0x22c55e, 40, 30, 1.6);
+  const rim = new THREE.PointLight(0xc9a227, 40, 30, 1.6);
   rim.position.set(5, -3, 4);
   scene.add(rim);
 
   /* ---------- materials ---------- */
   const M = {
-    green: new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.38, metalness: 0.15, envMapIntensity: 0.55, emissive: 0x0b4d22, emissiveIntensity: 0.25 }),
+    green: new THREE.MeshStandardMaterial({ color: 0xb8921f, roughness: 0.38, metalness: 0.15, envMapIntensity: 0.55, emissive: 0x3d2e05, emissiveIntensity: 0.25 }),
     black: new THREE.MeshStandardMaterial({ color: 0x141614, roughness: 0.55, metalness: 0.3 }),
     paper: new THREE.MeshStandardMaterial({ color: 0xe9e8dc, envMapIntensity: 0.7, roughness: 0.9, metalness: 0, side: THREE.DoubleSide }),
     carbon: new THREE.MeshStandardMaterial({ color: 0x3a3d37, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide }),
@@ -134,7 +134,7 @@ if (renderer) {
     const lbl = labelTexture(512, 48, (x, w, h) => {
       x.fillStyle = "#141614"; x.fillRect(0, 0, w, h);
       x.font = FONT.replace("{s}", 30); x.textBaseline = "middle"; x.textAlign = "center";
-      x.fillStyle = "#22c55e"; x.fillText("AUTONEED", w / 2 - 70, h / 2 + 1);
+      x.fillStyle = "#C9A227"; x.fillText("AUTONEED", w / 2 - 70, h / 2 + 1);
       x.fillStyle = "#9aa096"; x.font = FONT.replace("{s}", 20);
       x.fillText(kind === "cabin" ? "CABIN" : "AIR", w / 2 + 95, h / 2 + 1);
     });
@@ -186,14 +186,14 @@ if (renderer) {
     // этикетка: надпись и стрелка потока
     const lbl = labelTexture(1024, 256, (x, w, h) => {
       x.fillStyle = "#0e100e"; x.fillRect(0, 0, w, h);
-      x.fillStyle = "#22c55e"; x.fillRect(0, 10, w, 8); x.fillRect(0, h - 18, w, 8);
+      x.fillStyle = "#C9A227"; x.fillRect(0, 10, w, 8); x.fillRect(0, h - 18, w, 8);
       const cx = w / 2;
       // стрелка
       x.fillRect(cx - 150, 70, 22, 80);
       x.beginPath(); x.moveTo(cx - 172, 145); x.lineTo(cx - 106, 145); x.lineTo(cx - 139, 195); x.closePath(); x.fill();
       x.textBaseline = "middle"; x.textAlign = "left";
       x.font = FONT.replace("{s}", 62); x.fillStyle = "#ffffff"; x.fillText("AUTO", cx - 80, 112);
-      x.fillStyle = "#22c55e"; x.fillText("NEED", cx + 80, 112);
+      x.fillStyle = "#C9A227"; x.fillText("NEED", cx + 80, 112);
       x.font = FONT.replace("{s}", 30); x.fillStyle = "#8f958b"; x.fillText("FUEL FILTER", cx - 80, 175);
     });
     const band = new THREE.Mesh(
@@ -266,17 +266,17 @@ if (renderer) {
     // зелёная лента с надписью
     const lbl = labelTexture(1024, 200, (x, w, h) => {
       const gr = x.createLinearGradient(0, 0, w, 0);
-      gr.addColorStop(0, "#15803d"); gr.addColorStop(0.5, "#4ade80"); gr.addColorStop(1, "#15803d");
+      gr.addColorStop(0, "#8A6D12"); gr.addColorStop(0.5, "#E8CB64"); gr.addColorStop(1, "#8A6D12");
       x.fillStyle = gr; x.fillRect(0, 0, w, h);
       x.fillStyle = "rgba(0,0,0,.35)"; x.fillRect(0, 0, w, 6); x.fillRect(0, h - 6, w, 6);
-      x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#0a0a0b";
+      x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#111111";
       x.font = FONT.replace("{s}", 74); x.fillText("AUTONEED", w / 2, h / 2 - 12);
       x.font = FONT.replace("{s}", 26); x.fillStyle = "rgba(0,0,0,.6)"; x.fillText("OIL FILTER", w / 2, h / 2 + 52);
     });
     lbl.wrapS = THREE.RepeatWrapping;
     const band = new THREE.Mesh(
       new THREE.CylinderGeometry(R + 0.008, R + 0.008, 0.5, 72, 1, true, Math.PI, Math.PI * 2),
-      new THREE.MeshStandardMaterial({ map: lbl, roughness: 0.35, metalness: 0.15, emissive: 0x0b4d22, emissiveIntensity: 0.2 })
+      new THREE.MeshStandardMaterial({ map: lbl, roughness: 0.35, metalness: 0.15, emissive: 0x3d2e05, emissiveIntensity: 0.2 })
     );
     band.position.y = 0.08;
     g.add(band);
@@ -340,14 +340,14 @@ if (renderer) {
       // точка привязки: AUTO — правый край, NEED — левый край, по высоте — центр
       geo.translate(side < 0 ? -b.max.x : -b.min.x, -(b.min.y + b.max.y) / 2, -0.14);
       const width = b.max.x - b.min.x;
-      const fill = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x0c1a10, roughness: 0.25, metalness: 0.7, opacity: 0.55 }));
+      const fill = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x183b2b, roughness: 0.25, metalness: 0.7, opacity: 0.55 }));
       const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: edgeColor, opacity: edgeOpacity }));
       const grp = new THREE.Group();
       grp.add(fill, edges);
       scene.add(grp);
       return { grp, width, side, fade: fadeable(grp) };
     };
-    words.push(make("AUTO", 0xffffff, 0.45, -1), make("NEED", 0x22c55e, 0.85, 1));
+    words.push(make("AUTO", 0xf5f5f0, 0.45, -1), make("NEED", 0xc9a227, 0.85, 1));
     stage.classList.add("has-3d-words");
     if (!running) render(performance.now());
   }).catch(() => { /* шрифт не загрузился — остаются обычные контурные буквы */ });

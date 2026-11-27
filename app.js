@@ -18,7 +18,7 @@
      ========================================================= */
   /* Логотип AutoNeed: AUT + колесо + NEED, силуэт машины, круг.
      Зелёные части — фирменный акцент, NEED — currentColor (белый на тёмном, чёрный на светлом). */
-  const G = "#22c55e";
+  const G = "#C9A227";
   const logoWheel = (cx, cy) => {
     const spokes = Array.from({ length: 7 }, (_, k) => {
       const a = (k / 7) * Math.PI * 2 - Math.PI / 2;
@@ -67,9 +67,9 @@
             <stop offset=".38" stop-color="#55594f"/><stop offset=".55" stop-color="#1b1c1a"/>
             <stop offset="1" stop-color="#050505"/></linearGradient>
           <linearGradient id="og${i}" x1="0" x2="1">
-            <stop offset="0" stop-color="#0d7a36"/><stop offset=".3" stop-color="#3fe07c"/>
-            <stop offset=".45" stop-color="#9af5bb"/><stop offset=".6" stop-color="#22c55e"/>
-            <stop offset="1" stop-color="#0b6b2f"/></linearGradient>
+            <stop offset="0" stop-color="#8A6D12"/><stop offset=".3" stop-color="#DDBB4A"/>
+            <stop offset=".45" stop-color="#F0DC94"/><stop offset=".6" stop-color="#C9A227"/>
+            <stop offset="1" stop-color="#7A5F0F"/></linearGradient>
           <linearGradient id="om${i}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#f2f3f0"/><stop offset=".5" stop-color="#9ea39a"/><stop offset="1" stop-color="#d9dcd5"/></linearGradient>
           <radialGradient id="os${i}"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
@@ -79,7 +79,7 @@
         ${ribs}
         <rect x="30" y="118" width="140" height="44" fill="url(#og${i})"/>
         <path d="M30 118 h140 M30 162 h140" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>
-        <text x="100" y="146" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="17" letter-spacing="2" fill="#0a0a0b">AUTONEED</text>
+        <text x="100" y="146" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="17" letter-spacing="2" fill="#111111">AUTONEED</text>
         <path d="M44 60 V210" stroke="rgba(255,255,255,.18)" stroke-width="5" stroke-linecap="round"/>
         <ellipse cx="100" cy="40" rx="70" ry="16" fill="url(#om${i})"/>
         <ellipse cx="100" cy="40" rx="58" ry="12.6" fill="none" stroke="#1d1f1c" stroke-width="5"/>
@@ -106,11 +106,11 @@
         </defs>
         <ellipse cx="130" cy="188" rx="120" ry="10" fill="url(#as${i})"/>
         <rect x="14" y="18" width="232" height="164" rx="16" fill="url(#af${i})"/>
-        <rect x="14" y="18" width="232" height="164" rx="16" fill="none" stroke="#22c55e" stroke-width="5"/>
+        <rect x="14" y="18" width="232" height="164" rx="16" fill="none" stroke="#C9A227" stroke-width="5"/>
         ${pleats}
         <rect x="30" y="34" width="200" height="132" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
         <rect x="30" y="34" width="200" height="30" fill="rgba(255,255,255,.12)"/>
-        <rect x="96" y="172" width="68" height="8" rx="4" fill="#22c55e"/>
+        <rect x="96" y="172" width="68" height="8" rx="4" fill="#C9A227"/>
       </svg>`;
     },
 
@@ -128,12 +128,12 @@
         </defs>
         <ellipse cx="100" cy="248" rx="60" ry="9" fill="url(#fs${i})"/>
         <rect x="90" y="6" width="20" height="34" rx="4" fill="url(#fn${i})"/>
-        <rect x="86" y="14" width="28" height="5" rx="2" fill="#22c55e"/>
+        <rect x="86" y="14" width="28" height="5" rx="2" fill="#C9A227"/>
         <rect x="90" y="214" width="20" height="30" rx="4" fill="url(#fn${i})"/>
-        <rect x="86" y="230" width="28" height="5" rx="2" fill="#22c55e"/>
+        <rect x="86" y="230" width="28" height="5" rx="2" fill="#C9A227"/>
         <path d="M54 46 Q54 34 70 34 H130 Q146 34 146 46 V206 Q146 218 130 218 H70 Q54 218 54 206 Z" fill="url(#fb${i})"/>
-        <rect x="54" y="92" width="92" height="66" fill="#0a0a0b"/>
-        <path d="M86 106 v24 M86 106 l-7 9 M86 106 l7 9" stroke="#22c55e" stroke-width="4" stroke-linecap="round" fill="none" transform="rotate(180 86 120)"/>
+        <rect x="54" y="92" width="92" height="66" fill="#111111"/>
+        <path d="M86 106 v24 M86 106 l-7 9 M86 106 l7 9" stroke="#C9A227" stroke-width="4" stroke-linecap="round" fill="none" transform="rotate(180 86 120)"/>
         <text x="122" y="129" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="13" fill="#fff">AN</text>
         <path d="M54 60 H146 M54 196 H146" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
       </svg>`;
@@ -150,13 +150,13 @@
         </defs>
         <ellipse cx="130" cy="184" rx="118" ry="11" fill="url(#ts${i})"/>
         <path d="M30 70 L230 60 L244 150 L18 162 Z" fill="url(#tb${i})"/>
-        <path d="M30 70 L230 60 L232 76 L28 86 Z" fill="#22c55e"/>
+        <path d="M30 70 L230 60 L232 76 L28 86 Z" fill="#C9A227"/>
         ${mesh}
         <path d="M18 162 L244 150 L244 160 L18 172 Z" fill="#050505"/>
         <ellipse cx="170" cy="40" rx="22" ry="9" fill="url(#tt${i})"/>
         <rect x="148" y="40" width="44" height="30" fill="url(#tt${i})"/>
-        <ellipse cx="170" cy="40" rx="22" ry="9" fill="#22c55e"/>
-        <ellipse cx="170" cy="40" rx="14" ry="5.5" fill="#0a0a0b"/>
+        <ellipse cx="170" cy="40" rx="22" ry="9" fill="#C9A227"/>
+        <ellipse cx="170" cy="40" rx="14" ry="5.5" fill="#111111"/>
       </svg>`;
     },
   };
@@ -230,25 +230,25 @@
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         if (p.dirty) ctx.fillStyle = p.stuck ? "rgba(140,128,108,.85)" : "rgba(170,160,140,.75)";
-        else ctx.fillStyle = p.x > mx ? "rgba(34,197,94,.95)" : "rgba(200,230,210,.55)";
+        else ctx.fillStyle = p.x > mx ? "rgba(201,162,39,.95)" : "rgba(245,245,240,.5)";
         ctx.fill();
       }
 
       // фильтрующая мембрана (гофра)
       const top = H * 0.12, bot = H * 0.92, folds = 22;
       ctx.lineWidth = 3;
-      ctx.strokeStyle = `rgba(34,197,94,${.25 + strength * .75})`;
+      ctx.strokeStyle = `rgba(201,162,39,${.25 + strength * .75})`;
       ctx.beginPath();
       for (let f = 0; f <= folds; f++) {
         const y = top + (bot - top) * (f / folds);
         ctx.lineTo(mx + (f % 2 ? 1 : -1) * (W < 500 ? 8 : 12), y);
       }
       ctx.stroke();
-      ctx.fillStyle = `rgba(34,197,94,${.05 + strength * .1})`;
+      ctx.fillStyle = `rgba(201,162,39,${.05 + strength * .1})`;
       ctx.fillRect(mx - 14, top, 28, bot - top);
       // свечение
       const g = ctx.createLinearGradient(mx, 0, W, 0);
-      g.addColorStop(0, `rgba(34,197,94,${.12 * strength})`); g.addColorStop(1, "rgba(34,197,94,0)");
+      g.addColorStop(0, `rgba(201,162,39,${.12 * strength})`); g.addColorStop(1, "rgba(201,162,39,0)");
       ctx.fillStyle = g; ctx.fillRect(mx + 14, top, W - mx, bot - top);
     }
     requestAnimationFrame(drawFlow);
@@ -262,7 +262,7 @@
   const typesSec = $(".types"), track = $("#track");
   const howSec = $(".how"), steps = $$(".step");
   const rowA = $("#rowA"), rowB = $("#rowB"), brands = $(".brands");
-  const darkSections = $$(".hero, .how, .cta, .footer");
+  const darkSections = $$("[data-dark]");
 
   function sizeTypes() {
     // высота секции = горизонтальная длина дорожки + экран
@@ -396,6 +396,14 @@
   window.addEventListener("resize", placePill);
   document.fonts && document.fonts.ready.then(placePill);
   spy();
+
+  /* ===== Частые вопросы: раскрытие ответа ===== */
+  $$(".qa__q").forEach((q) => q.addEventListener("click", () => {
+    const item = q.closest(".qa");
+    const open = !item.classList.contains("open");
+    item.classList.toggle("open", open);
+    q.setAttribute("aria-expanded", String(open));
+  }));
 
   toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   $("#year").textContent = new Date().getFullYear();

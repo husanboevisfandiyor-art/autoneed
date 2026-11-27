@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=202611272253" />
+  <link rel="stylesheet" href="styles.css?v=20261127232631" />
 </head>
 <body>
   <div class="progress" id="progress"></div>
@@ -23,6 +23,7 @@
         <a href="#how"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="nav__long">Как работает</span><span class="nav__short">Принцип</span></a>
         <a href="#types"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg><span>Фильтры</span></a>
         <a href="#why"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Почему мы</span></a>
+        <a href="#faq"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Вопросы</span></a>
         <a href="#contact"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Контакты</span></a>
       </nav>
       <a class="btn btn--accent btn--sm ihb js-tg" href="#" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.1-7.4c.9-.3 1.7.2 1.4 1.8z"/></svg><span>Telegram</span></a>
@@ -32,8 +33,8 @@
   <main id="top">
 
     <!-- ===== 1. HERO (pinned, scroll-driven) ===== -->
-    <section class="hero" data-scroll>
-      <div class="sticky hero__stage" data-velaris data-velaris-colors="#16a34a,#22c55e,#065f46,#000000">
+    <section class="hero" data-scroll data-dark>
+      <div class="sticky hero__stage" data-velaris data-velaris-colors="#1f5a3f,#C9A227,#183B2B,#111111" data-velaris-bg="#111111">
         <div class="hero__grid"></div>
         <div class="hero__glow"></div>
 
@@ -70,7 +71,7 @@
     </section>
 
     <!-- ===== 3. How it works (pinned + canvas) ===== -->
-    <section class="how" id="how" data-scroll>
+    <section class="how" id="how" data-scroll data-dark>
       <div class="sticky how__stage">
         <div class="container how__inner">
           <div class="how__visual">
@@ -104,7 +105,7 @@
     </section>
 
     <!-- ===== 4. Horizontal gallery ===== -->
-    <section class="types" id="types" data-scroll>
+    <section class="types" id="types" data-scroll data-dark>
       <div class="sticky types__stage">
         <div class="types__head container">
           <span class="eyebrow">03 — Ассортимент</span>
@@ -155,17 +156,62 @@
       </div>
     </section>
 
+    <!-- ===== 4b. Когда менять фильтры ===== -->
+    <section class="service" id="service">
+      <div class="container">
+        <div class="service__head">
+          <div>
+            <span class="eyebrow reveal">04 — Когда менять</span>
+            <h2 class="reveal">Вовремя заменённый фильтр —<br /><span>самый дешёвый ремонт</span></h2>
+          </div>
+          <p class="service__lead reveal">Забитый фильтр не ломается сразу: мотор просто начинает работать хуже, расходует больше топлива и быстрее изнашивается. Вот примерные сроки замены.</p>
+        </div>
+
+        <div class="svc reveal" style="--w: 22%">
+          <div class="svc__ico" data-svg="oil"></div>
+          <div class="svc__name">Масляный<small>вместе с заменой масла</small></div>
+          <div class="svc__bar"><span></span></div>
+          <div class="svc__km">7 000–10 000 км</div>
+        </div>
+        <div class="svc reveal" style="--w: 38%">
+          <div class="svc__ico" data-svg="cabin"></div>
+          <div class="svc__name">Салонный<small>или раз в год</small></div>
+          <div class="svc__bar"><span></span></div>
+          <div class="svc__km">10 000–15 000 км</div>
+        </div>
+        <div class="svc reveal" style="--w: 55%">
+          <div class="svc__ico" data-svg="air"></div>
+          <div class="svc__name">Воздушный<small>на пыльных дорогах — чаще</small></div>
+          <div class="svc__bar"><span></span></div>
+          <div class="svc__km">15 000–30 000 км</div>
+        </div>
+        <div class="svc reveal" style="--w: 75%">
+          <div class="svc__ico" data-svg="fuel"></div>
+          <div class="svc__name">Топливный<small>защищает форсунки</small></div>
+          <div class="svc__bar"><span></span></div>
+          <div class="svc__km">30 000–40 000 км</div>
+        </div>
+        <div class="svc reveal" style="--w: 100%">
+          <div class="svc__ico" data-svg="trans"></div>
+          <div class="svc__name">Трансмиссии<small>для АКПП</small></div>
+          <div class="svc__bar"><span></span></div>
+          <div class="svc__km">40 000–60 000 км</div>
+        </div>
+        <p class="service__note reveal">Сроки ориентировочные. Точный интервал смотрите в регламенте обслуживания вашего авто — или спросите менеджера.</p>
+      </div>
+    </section>
+
     <!-- ===== 5. Brands marquee ===== -->
-    <section class="brands" data-scroll>
+    <section class="brands" data-scroll data-dark>
       <p class="brands__title container">Подбираем для популярных марок</p>
       <div class="marquee marquee--a"><div class="marquee__row" id="rowA"></div></div>
       <div class="marquee marquee--b"><div class="marquee__row" id="rowB"></div></div>
     </section>
 
     <!-- ===== 6. Why us ===== -->
-    <section class="why" id="why">
+    <section class="why" id="why" data-dark>
       <div class="container">
-        <span class="eyebrow reveal">04 — Почему AutoNeed</span>
+        <span class="eyebrow reveal">05 — Почему AutoNeed</span>
         <h2 class="reveal">Быстро, выгодно<br />и <span class="accent">без лишних вопросов</span></h2>
         <div class="why__grid">
           <div class="why__card reveal">
@@ -185,15 +231,76 @@
           </div>
           <div class="why__card reveal">
             <div class="why__num"><span data-count="12">0</span><small>часов</small></div>
-            <h3>Работаем каждый день</h3>
-            <p>С 09:00 до 21:00 — на связи и в будни, и в выходные.</p>
+            <h3>Часов на связи</h3>
+            <p>С 09:00 до 21:00 — отвечаем в Telegram и по телефону.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6b. Как заказать ===== -->
+    <section class="order" id="order" data-scroll data-dark>
+      <div class="container">
+        <span class="eyebrow reveal">06 — Как заказать</span>
+        <h2 class="reveal">Три шага<br />до <span class="accent">чистого мотора</span></h2>
+        <div class="order__steps">
+          <div class="order__line" aria-hidden="true"><span></span></div>
+          <div class="ostep reveal">
+            <div class="ostep__n">1</div>
+            <h3>Напишите в Telegram</h3>
+            <p>Пришлите VIN-номер или марку, модель и год вашего авто.</p>
+          </div>
+          <div class="ostep reveal">
+            <div class="ostep__n">2</div>
+            <h3>Получите подбор</h3>
+            <p>Менеджер подберёт подходящие фильтры и назовёт цену.</p>
+          </div>
+          <div class="ostep reveal">
+            <div class="ostep__n">3</div>
+            <h3>Доставка или самовывоз</h3>
+            <p>Привезём в течение дня. От 1 млн сум — бесплатно, при самовывозе — скидка 5%.</p>
+          </div>
+        </div>
+        <div class="order__cta reveal">
+          <a class="btn btn--accent btn--lg ihb js-tg" href="#" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.1-7.4c.9-.3 1.7.2 1.4 1.8z"/></svg>Перейти в Telegram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6c. Частые вопросы ===== -->
+    <section class="faq" id="faq">
+      <div class="container faq__wrap">
+        <div>
+          <span class="eyebrow reveal">07 — Вопросы</span>
+          <h2 class="reveal">Частые<br /><span>вопросы</span></h2>
+        </div>
+        <div class="faq__list">
+          <div class="qa reveal open">
+            <button class="qa__q" aria-expanded="true">Как подобрать фильтр под мою машину?<span class="qa__plus" aria-hidden="true"></span></button>
+            <div class="qa__a"><div><p>Напишите нам в Telegram VIN-номер или марку, модель, год и объём двигателя. Менеджер подберёт подходящие фильтры — гадать по каталогу не придётся.</p></div></div>
+          </div>
+          <div class="qa reveal">
+            <button class="qa__q" aria-expanded="false">Как быстро вы доставляете?<span class="qa__plus" aria-hidden="true"></span></button>
+            <div class="qa__a"><div><p>Доставляем в течение дня. При заказе от 1 млн сум доставка бесплатная.</p></div></div>
+          </div>
+          <div class="qa reveal">
+            <button class="qa__q" aria-expanded="false">Можно забрать заказ самому?<span class="qa__plus" aria-hidden="true"></span></button>
+            <div class="qa__a"><div><p>Да. При самовывозе действует скидка 5%.</p></div></div>
+          </div>
+          <div class="qa reveal">
+            <button class="qa__q" aria-expanded="false">Есть фильтры для грузовых машин?<span class="qa__plus" aria-hidden="true"></span></button>
+            <div class="qa__a"><div><p>Да, у нас есть фильтры и для легковых, и для грузовых автомобилей. Напишите модель — проверим наличие.</p></div></div>
+          </div>
+          <div class="qa reveal">
+            <button class="qa__q" aria-expanded="false">Когда с вами можно связаться?<span class="qa__plus" aria-hidden="true"></span></button>
+            <div class="qa__a"><div><p>Мы работаем с 09:00 до 21:00. Напишите в Telegram — ответим в рабочее время.</p></div></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===== 7. CTA ===== -->
-    <section class="cta" id="contact" data-scroll data-velaris data-velaris-colors="#16a34a,#22c55e,#065f46,#000000">
+    <section class="cta" id="contact" data-scroll data-dark data-velaris data-velaris-colors="#1f5a3f,#C9A227,#183B2B,#111111" data-velaris-bg="#111111">
       <div class="cta__ring" data-svg="logo"></div>
       <div class="container cta__inner">
         <h2 class="reveal">Не знаете,<br />что подойдёт?</h2>
@@ -206,7 +313,7 @@
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" data-dark>
     <div class="container footer__inner">
       <span class="footer__logo" data-svg="wordmark"></span>
       <span>© <span id="year"></span> AutoNeed</span>
@@ -219,8 +326,8 @@
   </button>
 
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-  <script src="velaris.js?v=202611272253"></script>
-  <script src="app.js?v=202611272253"></script>
-  <script type="module" src="hero3d.js?v=202611272253"></script>
+  <script src="velaris.js?v=20261127232631"></script>
+  <script src="app.js?v=20261127232631"></script>
+  <script type="module" src="hero3d.js?v=20261127232631"></script>
 </body>
 </html>
