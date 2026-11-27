@@ -12,6 +12,9 @@ const stage = document.querySelector(".hero__stage");
 const hero = document.querySelector(".hero");
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// ждём шрифт, чтобы надписи на моделях нарисовались фирменным шрифтом
+if (document.fonts) await document.fonts.ready;
+
 /* ---------- renderer ---------- */
 let renderer;
 try {
@@ -73,15 +76,36 @@ if (renderer) {
     return new THREE.Mesh(g, mat);
   };
 
+  /* надписи как текстуры (рисуются на canvas) */
+  function labelTexture(w, h, draw) {
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    draw(c.getContext("2d"), w, h);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
+  }
+  const FONT = "800 {s}px Manrope, Arial, sans-serif";
+  const glue = new THREE.MeshStandardMaterial({ color: 0xd9cfa8, roughness: 0.5, metalness: 0 });
+
   /* панельный фильтр (воздушный / салонный) */
-  function panelFilter(pleatMat) {
+  function panelFilter(pleatMat, kind) {
     const g = new THREE.Group();
     g.add(ring(2.16, 1.6, 0.24, 1.96, 1.4, 0.16, 0.24, M.green));        // зелёный уплотнитель
-    const frame = ring(1.98, 1.42, 0.16, 1.7, 1.14, 0.08, 0.3, M.black); // чёрная рамка
-    g.add(frame);
+    g.add(ring(1.98, 1.42, 0.16, 1.7, 1.14, 0.08, 0.3, M.black));        // чёрная рамка
+
+    // рёбра на уплотнителе
+    const ribGeo = new THREE.BoxGeometry(0.025, 0.05, 0.27);
+    for (let i = -6; i <= 6; i++) {
+      for (const y of [0.765, -0.765]) {
+        const r = new THREE.Mesh(ribGeo, M.green);
+        r.position.set(i * 0.14, y, 0); g.add(r);
+      }
+    }
 
     // гофра: зигзаг из тонких пластин
-    const n = 15, W = 1.7, L = 1.12, A = 0.13;
+    const n = 18, W = 1.7, L = 1.12, A = 0.13;
     const pitch = W / n, half = pitch / 2;
     const seg = Math.hypot(half, A), ang = Math.atan2(A, half);
     const plate = new THREE.BoxGeometry(seg, L, 0.012);
@@ -91,10 +115,47 @@ if (renderer) {
       m.rotation.y = i % 2 ? ang : -ang;
       g.add(m);
     }
-    // язычок снизу
+    // полоски клея поперёк складок (как у настоящих фильтров)
+    const bead = new THREE.CylinderGeometry(0.014, 0.014, W, 8);
+    for (const y of [-0.36, 0.36]) {
+      const b = new THREE.Mesh(bead, glue);
+      b.rotation.z = Math.PI / 2; b.position.set(0, y, 0.088); g.add(b);
+    }
+    // защитная решётка поверх гофры
+    const bar = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), M.black); m.position.set(x, y, 0.12); g.add(m); };
+    bar(0.045, 1.14, 0, 0);
+    bar(0.045, 1.14, -0.56, 0);
+    bar(0.045, 1.14, 0.56, 0);
+    bar(1.7, 0.035, 0, 0);
+
+    // надпись на рамке снизу
+    const lbl = labelTexture(512, 48, (x, w, h) => {
+      x.fillStyle = "#141614"; x.fillRect(0, 0, w, h);
+      x.font = FONT.replace("{s}", 30); x.textBaseline = "middle"; x.textAlign = "center";
+      x.fillStyle = "#22c55e"; x.fillText("AUTONEED", w / 2 - 70, h / 2 + 1);
+      x.fillStyle = "#9aa096"; x.font = FONT.replace("{s}", 20);
+      x.fillText(kind === "cabin" ? "CABIN" : "AIR", w / 2 + 95, h / 2 + 1);
+    });
+    const plateM = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.12), new THREE.MeshStandardMaterial({ map: lbl, roughness: 0.6 }));
+    plateM.position.set(0, -0.642, 0.186); g.add(plateM);
+    // стрелка направления потока на рамке сверху
+    const arr = new THREE.Shape();
+    arr.moveTo(-0.12, 0.03); arr.lineTo(0.06, 0.03); arr.lineTo(0.06, 0.07); arr.lineTo(0.14, 0); arr.lineTo(0.06, -0.07); arr.lineTo(0.06, -0.03); arr.lineTo(-0.12, -0.03); arr.closePath();
+    const arrM = new THREE.Mesh(new THREE.ExtrudeGeometry(arr, { depth: 0.02, bevelEnabled: false }), M.green);
+    arrM.position.set(0.55, 0.64, 0.17); g.add(arrM);
+
+    // защёлки по бокам и язычок снизу
+    for (const s of [-1, 1]) {
+      const clip = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.34, 0.2), M.green);
+      clip.position.set(s * 1.105, 0, 0); g.add(clip);
+      const notch = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.06, 0.21), M.black);
+      notch.position.set(s * 1.105, 0, 0); g.add(notch);
+    }
     const tab = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.09, 0.16), M.green);
     tab.position.set(0, -0.84, 0);
     g.add(tab);
+    const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.17, 16), M.black);
+    hole.rotation.x = Math.PI / 2; hole.position.set(0, -0.84, 0); g.add(hole);
     return g;
   }
 
@@ -102,45 +163,78 @@ if (renderer) {
   function fuelFilter() {
     const g = new THREE.Group();
     const profile = [];
-    // корпус с закруглёнными краями (Lathe)
+    // корпус с закруглёнными краями и завальцованными швами (Lathe)
     const R = 0.42, H = 1.5, r = 0.1;
     profile.push(new THREE.Vector2(0, -H / 2));
     for (let i = 0; i <= 8; i++) { const a = -Math.PI / 2 + (i / 8) * (Math.PI / 2); profile.push(new THREE.Vector2(R - r + Math.cos(a) * r, -H / 2 + r + Math.sin(a) * r)); }
     for (let i = 0; i <= 8; i++) { const a = (i / 8) * (Math.PI / 2); profile.push(new THREE.Vector2(R - r + Math.cos(a) * r, H / 2 - r + Math.sin(a) * r)); }
     profile.push(new THREE.Vector2(0, H / 2));
-    g.add(new THREE.Mesh(new THREE.LatheGeometry(profile, 48), M.steel));
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(profile, 64), M.steel));
+    // завальцовка у торцов
+    for (const y of [-0.62, 0.62]) {
+      const seam = new THREE.Mesh(new THREE.TorusGeometry(R + 0.004, 0.016, 10, 64), M.steel);
+      seam.rotation.x = Math.PI / 2; seam.position.y = y; g.add(seam);
+    }
+    // торцевые крышки с выпуклым кольцом
+    for (const s of [-1, 1]) {
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.3, 0.04, 48), M.steel);
+      cap.position.y = s * (H / 2 + 0.01); g.add(cap);
+    }
 
-    const band = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.012, R + 0.012, 0.6, 48, 1, true), M.black);
+    // этикетка: надпись и стрелка потока
+    const lbl = labelTexture(1024, 256, (x, w, h) => {
+      x.fillStyle = "#0e100e"; x.fillRect(0, 0, w, h);
+      x.fillStyle = "#22c55e"; x.fillRect(0, 10, w, 8); x.fillRect(0, h - 18, w, 8);
+      const cx = w / 2;
+      // стрелка
+      x.fillRect(cx - 150, 70, 22, 80);
+      x.beginPath(); x.moveTo(cx - 172, 145); x.lineTo(cx - 106, 145); x.lineTo(cx - 139, 195); x.closePath(); x.fill();
+      x.textBaseline = "middle"; x.textAlign = "left";
+      x.font = FONT.replace("{s}", 62); x.fillStyle = "#ffffff"; x.fillText("AUTO", cx - 80, 112);
+      x.fillStyle = "#22c55e"; x.fillText("NEED", cx + 80, 112);
+      x.font = FONT.replace("{s}", 30); x.fillStyle = "#8f958b"; x.fillText("FUEL FILTER", cx - 80, 175);
+    });
+    const band = new THREE.Mesh(
+      new THREE.CylinderGeometry(R + 0.012, R + 0.012, 0.62, 64, 1, true, Math.PI, Math.PI * 2),
+      new THREE.MeshStandardMaterial({ map: lbl, roughness: 0.5, metalness: 0.2 })
+    );
     g.add(band);
-    for (const y of [-0.3, 0.3]) {
-      const t = new THREE.Mesh(new THREE.TorusGeometry(R + 0.012, 0.018, 8, 48), M.green);
+    for (const y of [-0.31, 0.31]) {
+      const t = new THREE.Mesh(new THREE.TorusGeometry(R + 0.012, 0.018, 8, 64), M.green);
       t.rotation.x = Math.PI / 2; t.position.y = y; g.add(t);
     }
+
+    // хомут-кронштейн
+    const clamp = new THREE.Mesh(new THREE.TorusGeometry(R + 0.03, 0.03, 8, 64), M.black);
+    clamp.rotation.x = Math.PI / 2; clamp.position.y = 0.46; g.add(clamp);
+    const ear = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.1, 0.16), M.black);
+    ear.position.set(-(R + 0.11), 0.46, 0); g.add(ear);
+    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.22, 6), M.steel);
+    bolt.rotation.x = Math.PI / 2; bolt.position.set(-(R + 0.13), 0.46, 0); g.add(bolt);
+
+    // штуцеры: шестигранная гайка, трубка с «ёлочкой», зелёное кольцо
     for (const s of [-1, 1]) {
-      const nip = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.34, 24), M.rubber);
-      nip.position.y = s * (H / 2 + 0.15); g.add(nip);
-      const nr = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.028, 8, 24), M.green);
-      nr.rotation.x = Math.PI / 2; nr.position.y = s * (H / 2 + 0.2); g.add(nr);
+      const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.09, 6), M.steel);
+      nut.position.y = s * (H / 2 + 0.07); g.add(nut);
+      const nip = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.36, 24), M.rubber);
+      nip.position.y = s * (H / 2 + 0.27); g.add(nip);
+      for (let k = 0; k < 3; k++) {
+        const barb = new THREE.Mesh(new THREE.CylinderGeometry(s > 0 ? 0.075 : 0.1, s > 0 ? 0.1 : 0.075, 0.06, 24), M.rubber);
+        barb.position.y = s * (H / 2 + 0.2 + k * 0.09); g.add(barb);
+      }
+      const nr = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.026, 8, 24), M.green);
+      nr.rotation.x = Math.PI / 2; nr.position.y = s * (H / 2 + 0.14); g.add(nr);
     }
-    // зелёная стрелка направления потока на ленте
-    const arrow = new THREE.Group();
-    const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.24, 0.03), M.green);
-    shaft.position.y = 0.05;
-    const head = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.13, 3), M.green);
-    head.rotation.z = Math.PI; head.position.y = -0.12;
-    arrow.add(shaft, head);
-    arrow.position.set(0, 0, R + 0.03);
-    g.add(arrow);
     return g;
   }
 
   /* ---------- объекты и их места на экране ---------- */
   // x, y — место на экране (-1…1), size — ширина в долях от меньшей стороны экрана,
-  // fly — куда улетает при прокрутке, spin — характер вращения
+  // fly — куда улетает при прокрутке, rot — базовый наклон
   const items = [
-    { obj: panelFilter(M.paper),  base: 2.16, desk: { x: -0.64, y: 0.5, size: 0.2 }, mob: { x: -0.5, y: 0.6,  size: 0.3  }, fly: [-0.8, 1.0],  rot: [0.35, 0.5, -0.28], phase: 0 },
-    { obj: fuelFilter(),          base: 2.2,  desk: { x: 0.7,  y: 0.56, size: 0.17 }, mob: { x: 0.64, y: 0.66, size: 0.25 }, fly: [0.8, 1.2],   rot: [0.2, 0, 0.5],      phase: 1.7, spinAxis: true },
-    { obj: panelFilter(M.carbon), base: 2.16, desk: { x: 0.66, y: -0.54, size: 0.18 }, mob: { x: 0.5, y: -0.64, size: 0.27 }, fly: [0.8, -0.9], rot: [-0.4, -0.45, 0.2], phase: 3.1 },
+    { obj: panelFilter(M.paper, "air"),    base: 2.16, desk: { x: -0.62, y: 0.46, size: 0.26 }, mob: { x: -0.46, y: 0.58, size: 0.38 }, fly: [-0.8, 1.0],  rot: [0.35, 0.5, -0.28], phase: 0 },
+    { obj: fuelFilter(),                   base: 2.2,  desk: { x: 0.68, y: 0.5,  size: 0.22 }, mob: { x: 0.6,  y: 0.64, size: 0.3  }, fly: [0.8, 1.2],   rot: [0.2, 0, 0.5],      phase: 1.7, spinAxis: true },
+    { obj: panelFilter(M.carbon, "cabin"), base: 2.16, desk: { x: 0.62, y: -0.5, size: 0.24 }, mob: { x: 0.44, y: -0.53, size: 0.34 }, fly: [0.8, -0.9], rot: [-0.4, -0.45, 0.2], phase: 3.1 },
   ];
   items.forEach((it) => scene.add(it.obj));
 
