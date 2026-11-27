@@ -375,7 +375,10 @@
   nav.addEventListener("mouseleave", () => { hovered = null; placePill(); });
 
   let spyTick = false;
+  const touch = window.matchMedia("(hover: none)");
   function spy() {
+    // на телефоне «наведение» после тапа залипает — при прокрутке отпускаем его
+    if (hovered && touch.matches) { hovered = null; placePill(); }
     const mid = window.innerHeight * 0.45;
     const found = navLinks.find((a) => {
       const sec = document.querySelector(a.getAttribute("href"));

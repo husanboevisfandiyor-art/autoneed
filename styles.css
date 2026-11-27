@@ -305,8 +305,35 @@ svg { display: block; width: 100%; height: 100%; }
 .why__grid .reveal:nth-child(4) { transition-delay: .3s; }
 
 /* ===== Responsive ===== */
+.nav__short { display: none; }
 @media (max-width: 960px) {
-  .nav { display: none; }
+  /* на телефоне меню — плавающая капсула внизу экрана */
+  .header.is-light, .header.is-dark { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .header.is-light { background: rgba(255,255,255,.96); }
+  .header.is-dark { background: rgba(10,10,11,.9); }
+  .header .nav, .header.is-light .nav {
+    position: fixed; z-index: 60; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); margin: 0;
+    width: min(440px, calc(100% - 20px)); justify-content: space-between; gap: 0;
+    padding: 5px; font-size: 11px; font-weight: 700;
+    background: rgba(12,13,12,.78); border: 1px solid rgba(255,255,255,.12);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 14px 40px -10px rgba(0,0,0,.6);
+  }
+  .header .nav a, .header.is-light .nav a {
+    flex: 1; flex-direction: column; justify-content: center; gap: 3px;
+    height: 54px; padding: 0 2px; color: rgba(255,255,255,.6);
+  }
+  .header .nav a.is-hot, .header.is-light .nav a.is-hot { color: var(--white); }
+  .header .nav a.is-hot svg, .header.is-light .nav a.is-hot svg { color: var(--green); }
+  .nav a svg { width: 20px; height: 20px; }
+  .header .nav__pill, .header.is-light .nav__pill {
+    height: 54px;
+    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.25), 0 6px 20px -6px rgba(34,197,94,.55);
+  }
+  .nav__long { display: none; }
+  .nav__short { display: inline; }
+  .totop { bottom: calc(86px + env(safe-area-inset-bottom)) !important; }
   .header .btn { margin-left: auto; }
   .how__inner { grid-template-columns: 1fr; gap: 24px; }
   .how__visual { aspect-ratio: 16 / 10; }
@@ -383,7 +410,7 @@ svg { display: block; width: 100%; height: 100%; }
   .cta__ring { width: 760px; height: 567px; margin: -283px 0 0 -380px; }
   .btn--lg { height: 58px; font-size: 16px; }
 
-  .footer__inner { flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 28px 0 90px; }
+  .footer__inner { flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 28px 0 110px; }
   .totop { right: 16px; bottom: 16px; width: 46px; height: 46px; }
 }
 @media (prefers-reduced-motion: reduce) {
