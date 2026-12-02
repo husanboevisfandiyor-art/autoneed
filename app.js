@@ -4,8 +4,8 @@
   /* ===== Контакты — поменяйте на свои ===== */
   const CONFIG = {
     telegram: "https://t.me/autoneed_app",      // ссылка на Telegram-бота, например https://t.me/autoneed_bot
-    phone: "+998000000000",
-    phoneLabel: "+998 00 000 00 00",
+    phone: "+998998156009",
+    phoneLabel: "+998 99 815 60 09",
   };
 
   const $ = (s, r = document) => r.querySelector(s);
