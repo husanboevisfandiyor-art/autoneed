@@ -9,9 +9,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=20261127232631" />
+  <link rel="stylesheet" href="styles.css?v=20261202135653" />
 </head>
 <body>
+  <!-- заставка: показывается один раз за визит -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__half intro__half--t"></div>
+    <div class="intro__half intro__half--b"></div>
+    <div class="intro__logo" data-svg="logo"></div>
+    <span class="intro__tag">Автомобильные фильтры</span>
+    <span class="intro__num">000</span>
+  </div>
+
   <div class="progress" id="progress"></div>
 
   <!-- ===== Header ===== -->
@@ -62,7 +71,7 @@
 
     <!-- ===== 2. Statement (words light up) ===== -->
     <section class="statement" data-scroll>
-      <div class="sticky statement__stage">
+      <div class="sticky statement__stage" data-shader="ink">
         <div class="container">
           <span class="eyebrow">01 — Зачем нужен фильтр</span>
           <p class="statement__text" id="statement">Фильтр — самая маленькая деталь под капотом, которая защищает самое дорогое в машине: двигатель. Пыль, песок и металлическая стружка остаются в фильтре, а мотор получает только чистое.</p>
@@ -106,7 +115,7 @@
 
     <!-- ===== 4. Horizontal gallery ===== -->
     <section class="types" id="types" data-scroll data-dark>
-      <div class="sticky types__stage">
+      <div class="sticky types__stage" data-shader="pleats">
         <div class="types__head container">
           <span class="eyebrow">03 — Ассортимент</span>
           <h2>Пять видов фильтров.<br /><span class="muted">Для легковых и грузовых.</span></h2>
@@ -202,14 +211,14 @@
     </section>
 
     <!-- ===== 5. Brands marquee ===== -->
-    <section class="brands" data-scroll data-dark>
+    <section class="brands" data-scroll data-dark data-shader="contours">
       <p class="brands__title container">Подбираем для популярных марок</p>
       <div class="marquee marquee--a"><div class="marquee__row" id="rowA"></div></div>
       <div class="marquee marquee--b"><div class="marquee__row" id="rowB"></div></div>
     </section>
 
     <!-- ===== 6. Why us ===== -->
-    <section class="why" id="why" data-dark>
+    <section class="why" id="why" data-dark data-shader="caustics">
       <div class="container">
         <span class="eyebrow reveal">05 — Почему AutoNeed</span>
         <h2 class="reveal">Быстро, выгодно<br />и <span class="accent">без лишних вопросов</span></h2>
@@ -232,7 +241,7 @@
           <div class="why__card reveal">
             <div class="why__num"><span data-count="12">0</span><small>часов</small></div>
             <h3>Часов на связи</h3>
-            <p>С 09:00 до 21:00 — отвечаем в Telegram и по телефону.</p>
+            <p>С 09:00 до 21:00 — отвечаем на ваши вопросы в Telegram.</p>
           </div>
         </div>
       </div>
@@ -314,6 +323,7 @@
   </main>
 
   <footer class="footer" data-dark>
+    <div class="footer__big" aria-hidden="true">AUTONEED</div>
     <div class="container footer__inner">
       <span class="footer__logo" data-svg="wordmark"></span>
       <span>© <span id="year"></span> AutoNeed</span>
@@ -326,8 +336,10 @@
   </button>
 
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-  <script src="velaris.js?v=20261127232631"></script>
-  <script src="app.js?v=20261127232631"></script>
-  <script type="module" src="hero3d.js?v=20261127232631"></script>
+  <script src="velaris.js?v=20261202135653"></script>
+  <script src="app.js?v=20261202135653"></script>
+  <script src="shaders.js?v=20261202135653"></script>
+  <script src="fx.js?v=20261202135653"></script>
+  <script type="module" src="hero3d.js?v=20261202135653"></script>
 </body>
 </html>

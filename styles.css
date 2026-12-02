@@ -570,3 +570,117 @@ body { background: var(--black); color: var(--white); }
   .qa__plus { width: 30px; height: 30px; }
   .qa__a p { padding-right: 0; font-size: 15px; }
 }
+
+/* =========================================================
+   Шейдерные фоны разделов
+   ========================================================= */
+[data-shader] { isolation: isolate; }
+[data-shader]:not(.sticky) { position: relative; }
+.shader-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; pointer-events: none; }
+.brands, .why { overflow: hidden; }
+.statement__stage[data-shader] .shader-bg { opacity: .9; }
+
+/* =========================================================
+   Заставка
+   ========================================================= */
+html.is-intro { overflow: hidden; }
+.intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; pointer-events: none; }
+.intro__half { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--black); transition: transform 1s cubic-bezier(.76,0,.24,1); }
+.intro__half--t { top: 0; }
+.intro__half--b { bottom: 0; }
+.intro__half--b::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .6; }
+.intro__logo { position: relative; z-index: 1; width: min(360px, 70vw); aspect-ratio: 1140 / 850; transition: opacity .5s, transform 1s cubic-bezier(.76,0,.24,1); animation: introIn 1s cubic-bezier(.2,.8,.2,1) both; }
+.intro__logo svg circle, .intro__logo svg path { animation: introDraw 1.4s ease both; }
+.intro__num { position: absolute; z-index: 1; right: 32px; bottom: 26px; font-size: clamp(48px, 9vw, 120px); font-weight: 800; letter-spacing: -.05em; color: var(--gold); font-variant-numeric: tabular-nums; transition: opacity .4s; }
+.intro__tag { position: absolute; z-index: 1; left: 32px; bottom: 40px; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(245,245,240,.5); transition: opacity .4s; }
+.intro.is-done .intro__half--t { transform: translateY(-101%); }
+.intro.is-done .intro__half--b { transform: translateY(101%); }
+.intro.is-done .intro__logo { opacity: 0; transform: scale(1.4); }
+.intro.is-done .intro__num, .intro.is-done .intro__tag { opacity: 0; }
+@keyframes introIn { from { opacity: 0; transform: scale(.85); filter: blur(10px); } }
+@keyframes introDraw { from { opacity: 0; } }
+
+/* =========================================================
+   Заголовки по словам
+   ========================================================= */
+.split .sw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.split .sw > span { display: inline-block; transform: translateY(105%) rotate(4deg); transform-origin: 0 100%; transition: transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 55ms); }
+.split.in .sw > span { transform: none; }
+
+/* =========================================================
+   Огромная надпись в подвале
+   ========================================================= */
+.footer { overflow: hidden; }
+.footer__big {
+  display: flex; justify-content: center; padding: 40px 0 0; line-height: .8;
+  font-size: clamp(64px, 17.5vw, 300px); font-weight: 800; letter-spacing: -.06em; user-select: none;
+}
+.footer__big span {
+  display: inline-block; transform: translateY(60%); opacity: 0;
+  background: linear-gradient(100deg, var(--forest) 0%, var(--gold) 35%, var(--white) 50%, var(--gold) 65%, var(--forest) 100%);
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity 1s; transition-delay: calc(var(--i) * 60ms);
+  animation: shimmer 6s linear infinite; animation-delay: calc(var(--i) * -0.25s);
+}
+.footer__big.in span { transform: none; opacity: 1; }
+@keyframes shimmer { to { background-position: -300% 0; } }
+
+/* =========================================================
+   Бегущие строки наклоняются от скорости
+   ========================================================= */
+.marquee { will-change: transform; transition: transform .1s linear; }
+
+/* =========================================================
+   Искры
+   ========================================================= */
+.spark { position: fixed; z-index: 300; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--gold); pointer-events: none; box-shadow: 0 0 8px rgba(201,162,39,.8); animation: spark .75s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
+
+/* =========================================================
+   Золотой курсор (только мышь)
+   ========================================================= */
+html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
+.cur-dot, .cur-ring { position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none; will-change: transform; }
+.cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--gold); }
+.cur-ring { width: 0; height: 0; }
+.cur-ring::before {
+  content: ""; position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%;
+  border: 1.5px solid rgba(201,162,39,.7);
+  transition: transform .35s cubic-bezier(.3,1.4,.5,1), background .3s, border-color .3s, opacity .3s;
+}
+.cur-ring span { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); font-size: 10px; font-weight: 800; letter-spacing: .14em; color: var(--black); opacity: 0; transition: opacity .2s; white-space: nowrap; }
+.cur-ring.is-link::before { transform: scale(1.6); background: rgba(201,162,39,.12); border-color: var(--gold); }
+.cur-ring.has-label::before { transform: scale(2.6); background: var(--gold); border-color: var(--gold); }
+.cur-ring.has-label span { opacity: 1; }
+.cur-ring.is-down::before { transform: scale(.8); }
+.cur-ring.is-hidden::before { opacity: 0; }
+
+/* магнитные кнопки двигаются плавно */
+.btn, .totop { transition: translate .35s cubic-bezier(.3,1.4,.5,1), transform .15s, background .2s, color .2s, box-shadow .2s, border-color .2s, opacity .3s; }
+
+/* =========================================================
+   3D-наклон карточек с бликом
+   ========================================================= */
+.tilt { transform-style: preserve-3d; }
+.why__card { position: relative; overflow: hidden; }
+.tilt.is-tilt {
+  transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .12s ease-out, box-shadow .3s;
+  box-shadow: 0 30px 60px -24px rgba(0,0,0,.55);
+}
+.glare {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(245,245,240,.35), rgba(201,162,39,.12) 30%, transparent 60%);
+  mix-blend-mode: soft-light; transition: opacity .3s;
+}
+.tilt.is-tilt .glare { opacity: 1; }
+.ostep .glare { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .split .sw > span, .footer__big span { transform: none; opacity: 1; transition: none; }
+}
+@media (max-width: 560px) {
+  .footer__big { padding-top: 28px; }
+  .intro__num { right: 18px; bottom: 18px; }
+  .intro__tag { left: 18px; bottom: 30px; font-size: 11px; }
+}
