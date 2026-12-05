@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=20261206024155" />
+  <link rel="stylesheet" href="styles.css?v=20261206025206" />
 </head>
 <body>
   <!-- заставка: показывается один раз за визит -->
@@ -43,7 +43,7 @@
 
     <!-- ===== 1. HERO (pinned, scroll-driven) ===== -->
     <section class="hero" data-scroll data-dark>
-      <div class="sticky hero__stage" data-velaris data-velaris-colors="#1f5a3f,#C9A227,#183B2B,#111111" data-velaris-bg="#111111">
+      <div class="sticky hero__stage" data-tracks="hero" data-velaris data-velaris-colors="#1f5a3f,#C9A227,#183B2B,#111111" data-velaris-bg="#111111">
         <div class="hero__grid"></div>
         <div class="hero__glow"></div>
 
@@ -92,7 +92,7 @@
 
     <!-- ===== 3. How it works (pinned + canvas) ===== -->
     <section class="how" id="how" data-scroll data-dark>
-      <div class="sticky how__stage">
+      <div class="sticky how__stage" data-tracks>
         <div class="container how__inner">
           <div class="how__visual">
             <canvas id="flow"></canvas>
@@ -189,7 +189,7 @@
     </section>
 
     <!-- ===== 4b. Когда менять фильтры ===== -->
-    <section class="service" id="service">
+    <section class="service" id="service" data-tracks="light">
       <div class="container">
         <div class="service__head">
           <div>
@@ -271,7 +271,7 @@
     </section>
 
     <!-- ===== 6b. Как заказать ===== -->
-    <section class="order" id="order" data-scroll data-dark>
+    <section class="order" id="order" data-scroll data-dark data-tracks>
       <div class="container">
         <span class="eyebrow reveal">08 — Как заказать</span>
         <h2 class="reveal">Три шага<br />до <span class="accent">чистого мотора</span></h2>
@@ -300,7 +300,7 @@
     </section>
 
     <!-- ===== 6c. Частые вопросы ===== -->
-    <section class="faq" id="faq">
+    <section class="faq" id="faq" data-tracks="light">
       <div class="container faq__wrap">
         <div>
           <span class="eyebrow reveal">09 — Вопросы</span>
@@ -332,7 +332,7 @@
     </section>
 
     <!-- ===== 7. CTA ===== -->
-    <section class="cta" id="contact" data-scroll data-dark data-velaris data-velaris-colors="#1f5a3f,#C9A227,#183B2B,#111111" data-velaris-bg="#111111">
+    <section class="cta" id="contact" data-scroll data-dark data-tracks data-velaris data-velaris-colors="#1f5a3f,#C9A227,#183B2B,#111111" data-velaris-bg="#111111">
       <div class="cta__ring" data-svg="logo"></div>
       <div class="container cta__inner">
         <h2 class="reveal">Не знаете,<br />что подойдёт?</h2>
@@ -359,13 +359,13 @@
   </button>
 
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-  <script src="velaris.js?v=20261206024155"></script>
-  <script src="app.js?v=20261206024155"></script>
-  <script src="shaders.js?v=20261206024155"></script>
-  <script src="tracks.js?v=20261206024155"></script>
-  <script src="tunnel.js?v=20261206024155"></script>
-  <script src="fx.js?v=20261206024155"></script>
-  <script type="module" src="particles.js?v=20261206024155"></script>
-  <script type="module" src="hero3d.js?v=20261206024155"></script>
+  <script src="velaris.js?v=20261206025206"></script>
+  <script src="app.js?v=20261206025206"></script>
+  <script src="shaders.js?v=20261206025206"></script>
+  <script src="tracks.js?v=20261206025206"></script>
+  <script src="tunnel.js?v=20261206025206"></script>
+  <script src="fx.js?v=20261206025206"></script>
+  <script type="module" src="particles.js?v=20261206025206"></script>
+  <script type="module" src="hero3d.js?v=20261206025206"></script>
 </body>
 </html>
