@@ -7,9 +7,9 @@
   <meta name="description" content="Масляные, воздушные, салонные, топливные фильтры и фильтры трансмиссии AUTONEED." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=20261202140523" />
+  <link rel="stylesheet" href="styles.css?v=20261206022436" />
 </head>
 <body>
   <!-- заставка: показывается один раз за визит -->
@@ -79,6 +79,17 @@
       </div>
     </section>
 
+    <!-- ===== 2. Каждая частица на счету (колесо из частиц) ===== -->
+    <section class="dust" id="dust" data-dark>
+      <div class="dust__canvas" id="dustCanvas"></div>
+      <div class="container dust__copy">
+        <span class="eyebrow reveal">02 — Каждая частица на счету</span>
+        <h2 class="dust__title">Пыль, песок, стружка —<br /><span class="accent">фильтр соберёт всё</span></h2>
+        <p class="dust__lead reveal">Тысячи частиц каждый день летят в мотор. Хороший фильтр ловит их и держит при себе — как это колесо из золотой пыли.</p>
+      </div>
+      <div class="dust__hint" aria-hidden="true"><span class="dust__hint-desk">Наведите — частицы разлетятся · Потяните — колесо закрутится</span><span class="dust__hint-mob">Коснитесь и потяните колесо</span></div>
+    </section>
+
     <!-- ===== 3. How it works (pinned + canvas) ===== -->
     <section class="how" id="how" data-scroll data-dark>
       <div class="sticky how__stage">
@@ -91,7 +102,7 @@
             </div>
           </div>
           <div class="how__steps">
-            <span class="eyebrow">02 — Как это работает</span>
+            <span class="eyebrow">03 — Как это работает</span>
             <div class="step is-active" data-step="0">
               <b>01</b>
               <h3>Поток с грязью</h3>
@@ -117,7 +128,7 @@
     <section class="types" id="types" data-scroll data-dark>
       <div class="sticky types__stage" data-shader="pleats">
         <div class="types__head container">
-          <span class="eyebrow">03 — Ассортимент</span>
+          <span class="eyebrow">04 — Ассортимент</span>
           <h2>Пять видов фильтров.<br /><span class="muted">Для легковых и грузовых.</span></h2>
         </div>
         <div class="track" id="track">
@@ -165,12 +176,24 @@
       </div>
     </section>
 
+    <!-- ===== 4c. 3D-тоннель ===== -->
+    <section class="tunnel" id="tunnel" data-dark>
+      <div class="sticky tunnel__stage">
+        <div class="tunnel__world" aria-hidden="true"></div>
+        <div class="tunnel__core">
+          <span class="eyebrow">05 — Подбираем для любой машины</span>
+          <div class="tunnel__ring"><span class="tunnel__brand">Chevrolet</span></div>
+          <p class="tunnel__note">Легковые и грузовые · Пришлите VIN — найдём нужный фильтр</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== 4b. Когда менять фильтры ===== -->
     <section class="service" id="service">
       <div class="container">
         <div class="service__head">
           <div>
-            <span class="eyebrow reveal">04 — Когда менять</span>
+            <span class="eyebrow reveal">06 — Когда менять</span>
             <h2 class="reveal">Вовремя заменённый фильтр —<br /><span>самый дешёвый ремонт</span></h2>
           </div>
           <p class="service__lead reveal">Забитый фильтр не ломается сразу: мотор просто начинает работать хуже, расходует больше топлива и быстрее изнашивается. Вот примерные сроки замены.</p>
@@ -220,7 +243,7 @@
     <!-- ===== 6. Why us ===== -->
     <section class="why" id="why" data-dark data-shader="caustics">
       <div class="container">
-        <span class="eyebrow reveal">05 — Почему AutoNeed</span>
+        <span class="eyebrow reveal">07 — Почему AutoNeed</span>
         <h2 class="reveal">Быстро, выгодно<br />и <span class="accent">без лишних вопросов</span></h2>
         <div class="why__grid">
           <div class="why__card reveal">
@@ -250,7 +273,7 @@
     <!-- ===== 6b. Как заказать ===== -->
     <section class="order" id="order" data-scroll data-dark>
       <div class="container">
-        <span class="eyebrow reveal">06 — Как заказать</span>
+        <span class="eyebrow reveal">08 — Как заказать</span>
         <h2 class="reveal">Три шага<br />до <span class="accent">чистого мотора</span></h2>
         <div class="order__steps">
           <div class="order__line" aria-hidden="true"><span></span></div>
@@ -280,7 +303,7 @@
     <section class="faq" id="faq">
       <div class="container faq__wrap">
         <div>
-          <span class="eyebrow reveal">07 — Вопросы</span>
+          <span class="eyebrow reveal">09 — Вопросы</span>
           <h2 class="reveal">Частые<br /><span>вопросы</span></h2>
         </div>
         <div class="faq__list">
@@ -336,10 +359,12 @@
   </button>
 
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-  <script src="velaris.js?v=20261202140523"></script>
-  <script src="app.js?v=20261202140523"></script>
-  <script src="shaders.js?v=20261202140523"></script>
-  <script src="fx.js?v=20261202140523"></script>
-  <script type="module" src="hero3d.js?v=20261202140523"></script>
+  <script src="velaris.js?v=20261206022436"></script>
+  <script src="app.js?v=20261206022436"></script>
+  <script src="shaders.js?v=20261206022436"></script>
+  <script src="tunnel.js?v=20261206022436"></script>
+  <script src="fx.js?v=20261206022436"></script>
+  <script type="module" src="particles.js?v=20261206022436"></script>
+  <script type="module" src="hero3d.js?v=20261206022436"></script>
 </body>
 </html>

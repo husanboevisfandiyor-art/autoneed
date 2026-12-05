@@ -62,7 +62,7 @@
     walk(el);
     el.classList.add("split");
   }
-  const heads = $$(".service h2, .why h2, .order h2, .faq h2, .cta h2, .types__head h2");
+  const heads = $$(".service h2, .why h2, .order h2, .faq h2, .cta h2, .types__head h2, .dust__title");
   heads.forEach((h) => { h.classList.remove("reveal"); splitWords(h); });
   const headIO = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); headIO.unobserve(e.target); }
