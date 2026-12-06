@@ -12,9 +12,13 @@
   const brandEl = sec.querySelector(".tunnel__brand");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const BRANDS = ["Chevrolet", "BYD", "Kia", "Hyundai", "Toyota", "Isuzu", "MAN", "КАМАЗ", "Volkswagen", "Mercedes-Benz", "Daewoo", "Lexus"];
-  const TYPES = ["Масляные", "Воздушные", "Салонные", "Топливные", "Трансмиссии"];
-  const FACTS = ["Подбор по VIN", "Доставка за день", "−5% самовывоз", "Бесплатно от 1 млн", "Легковые", "Грузовые", "09:00 — 21:00"];
+  const UZ = document.documentElement.lang === "uz";
+  const BRANDS = ["Chevrolet", "BYD", "Kia", "Hyundai", "Toyota", "Isuzu", "MAN", UZ ? "KAMAZ" : "КАМАЗ", "Volkswagen", "Mercedes-Benz", "Daewoo", "Lexus"];
+  const TYPES = UZ ? ["Moy", "Havo", "Salon", "Yoqilg'i", "Transmissiya"] : ["Масляные", "Воздушные", "Салонные", "Топливные", "Трансмиссии"];
+  const FACTS = UZ
+    ? ["VIN bo'yicha tanlash", "Bir kunda yetkazish", "Olib ketishda −5%", "1 mln dan bepul", "Yengil", "Yuk", "09:00 — 21:00"]
+    : ["Подбор по VIN", "Доставка за день", "−5% самовывоз", "Бесплатно от 1 млн", "Легковые", "Грузовые", "09:00 — 21:00"];
+  const TYPE_LABEL = UZ ? "filtrlari" : "фильтры";
 
   let rings = [], spacing = 320, L = 1;
 
@@ -38,7 +42,7 @@
         const tile = document.createElement("div");
         const kind = (i * 7 + k * 3) % 5; // 0–1 марка, 2 вид фильтра, 3 факт, 4 пустая «гофра»
         if (kind <= 1) { tile.className = "ttile ttile--brand"; tile.innerHTML = `<span>${BRANDS[b++ % BRANDS.length]}</span>`; }
-        else if (kind === 2) { tile.className = "ttile ttile--type"; tile.innerHTML = `<small>фильтры</small><span>${TYPES[ty++ % TYPES.length]}</span>`; }
+        else if (kind === 2) { tile.className = "ttile ttile--type"; tile.innerHTML = `<small>${TYPE_LABEL}</small><span>${TYPES[ty++ % TYPES.length]}</span>`; }
         else if (kind === 3) { tile.className = "ttile ttile--fact"; tile.innerHTML = `<span>${FACTS[fa++ % FACTS.length]}</span>`; }
         else { tile.className = "ttile ttile--pleat"; }
         const a = (k / per) * 360 + (i % 2) * (180 / per);

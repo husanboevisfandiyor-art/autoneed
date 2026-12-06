@@ -166,7 +166,8 @@
      Текст, загорающийся по словам
      ========================================================= */
   const stmt = $("#statement");
-  const HL = ["двигатель.", "чистое."];
+  // слова, которые подсвечиваются золотом (свои для каждого языка — в data-hl)
+  const HL = (stmt.dataset.hl || "двигатель.,чистое.").split(",");
   stmt.innerHTML = stmt.textContent.trim().split(/\s+/)
     .map((w) => `<span class="w${HL.includes(w.toLowerCase()) ? " hl" : ""}">${w}</span>`).join(" ");
   const words = $$(".w", stmt);
@@ -174,7 +175,8 @@
   /* =========================================================
      Марки (бегущая строка, двигается от скролла)
      ========================================================= */
-  const BRANDS = ["Chevrolet", "BYD", "Kia", "Hyundai", "Toyota", "Isuzu", "MAN", "КАМАЗ", "Volkswagen", "Mercedes-Benz", "Daewoo", "Lexus"];
+  const UZ = document.documentElement.lang === "uz";
+  const BRANDS = ["Chevrolet", "BYD", "Kia", "Hyundai", "Toyota", "Isuzu", "MAN", UZ ? "KAMAZ" : "КАМАЗ", "Volkswagen", "Mercedes-Benz", "Daewoo", "Lexus"];
   const rowHTML = (list) => list.concat(list).map((b) => `<span>${b}</span><i></i>`).join("");
   $("#rowA").innerHTML = rowHTML(BRANDS);
   $("#rowB").innerHTML = rowHTML([...BRANDS].reverse());

@@ -20,7 +20,8 @@ if (document.fonts) await document.fonts.ready;
 /* ---------- renderer ---------- */
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+  const liteAtStart = !!(window.AN && window.AN.isLite());
+  renderer = new THREE.WebGLRenderer({ antialias: !liteAtStart, alpha: true, powerPreference: "low-power" });
 } catch (e) {
   renderer = null;
 }
@@ -357,7 +358,8 @@ if (renderer) {
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight;
     const mobile = W < 700;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
+    const lite = window.AN && window.AN.isLite();
+    renderer.setPixelRatio(lite ? 0.85 : Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
@@ -365,6 +367,8 @@ if (renderer) {
     viewW = viewH * camera.aspect;
     if (!running) render(performance.now());
   }
+
+  window.addEventListener("an:lite", resize); // тормозит — рисуем 3D в меньшем разрешении
 
   /* ---------- курсор (на компьютере) ---------- */
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };

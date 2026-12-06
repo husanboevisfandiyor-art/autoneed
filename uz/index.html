@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoNeed — avtomobil filtrlari</title>
+  <meta name="description" content="AUTONEED moy, havo, salon, yoqilg'i va transmissiya filtrlari. Bir kun ichida yetkazib berish." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="alternate" hreflang="ru" href="https://husanboevisfandiyor-art.github.io/autoneed/" />
+  <link rel="alternate" hreflang="uz" href="https://husanboevisfandiyor-art.github.io/autoneed/uz/" />
+  <link rel="alternate" hreflang="x-default" href="https://husanboevisfandiyor-art.github.io/autoneed/" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <script src="../perf.js?v=20261206175510"></script>
+  <link rel="stylesheet" href="../styles.css?v=20261206175510" />
+</head>
+<body>
+  <!-- заставка: показывается один раз за визит -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__half intro__half--t"></div>
+    <div class="intro__half intro__half--b"></div>
+    <div class="intro__logo" data-svg="logo"></div>
+    <span class="intro__tag">Avtomobil filtrlari</span>
+    <span class="intro__num">000</span>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo" data-svg="wordmark" aria-label="AutoNeed"></a>
+      <nav class="nav" id="nav">
+        <span class="nav__pill" aria-hidden="true"></span>
+        <a href="#how"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="nav__long">Qanday ishlaydi</span><span class="nav__short">Ishlashi</span></a>
+        <a href="#types"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg><span>Filtrlar</span></a>
+        <a href="#why"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Nega biz</span></a>
+        <a href="#faq"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Savollar</span></a>
+        <a href="#contact"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Aloqa</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Til / Язык">
+        <a class="lang__opt" href="../" data-lang-switch="ru" hreflang="ru">RU</a>
+        <a class="lang__opt is-active" href="./" data-lang-switch="uz" hreflang="uz" aria-current="true">UZ</a>
+      </div>
+      <a class="btn btn--accent btn--sm ihb js-tg" href="#" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.1-7.4c.9-.3 1.7.2 1.4 1.8z"/></svg><span>Telegram</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== 1. HERO (pinned, scroll-driven) ===== -->
+    <section class="hero" data-scroll data-dark>
+      <div class="sticky hero__stage" data-tracks="hero" data-velaris data-velaris-colors="#1f5a3f,#C9A227,#183B2B,#111111" data-velaris-bg="#111111">
+        <div class="hero__grid"></div>
+        <div class="hero__glow"></div>
+
+        <div class="hero__word hero__word--l">AUTO</div>
+        <div class="hero__word hero__word--r">NEED</div>
+
+        <div class="hero__float hero__float--a" data-svg="air"></div>
+        <div class="hero__float hero__float--b" data-svg="fuel"></div>
+        <div class="hero__float hero__float--c" data-svg="cabin"></div>
+
+        <div class="hero__logo" data-svg="logo"></div>
+        <div class="hero__filter" data-svg="oil"></div>
+
+        <div class="hero__copy">
+          <span class="badge"><i></i>09:00 dan 21:00 gacha ishlaymiz</span>
+          <h1>Toza moy.<br /><span class="accent">Toza havo.</span><br />Motorning uzoq umri.</h1>
+        </div>
+
+        <div class="hero__hint">
+          <span class="mouse"><span></span></span>
+          Pastga suring
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. Statement (words light up) ===== -->
+    <section class="statement" data-scroll>
+      <div class="sticky statement__stage" data-shader="ink">
+        <div class="container">
+          <span class="eyebrow">01 — Filtr nima uchun kerak</span>
+          <p class="statement__text" id="statement" data-hl="dvigatelni.,toza">Filtr — kapot ostidagi eng kichik detal, lekin u mashinadagi eng qimmat narsani himoya qiladi: dvigatelni. Chang, qum va metall qirindilari filtrda qoladi, motorga esa faqat toza oqim boradi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. Каждая частица на счету (колесо из частиц) ===== -->
+    <section class="dust" id="dust" data-dark>
+      <div class="dust__canvas" id="dustCanvas"></div>
+      <div class="container dust__copy">
+        <span class="eyebrow reveal">02 — Har bir zarra hisobda</span>
+        <h2 class="dust__title">Chang, qum, qirindi —<br /><span class="accent">filtr hammasini ushlaydi</span></h2>
+        <p class="dust__lead reveal">Har kuni motorga minglab zarralar uchadi. Yaxshi filtr ularni tutib, o'zida saqlab qoladi — xuddi oltin changdan yasalgan mana bu g'ildirak kabi.</p>
+      </div>
+      <div class="dust__hint" aria-hidden="true"><span class="dust__hint-desk">Kursorni yaqinlashtiring — zarralar tarqaladi · Torting — g'ildirak aylanadi</span><span class="dust__hint-mob">G'ildirakka tegib, torting</span></div>
+    </section>
+
+    <!-- ===== 3. How it works (pinned + canvas) ===== -->
+    <section class="how" id="how" data-scroll data-dark>
+      <div class="sticky how__stage" data-tracks>
+        <div class="container how__inner">
+          <div class="how__visual">
+            <canvas id="flow"></canvas>
+            <div class="how__labels">
+              <span>Iflos</span>
+              <span class="accent">Toza</span>
+            </div>
+          </div>
+          <div class="how__steps">
+            <span class="eyebrow">03 — Bu qanday ishlaydi</span>
+            <div class="step is-active" data-step="0">
+              <b>01</b>
+              <h3>Iflos oqim</h3>
+              <p>Moy, havo va yoqilg'iga doimo chang, qurum va mayda metall zarralari tushadi.</p>
+            </div>
+            <div class="step" data-step="1">
+              <b>02</b>
+              <h3>Filtrlovchi qatlam</h3>
+              <p>Gofrirlangan qog'oz va sintetika o'nlab mikron kattalikdagi zarralarni ushlab qoladi.</p>
+            </div>
+            <div class="step" data-step="2">
+              <b>03</b>
+              <h3>Motor toza nafas oladi</h3>
+              <p>Keyin faqat toza oqim o'tadi — kamroq yeyilish, bir maromdagi ish va yoqilg'i tejaladi.</p>
+            </div>
+            <div class="how__bar"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. Horizontal gallery ===== -->
+    <section class="types" id="types" data-scroll data-dark>
+      <div class="sticky types__stage" data-shader="pleats">
+        <div class="types__head container">
+          <span class="eyebrow">04 — Assortiment</span>
+          <h2>Filtrlarning besh turi.<br /><span class="muted">Yengil va yuk mashinalari uchun.</span></h2>
+        </div>
+        <div class="track" id="track">
+          <article class="tcard">
+            <div class="tcard__img" data-svg="oil"></div>
+            <div class="tcard__body">
+              <span class="tcard__n">01</span>
+              <h3>Moy filtrlari</h3>
+              <p>Motor moyini yeyilish mahsulotlari va qurumdan tozalaydi. Moy bilan birga almashtiriladi.</p>
+            </div>
+          </article>
+          <article class="tcard tcard--dark">
+            <div class="tcard__img" data-svg="air"></div>
+            <div class="tcard__body">
+              <span class="tcard__n">02</span>
+              <h3>Havo filtrlari</h3>
+              <p>Silindrlarga chang va qum kirishiga yo'l qo'ymaydi. Changli yo'llarda ayniqsa muhim.</p>
+            </div>
+          </article>
+          <article class="tcard">
+            <div class="tcard__img" data-svg="cabin"></div>
+            <div class="tcard__body">
+              <span class="tcard__n">03</span>
+              <h3>Salon filtrlari</h3>
+              <p>Salonda toza havo: yo'ldagi chang, gul changi va hidlarni ushlab qoladi.</p>
+            </div>
+          </article>
+          <article class="tcard tcard--dark">
+            <div class="tcard__img" data-svg="fuel"></div>
+            <div class="tcard__body">
+              <span class="tcard__n">04</span>
+              <h3>Yoqilg'i filtrlari</h3>
+              <p>Forsunkalar va nasosni yoqilg'idagi kir va suvdan himoya qiladi.</p>
+            </div>
+          </article>
+          <article class="tcard tcard--green">
+            <div class="tcard__img" data-svg="trans"></div>
+            <div class="tcard__body">
+              <span class="tcard__n">05</span>
+              <h3>Transmissiya filtrlari</h3>
+              <p>Avtomat uzatmalar qutisi umrini uzaytiradi: quti moyini toza saqlaydi.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4c. 3D-тоннель ===== -->
+    <section class="tunnel" id="tunnel" data-dark>
+      <div class="sticky tunnel__stage">
+        <div class="tunnel__world" aria-hidden="true"></div>
+        <div class="tunnel__core">
+          <span class="eyebrow">05 — Har qanday mashina uchun tanlaymiz</span>
+          <div class="tunnel__ring"><span class="tunnel__brand">Chevrolet</span></div>
+          <p class="tunnel__note">Yengil va yuk mashinalari · VIN yuboring — kerakli filtrni topamiz</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4b. Когда менять фильтры ===== -->
+    <section class="service" id="service" data-tracks="light">
+      <div class="container">
+        <div class="service__head">
+          <div>
+            <span class="eyebrow reveal">06 — Qachon almashtirish kerak</span>
+            <h2 class="reveal">O'z vaqtida almashtirilgan filtr —<br /><span>eng arzon ta'mir</span></h2>
+          </div>
+          <p class="service__lead reveal">Tiqilib qolgan filtr birdaniga buzilmaydi: motor shunchaki yomonroq ishlay boshlaydi, ko'proq yoqilg'i sarflaydi va tezroq yeyiladi. Mana almashtirishning taxminiy muddatlari.</p>
+        </div>
+
+        <div class="svc reveal" style="--w: 22%">
+          <div class="svc__ico" data-svg="oil"></div>
+          <div class="svc__name">Moy filtri<small>moy almashtirilganda birga</small></div>
+          <div class="svc__bar"><span></span></div>
+          <div class="svc__km">7 000–10 000 km</div>
+        </div>
+        <div class="svc reveal" style="--w: 38%">
+          <div class="svc__ico" data-svg="cabin"></div>
+          <div class="svc__name">Salon filtri<small>yoki yiliga bir marta</small></div>
+          <div class="svc__bar"><span></span></div>
+          <div class="svc__km">10 000–15 000 km</div>
+        </div>
+        <div class="svc reveal" style="--w: 55%">
+          <div class="svc__ico" data-svg="air"></div>
+          <div class="svc__name">Havo filtri<small>changli yo'llarda — tez-tez</small></div>
+          <div class="svc__bar"><span></span></div>
+          <div class="svc__km">15 000–30 000 km</div>
+        </div>
+        <div class="svc reveal" style="--w: 75%">
+          <div class="svc__ico" data-svg="fuel"></div>
+          <div class="svc__name">Yoqilg'i filtri<small>forsunkalarni himoya qiladi</small></div>
+          <div class="svc__bar"><span></span></div>
+          <div class="svc__km">30 000–40 000 km</div>
+        </div>
+        <div class="svc reveal" style="--w: 100%">
+          <div class="svc__ico" data-svg="trans"></div>
+          <div class="svc__name">Transmissiya filtri<small>avtomat quti uchun</small></div>
+          <div class="svc__bar"><span></span></div>
+          <div class="svc__km">40 000–60 000 km</div>
+        </div>
+        <p class="service__note reveal">Muddatlar taxminiy. Aniq oraliqni avtomobilingizga texnik xizmat ko'rsatish reglamentidan qarang — yoki menejerdan so'rang.</p>
+      </div>
+    </section>
+
+    <!-- ===== 5. Brands marquee ===== -->
+    <section class="brands" data-scroll data-dark data-shader="contours">
+      <p class="brands__title container">Mashhur markalar uchun tanlaymiz</p>
+      <div class="marquee marquee--a"><div class="marquee__row" id="rowA"></div></div>
+      <div class="marquee marquee--b"><div class="marquee__row" id="rowB"></div></div>
+    </section>
+
+    <!-- ===== 6. Why us ===== -->
+    <section class="why" id="why" data-dark data-shader="caustics">
+      <div class="container">
+        <span class="eyebrow reveal">07 — Nega AutoNeed</span>
+        <h2 class="reveal">Tez, foydali<br />va <span class="accent">ortiqcha savollarsiz</span></h2>
+        <div class="why__grid">
+          <div class="why__card reveal">
+            <div class="why__num"><span data-count="1">0</span><small>kun</small></div>
+            <h3>Bir kun ichida yetkazish</h3>
+            <p>Ertalab buyurtma bering — kechqurun filtr sizda.</p>
+          </div>
+          <div class="why__card why__card--dark reveal">
+            <div class="why__num"><span data-count="1">0</span><small>mln so'm</small></div>
+            <h3>Bepul yetkazish</h3>
+            <p>1 million so'mdan buyurtma berilsa, yetkazish bizning hisobimizdan.</p>
+          </div>
+          <div class="why__card why__card--green reveal">
+            <div class="why__num">−<span data-count="5">0</span><small>%</small></div>
+            <h3>Olib ketganda chegirma</h3>
+            <p>Buyurtmani o'zingiz olib keting va 5% tejang.</p>
+          </div>
+          <div class="why__card reveal">
+            <div class="why__num"><span data-count="12">0</span><small>soat</small></div>
+            <h3>Soat aloqadamiz</h3>
+            <p>09:00 dan 21:00 gacha — Telegram va telefon orqali javob beramiz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6b. Как заказать ===== -->
+    <section class="order" id="order" data-scroll data-dark data-tracks>
+      <div class="container">
+        <span class="eyebrow reveal">08 — Qanday buyurtma berish</span>
+        <h2 class="reveal">Toza motorgacha<br /><span class="accent">uch qadam</span></h2>
+        <div class="order__steps">
+          <div class="order__line" aria-hidden="true"><span></span></div>
+          <div class="ostep reveal">
+            <div class="ostep__n">1</div>
+            <h3>Telegramga yozing</h3>
+            <p>VIN raqamini yoki avtomobilingiz markasi, modeli va yilini yuboring.</p>
+          </div>
+          <div class="ostep reveal">
+            <div class="ostep__n">2</div>
+            <h3>Tanlovni oling</h3>
+            <p>Menejer mos filtrlarni tanlab, narxini aytadi.</p>
+          </div>
+          <div class="ostep reveal">
+            <div class="ostep__n">3</div>
+            <h3>Yetkazish yoki olib ketish</h3>
+            <p>Bir kun ichida yetkazamiz. 1 mln so'mdan — bepul, olib ketganda — 5% chegirma.</p>
+          </div>
+        </div>
+        <div class="order__cta reveal">
+          <a class="btn btn--accent btn--lg ihb js-tg" href="#" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.1-7.4c.9-.3 1.7.2 1.4 1.8z"/></svg>Telegramga o'tish</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6c. Частые вопросы ===== -->
+    <section class="faq" id="faq" data-tracks="light">
+      <div class="container faq__wrap">
+        <div>
+          <span class="eyebrow reveal">09 — Savollar</span>
+          <h2 class="reveal">Ko'p beriladigan<br /><span>savollar</span></h2>
+        </div>
+        <div class="faq__list">
+          <div class="qa reveal open">
+            <button class="qa__q" aria-expanded="true">Mashinamga filtrni qanday tanlayman?<span class="qa__plus" aria-hidden="true"></span></button>
+            <div class="qa__a"><div><p>Telegramda bizga VIN raqamini yoki marka, model, yil va dvigatel hajmini yozing. Menejer mos filtrlarni tanlab beradi — katalogdan taxmin qilishingiz shart emas.</p></div></div>
+          </div>
+          <div class="qa reveal">
+            <button class="qa__q" aria-expanded="false">Qancha tez yetkazib berasiz?<span class="qa__plus" aria-hidden="true"></span></button>
+            <div class="qa__a"><div><p>Bir kun ichida yetkazamiz. 1 mln so'mdan buyurtma berilsa, yetkazish bepul.</p></div></div>
+          </div>
+          <div class="qa reveal">
+            <button class="qa__q" aria-expanded="false">Buyurtmani o'zim olib ketsam bo'ladimi?<span class="qa__plus" aria-hidden="true"></span></button>
+            <div class="qa__a"><div><p>Ha. Olib ketganda 5% chegirma amal qiladi.</p></div></div>
+          </div>
+          <div class="qa reveal">
+            <button class="qa__q" aria-expanded="false">Yuk mashinalari uchun filtrlar bormi?<span class="qa__plus" aria-hidden="true"></span></button>
+            <div class="qa__a"><div><p>Ha, bizda yengil va yuk avtomobillari uchun filtrlar bor. Modelni yozing — mavjudligini tekshiramiz.</p></div></div>
+          </div>
+          <div class="qa reveal">
+            <button class="qa__q" aria-expanded="false">Siz bilan qachon bog'lanish mumkin?<span class="qa__plus" aria-hidden="true"></span></button>
+            <div class="qa__a"><div><p>Biz 09:00 dan 21:00 gacha ishlaymiz. Telegramga yozing — ish vaqtida javob beramiz.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. CTA ===== -->
+    <section class="cta" id="contact" data-scroll data-dark data-tracks data-velaris data-velaris-colors="#1f5a3f,#C9A227,#183B2B,#111111" data-velaris-bg="#111111">
+      <div class="cta__ring" data-svg="logo"></div>
+      <div class="container cta__inner">
+        <h2 class="reveal">Qaysi biri mos<br />kelishini bilmaysizmi?</h2>
+        <p class="reveal">VIN yoki avtomobil modelini yuboring — menejer bir necha daqiqada filtr tanlab beradi.</p>
+        <div class="cta__btns reveal">
+          <a class="btn btn--accent btn--lg ihb js-tg" href="#" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.1-7.4c.9-.3 1.7.2 1.4 1.8z"/></svg>Telegramga o'tish</a>
+          <a class="btn btn--line btn--lg ihb js-phone" href="tel:+998998156009">+998 99 815 60 09</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-dark>
+    <div class="footer__big" aria-hidden="true">AUTONEED</div>
+    <div class="container footer__inner">
+      <span class="footer__logo" data-svg="wordmark"></span>
+      <span>© <span id="year"></span> AutoNeed</span>
+      <span>AUTONEED avtomobil filtrlari</span>
+    </div>
+  </footer>
+
+  <button class="totop" id="toTop" aria-label="Yuqoriga">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script src="../velaris.js?v=20261206175510"></script>
+  <script src="../app.js?v=20261206175510"></script>
+  <script src="../shaders.js?v=20261206175510"></script>
+  <script src="../tracks.js?v=20261206175510"></script>
+  <script src="../tunnel.js?v=20261206175510"></script>
+  <script src="../analytics.js?v=20261206175510"></script>
+  <script src="../fx.js?v=20261206175510"></script>
+  <script type="module" src="../particles.js?v=20261206175510"></script>
+  <script type="module" src="../hero3d.js?v=20261206175510"></script>
+</body>
+</html>

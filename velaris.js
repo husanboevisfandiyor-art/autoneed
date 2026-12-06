@@ -128,7 +128,9 @@ void main() {
 
     // на телефоне рисуем в меньшем разрешении — фон размытый, разница не видна, а батарея целее
     const resize = () => {
-      const scale = Math.min(window.devicePixelRatio || 1, 2) * (window.innerWidth < 700 ? 0.6 : 0.85);
+      // на слабом устройстве — ещё меньше: фон размытый, а нагрузка падает в разы
+      const lite = window.AN && window.AN.isLite();
+      const scale = lite ? 0.3 : Math.min(window.devicePixelRatio || 1, 2) * (window.innerWidth < 700 ? 0.6 : 0.85);
       canvas.width = Math.max(1, Math.round(container.clientWidth * scale));
       canvas.height = Math.max(1, Math.round(container.clientHeight * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -147,6 +149,7 @@ void main() {
     const stop = () => { running = false; cancelAnimationFrame(raf); };
 
     new ResizeObserver(resize).observe(container);
+    window.addEventListener("an:lite", resize);
     // анимируем только когда блок на экране
     new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(container);
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));

@@ -123,6 +123,7 @@ void main(){
   function mount(host) {
     const kind = host.dataset.shader;
     if (!SHADERS[kind]) return;
+    if (window.AN && window.AN.isLite()) return; // слабое устройство — без шейдерного фона
     const canvas = document.createElement("canvas");
     canvas.className = "shader-bg shader-bg--" + kind;
     canvas.setAttribute("aria-hidden", "true");
@@ -172,6 +173,8 @@ void main(){
     const start = () => { if (reduced) { draw(performance.now()); return; } if (!running) { running = true; raf = requestAnimationFrame(loop); } };
     const stop = () => { running = false; cancelAnimationFrame(raf); };
     new ResizeObserver(resize).observe(host);
+    // если сайт начал тормозить — выключаем этот фон совсем
+    window.addEventListener("an:lite", () => { stop(); canvas.remove(); gl.getExtension("WEBGL_lose_context")?.loseContext(); });
     new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? start() : stop()), { rootMargin: "100px" }).observe(host);
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) return stop();

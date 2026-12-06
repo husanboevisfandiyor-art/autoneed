@@ -105,7 +105,9 @@
     }
 
     let running = false, raf = 0;
-    const loop = (now) => { frame(now); raf = requestAnimationFrame(loop); };
+    let fn = 0;
+    // на слабом устройстве перерисовываем линии через кадр — глазу не заметно, нагрузка вдвое меньше
+    const loop = (now) => { if (!(window.AN && window.AN.isLite() && (fn++ & 1))) frame(now); raf = requestAnimationFrame(loop); };
     const start = () => { if (running || reduced) return; running = true; raf = requestAnimationFrame(loop); };
     const stop = () => { running = false; cancelAnimationFrame(raf); };
     new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? start() : stop())).observe(host);

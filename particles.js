@@ -24,7 +24,8 @@ if (host && section) {
 
     /* ---------- точки из нарисованного колеса ---------- */
     const mobile = window.innerWidth < 700;
-    const COUNT = mobile ? 5000 : 11000;
+    const lite = !!(window.AN && window.AN.isLite());
+    const COUNT = lite ? (mobile ? 2500 : 5000) : (mobile ? 5000 : 11000);
     const S = 512;
     const cv = document.createElement("canvas");
     cv.width = cv.height = S;
@@ -111,13 +112,14 @@ if (host && section) {
     let W = 1, H = 1;
     function resize() {
       W = host.clientWidth; H = host.clientHeight;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const isLite = window.AN && window.AN.isLite();
+      renderer.setPixelRatio(isLite ? 0.85 : Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(W, H, false);
       camera.aspect = W / H; camera.updateProjectionMatrix();
       const viewH = 2 * Math.tan(THREE.MathUtils.degToRad(17.5)) * 9, viewW = viewH * camera.aspect;
       if (W >= 900) { group.position.set(viewW * 0.24, 0, 0); group.scale.setScalar(Math.min(1.0, viewH / 6.4, viewW / 11)); }
       else { group.position.set(0, viewH * 0.18, 0); group.scale.setScalar(Math.min(viewW / 5.4, viewH / 8)); }
-      uniforms.uPixel.value = Math.min(window.devicePixelRatio || 1, 2);
+      uniforms.uPixel.value = isLite ? 0.85 : Math.min(window.devicePixelRatio || 1, 2);
       if (!running) render(performance.now());
     }
 
@@ -165,6 +167,7 @@ if (host && section) {
     }, { threshold: 0.05 }).observe(section);
     document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else { const r = section.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) start(); } });
     new ResizeObserver(resize).observe(host);
+    window.addEventListener("an:lite", resize);
     resize();
     if (reduced) { stop(); render(performance.now()); }
   }
