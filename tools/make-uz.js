@@ -17,7 +17,7 @@ const t = (ru, uz, all = false) => {
 };
 
 /* ---------- язык, адреса, пути к файлам ---------- */
-t('<html lang="ru">', '<html lang="uz">');
+t('<html lang="ru" translate="no">', '<html lang="uz" translate="no">');
 t("<title>AutoNeed — автомобильные фильтры</title>", "<title>AutoNeed — avtomobil filtrlari</title>");
 t('content="Масляные, воздушные, салонные, топливные фильтры и фильтры трансмиссии AUTONEED."', `content="AUTONEED moy, havo, salon, yoqilg'i va transmissiya filtrlari. Bir kun ichida yetkazib berish."`);
 h = h.replace(/(href|src)="(?!https?:|#|\.\.\/|data:|tel:|uz\/|\.\/)([^"]+\.(css|js|svg)(\?[^"]*)?)"/g, '$1="../$2"');
