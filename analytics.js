@@ -16,7 +16,9 @@
   "use strict";
   const ANALYTICS = {
     yandex: "",   // ← номер счётчика Яндекс Метрики
-    google: "",   // ← идентификатор Google Analytics, например "G-ABC123XYZ"
+    // Google: тег GTM-MKQLN8J5 уже вставлен прямо в <head> обеих страниц (как просит Google).
+    // Сюда вписывать "G-..." нужно только если когда-нибудь понадобится второй, отдельный поток.
+    google: "",
   };
 
   const ym_id = String(ANALYTICS.yandex || "").trim();
@@ -34,7 +36,7 @@
   }
 
   /* ---------- Google Analytics 4 ---------- */
-  if (ga_id) {
+  if (ga_id && /^G-/.test(ga_id)) {
     const s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ga_id);
@@ -48,7 +50,8 @@
   /* ---------- цели ---------- */
   function goal(name) {
     if (ym_id && window.ym) window.ym(Number(ym_id), "reachGoal", name);
-    if (ga_id && window.gtag) window.gtag("event", name);
+    // тег Google из <head> (или отдельный G-поток) — событие уйдёт в Google Analytics
+    if (window.gtag) window.gtag("event", name);
   }
   window.AN = window.AN || {};
   window.AN.goal = goal;
