@@ -18,9 +18,24 @@ const t = (ru, uz, all = false) => {
 
 /* ---------- язык, адреса, пути к файлам ---------- */
 t('<html lang="ru" translate="no">', '<html lang="uz" translate="no">');
-t("<title>AutoNeed — автомобильные фильтры</title>", "<title>AutoNeed — avtomobil filtrlari</title>");
-t('content="Масляные, воздушные, салонные, топливные фильтры и фильтры трансмиссии AUTONEED."', `content="AUTONEED moy, havo, salon, yoqilg'i va transmissiya filtrlari. Bir kun ichida yetkazib berish."`);
-h = h.replace(/(href|src)="(?!https?:|#|\.\.\/|data:|tel:|uz\/|\.\/)([^"]+\.(css|js|svg)(\?[^"]*)?)"/g, '$1="../$2"');
+/* ---------- заголовок, описание, превью для Telegram, SEO ---------- */
+const SITE = "https://husanboevisfandiyor-art.github.io/autoneed/";
+t("<title>AutoNeed — автомобильные фильтры с доставкой за день</title>", "<title>AutoNeed — avtomobil filtrlari, bir kunda yetkazib berish</title>");
+t('content="Масляные, воздушные, салонные, топливные фильтры и фильтры трансмиссии AUTONEED для легковых и грузовых авто. Подбор по VIN, доставка в течение дня, бесплатно от 1 млн сум."',
+  `content="AUTONEED moy, havo, salon, yoqilg'i va transmissiya filtrlari — yengil va yuk mashinalari uchun. VIN bo'yicha tanlash, bir kun ichida yetkazish, 1 mln so'mdan bepul."`);
+t(`<link rel="canonical" href="${SITE}" />`, `<link rel="canonical" href="${SITE}uz/" />`);
+t('<meta property="og:locale" content="ru_RU" />\n  <meta property="og:locale:alternate" content="uz_UZ" />', '<meta property="og:locale" content="uz_UZ" />\n  <meta property="og:locale:alternate" content="ru_RU" />');
+t(`<meta property="og:url" content="${SITE}" />`, `<meta property="og:url" content="${SITE}uz/" />`);
+t('<meta property="og:title" content="AutoNeed — автомобильные фильтры с доставкой за день" />', `<meta property="og:title" content="AutoNeed — avtomobil filtrlari, bir kunda yetkazib berish" />`);
+t('<meta property="og:description" content="Масляные, воздушные, салонные, топливные фильтры и фильтры трансмиссии. Подбор по VIN в Telegram, доставка в течение дня." />',
+  `<meta property="og:description" content="Moy, havo, salon, yoqilg'i va transmissiya filtrlari. Telegramda VIN bo'yicha tanlash, bir kun ichida yetkazish." />`);
+t(`${SITE}assets/og-ru.png`, `${SITE}assets/og-uz.png`, true);
+t('<meta property="og:image:alt" content="AutoNeed — автомобильные фильтры" />', '<meta property="og:image:alt" content="AutoNeed — avtomobil filtrlari" />');
+t('"description": "Автомобильные фильтры AUTONEED: масляные, воздушные, салонные, топливные и фильтры трансмиссии для легковых и грузовых авто. Подбор по VIN, доставка в течение дня."',
+  `"description": "AUTONEED avtomobil filtrlari: moy, havo, salon, yoqilg'i va transmissiya filtrlari — yengil va yuk mashinalari uchun. VIN bo'yicha tanlash, bir kun ichida yetkazish."`);
+t(`"url": "${SITE}",`, `"url": "${SITE}uz/",`);
+// относительные пути к файлам сайта: на узбекской странице они на уровень выше
+h = h.replace(/(href|src)="(?!https?:|#|\.\.\/|data:|tel:|uz\/|\.\/)([^"]+\.(css|js|svg|png|jpg|webp)(\?[^"]*)?)"/g, '$1="../$2"');
 t('<a class="lang__opt is-active" href="./" data-lang-switch="ru" hreflang="ru" aria-current="true">RU</a>', '<a class="lang__opt" href="../" data-lang-switch="ru" hreflang="ru">RU</a>');
 t('<a class="lang__opt" href="uz/" data-lang-switch="uz" hreflang="uz">UZ</a>', '<a class="lang__opt is-active" href="./" data-lang-switch="uz" hreflang="uz" aria-current="true">UZ</a>');
 t('aria-label="Язык / Til"', 'aria-label="Til / Язык"');
