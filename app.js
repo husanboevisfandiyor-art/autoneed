@@ -3,7 +3,7 @@
 
   /* ===== Контакты — поменяйте на свои ===== */
   const CONFIG = {
-    telegram: "https://t.me/autoneed_app",      // ссылка на Telegram-бота, например https://t.me/autoneed_bot
+    telegram: "https://t.me/autoneed_app_bot",  // ссылка на Telegram-бота
     phone: "+998998156009",
     phoneLabel: "+998 99 815 60 09",
   };
