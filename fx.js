@@ -42,9 +42,9 @@
       [...node.childNodes].forEach((ch) => {
         if (ch.nodeType === 3) {
           const frag = document.createDocumentFragment();
-          ch.textContent.split(/(\s+)/).forEach((part) => {
+          ch.textContent.split(/([ \t\r\n]+)/).forEach((part) => {
             if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            if (/^[ \t\r\n]+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
             const outer = document.createElement("span");
             outer.className = "sw";
             const inner = document.createElement("span");
@@ -74,20 +74,26 @@
   if (big) {
     big.innerHTML = [...big.textContent].map((c, i) => `<span style="--i:${i}">${c}</span>`).join("");
     new IntersectionObserver(([e]) => { if (e.isIntersecting) big.classList.add("in"); }, { threshold: 0.3 }).observe(big);
+    // блик бежит, только пока надпись на экране
+    new IntersectionObserver((es) => big.classList.toggle("run", es[es.length - 1].isIntersecting)).observe(big);
   }
 
   /* ---------- 4. Наклон бегущих строк от скорости прокрутки ---------- */
-  let lastY = window.scrollY, vel = 0;
-  const marq = $$(".marquee");
+  let lastY = window.scrollY, curY = lastY, vel = 0, velRaf = 0;
+  const marq = $$(".marquee"), brands = $(".brands");
   const velLoop = () => {
-    const y = window.scrollY;
-    vel += ((y - lastY) - vel) * 0.12;
-    lastY = y;
-    const skew = clamp(vel * -0.35, -12, 12);
+    vel += ((curY - lastY) - vel) * 0.12;
+    lastY = curY;
+    const rest = Math.abs(vel) < 0.05;
+    const skew = rest ? 0 : clamp(vel * -0.35, -12, 12);
     marq.forEach((m, i) => (m.style.transform = `skewX(${(i ? -skew : skew).toFixed(2)}deg)`));
-    requestAnimationFrame(velLoop);
+    velRaf = rest ? 0 : requestAnimationFrame(velLoop); // строки успокоились — цикл останавливается
   };
-  if (!reduced && marq.length) requestAnimationFrame(velLoop);
+  if (!reduced && marq.length) window.AN.onScroll((y) => {
+    curY = y;
+    if (velRaf) return;
+    if (window.AN.inView(brands, y)) velRaf = requestAnimationFrame(velLoop); else lastY = y;
+  });
 
   /* ---------- 5. Искры при нажатии на золотую кнопку ---------- */
   document.addEventListener("click", (e) => {

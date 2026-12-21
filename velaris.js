@@ -127,10 +127,11 @@ void main() {
     gl.uniform3fv(u.colors, new Float32Array(colors.flatMap(hexToRgb)));
 
     // на телефоне рисуем в меньшем разрешении — фон размытый, разница не видна, а батарея целее
+    const phone = window.AN.isPhone();
     const resize = () => {
       // на слабом устройстве — ещё меньше: фон размытый, а нагрузка падает в разы
       const lite = window.AN && window.AN.isLite();
-      const scale = lite ? 0.3 : Math.min(window.devicePixelRatio || 1, 2) * (window.innerWidth < 700 ? 0.6 : 0.85);
+      const scale = lite ? 0.3 : Math.min(window.devicePixelRatio || 1, 2) * (phone ? 0.3 : 0.85);
       canvas.width = Math.max(1, Math.round(container.clientWidth * scale));
       canvas.height = Math.max(1, Math.round(container.clientHeight * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -143,15 +144,16 @@ void main() {
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 
-    let raf = 0, running = false;
-    const loop = (t) => { draw(t); raf = requestAnimationFrame(loop); };
-    const start = () => { if (running || reduced) return; running = true; raf = requestAnimationFrame(loop); };
+    let raf = 0, running = false, visible = false, n = 0;
+    // на телефоне — через кадр: фон размытый и медленный
+    const loop = (t) => { if (!phone || (n++ & 1)) draw(t); raf = requestAnimationFrame(loop); };
+    const start = () => { if (running || reduced || !visible || document.hidden) return; running = true; raf = requestAnimationFrame(loop); };
     const stop = () => { running = false; cancelAnimationFrame(raf); };
 
     new ResizeObserver(resize).observe(container);
     window.addEventListener("an:lite", resize);
     // анимируем только когда блок на экране
-    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(container);
+    new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; visible ? start() : stop(); }).observe(container);
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
     resize();
   }

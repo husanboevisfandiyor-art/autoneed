@@ -16,6 +16,7 @@ if (host && section) {
   try { renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "low-power" }); } catch (e) { renderer = null; }
 
   if (renderer) {
+    renderer.debug.checkShaderErrors = false;
     host.appendChild(renderer.domElement);
     section.classList.add("has-dust");
     const scene = new THREE.Scene();
@@ -24,6 +25,7 @@ if (host && section) {
 
     /* ---------- точки из нарисованного колеса ---------- */
     const mobile = window.innerWidth < 700;
+    const maxDpr = window.AN.isPhone() ? 1.5 : 2;
     const lite = !!(window.AN && window.AN.isLite());
     const COUNT = lite ? (mobile ? 2500 : 5000) : (mobile ? 5000 : 11000);
     const S = 512;
@@ -67,7 +69,7 @@ if (host && section) {
       uForce: { value: 0 },
       uAssemble: { value: reduced ? 1 : 0 },
       uSize: { value: mobile ? 34 : 30 },
-      uPixel: { value: Math.min(window.devicePixelRatio || 1, 2) },
+      uPixel: { value: Math.min(window.devicePixelRatio || 1, maxDpr) },
     };
     const mat = new THREE.ShaderMaterial({
       uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -113,13 +115,19 @@ if (host && section) {
     function resize() {
       W = host.clientWidth; H = host.clientHeight;
       const isLite = window.AN && window.AN.isLite();
-      renderer.setPixelRatio(isLite ? 0.85 : Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(isLite ? 0.85 : Math.min(window.devicePixelRatio || 1, maxDpr));
       renderer.setSize(W, H, false);
       camera.aspect = W / H; camera.updateProjectionMatrix();
       const viewH = 2 * Math.tan(THREE.MathUtils.degToRad(17.5)) * 9, viewW = viewH * camera.aspect;
       if (W >= 900) { group.position.set(viewW * 0.24, 0, 0); group.scale.setScalar(Math.min(1.0, viewH / 6.4, viewW / 11)); }
-      else { group.position.set(0, viewH * 0.18, 0); group.scale.setScalar(Math.min(viewW / 5.4, viewH / 8)); }
-      uniforms.uPixel.value = isLite ? 0.85 : Math.min(window.devicePixelRatio || 1, 2);
+      else {
+        // колесо встаёт ровно между шапкой и заголовком, на любой высоте экрана
+        const top = 72, bottom = section.querySelector(".eyebrow").offsetTop - 14;
+        const d = Math.max(120, Math.min(W * 0.82, bottom - top));
+        group.position.set(0, viewH * (0.5 - (top + bottom) / 2 / H), 0);
+        group.scale.setScalar(((d / H) * viewH) / 4.1);
+      }
+      uniforms.uPixel.value = isLite ? 0.85 : Math.min(window.devicePixelRatio || 1, maxDpr);
       if (!running) render(performance.now());
     }
 

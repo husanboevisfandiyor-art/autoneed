@@ -10,6 +10,7 @@
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const AN = window.AN; // общие помощники из perf.js
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   let uid = 0;
 
@@ -41,7 +42,7 @@
 
   const SVG = {
     // полный логотип с кругом
-    logo: () => `<svg viewBox="60 170 1140 850" fill="none" role="img" aria-label="AutoNeed">
+    logo: () => `<svg viewBox="60 90 1140 994" fill="none" role="img" aria-label="AutoNeed">
       <path d="M220 476 A405 405 0 0 1 1026 458" stroke="${G}" stroke-width="11" stroke-linecap="round"/>
       <path d="M230 746 A405 405 0 0 0 1024 746" stroke="${G}" stroke-width="11" stroke-linecap="round"/>
       ${logoCar}${logoWord()}</svg>`,
@@ -188,7 +189,7 @@
   const ctx = canvas.getContext("2d");
   let W = 0, H = 0, DPR = 1;
   const parts = [];
-  let howP = 0, howVisible = false;
+  let howP = 0, howVisible = false, flowRaf = 0;
 
   function sizeCanvas() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -253,7 +254,8 @@
       g.addColorStop(0, `rgba(201,162,39,${.12 * strength})`); g.addColorStop(1, "rgba(201,162,39,0)");
       ctx.fillStyle = g; ctx.fillRect(mx + 14, top, W - mx, bot - top);
     }
-    requestAnimationFrame(drawFlow);
+    // рисуем только пока раздел на экране
+    flowRaf = howVisible ? requestAnimationFrame(drawFlow) : 0;
   }
 
   /* =========================================================
@@ -265,64 +267,84 @@
   const howSec = $(".how"), steps = $$(".step");
   const rowA = $("#rowA"), rowB = $("#rowB"), brands = $(".brands");
   const darkSections = $$("[data-dark]");
+  const statement = $(".statement"), faq = $(".faq");
+  // кому нужна доля прокрутки в CSS (--p): только этим элементам, а не всему разделу
+  const pTargets = new Map([[".hero", ".hero__stage > div"], [".how", ".how__bar span"], [".order", ".order__line span"], [".cta", ".cta__ring"]]
+    .map(([s, t]) => [$(s), $$(t, $(s))]));
+  let svh = 0, pageH = 0, trackDist = 0, rowBHalf = 0, probe = 30, lit = -1, active = -1;
 
+  let lastTopY = 0, goingUp = false;
+  const heroIntro = $(".hero__intro");
   function sizeTypes() {
     // высота секции = горизонтальная длина дорожки + экран
-    const dist = Math.max(0, track.scrollWidth - window.innerWidth);
-    typesSec.style.height = `${window.innerHeight + dist}px`;
+    trackDist = Math.max(0, track.scrollWidth - window.innerWidth);
+    typesSec.style.height = `calc(100svh + ${trackDist}px)`;
+    // всё, что меряется, — здесь, а не на каждом кадре прокрутки
+    svh = $(".sticky").offsetHeight;
+    rowBHalf = rowB.scrollWidth / 2;
+    probe = header.offsetHeight / 2;
+    AN.remeasure();
   }
 
-  function progressOf(el) {
-    const r = el.getBoundingClientRect();
-    const range = r.height - window.innerHeight;
-    return range > 0 ? clamp(-r.top / range) : clamp((window.innerHeight - r.top) / (window.innerHeight + r.height));
+  function progressOf(el, y) {
+    const b = AN.box(el), top = b.top - y;
+    const range = b.height - svh;
+    return range > 0 ? clamp(-top / range) : clamp((svh - top) / (svh + b.height));
   }
 
-  function update() {
-    const y = window.scrollY, vh = window.innerHeight;
-    const max = document.documentElement.scrollHeight - vh;
+  function update(y) {
+    const vh = AN.vh;
+    // сначала все замеры, потом все изменения
+    pageH = AN.box(document.documentElement).height;
+    const ps = sections.map((s) => progressOf(s, y));
+    const max = pageH - vh;
     progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    toTop.classList.toggle("show", y > vh * 1.5);
+    if (Math.abs(y - lastTopY) > 6) { goingUp = y < lastTopY; lastTopY = y; }
+    toTop.classList.toggle("show", goingUp && y > vh * 1.5 && !(AN.isPhone() && AN.inView(faq, y))); // на телефоне не закрываем кнопки «+» в вопросах
+    if (heroIntro) heroIntro.style.visibility = y > vh * 0.45 ? "hidden" : "";
 
-    sections.forEach((s) => s.style.setProperty("--p", progressOf(s).toFixed(4)));
+    sections.forEach((s, i) => {
+      const p = +ps[i].toFixed(4);
+      if (AN.progress.get(s) === p) return;
+      AN.progress.set(s, p);
+      (pTargets.get(s) || []).forEach((t) => t.style.setProperty("--p", p));
+    });
 
     // статья по словам
-    const sp = progressOf($(".statement"));
-    const lit = Math.floor(clamp((sp - .05) / .8) * words.length);
-    words.forEach((w, i) => w.classList.toggle("on", i < lit));
+    const nowLit = Math.floor(clamp((AN.progress.get(statement) - .05) / .8) * words.length);
+    if (nowLit !== lit) { lit = nowLit; words.forEach((w, i) => w.classList.toggle("on", i < lit)); }
 
     // как работает
-    howP = progressOf(howSec);
-    const r = howSec.getBoundingClientRect();
-    howVisible = r.top < vh && r.bottom > 0;
-    const active = Math.min(2, Math.floor(howP * 3));
-    steps.forEach((s, i) => s.classList.toggle("is-active", i === active));
+    howP = AN.progress.get(howSec);
+    howVisible = AN.inView(howSec, y);
+    if (howVisible && !flowRaf) flowRaf = requestAnimationFrame(drawFlow);
+    const nowActive = Math.min(2, Math.floor(howP * 3));
+    if (nowActive !== active) { active = nowActive; steps.forEach((s, i) => s.classList.toggle("is-active", i === active)); }
 
     // горизонтальная галерея
-    const tp = progressOf(typesSec);
-    track.style.transform = `translate3d(${-tp * Math.max(0, track.scrollWidth - window.innerWidth)}px,0,0)`;
+    track.style.transform = `translate3d(${(-AN.progress.get(typesSec) * trackDist).toFixed(1)}px,0,0)`;
 
     // марки
-    const br = brands.getBoundingClientRect();
-    const shift = (vh - br.top) * 0.5;
-    rowA.style.transform = `translate3d(${-shift}px,0,0)`;
-    rowB.style.transform = `translate3d(${shift - rowB.scrollWidth / 2}px,0,0)`;
+    if (AN.inView(brands, y)) {
+      const shift = (svh - (AN.box(brands).top - y)) * 0.5;
+      rowA.style.transform = `translate3d(${-shift}px,0,0)`;
+      rowB.style.transform = `translate3d(${shift - rowBHalf}px,0,0)`;
+    }
 
     // шапка: тёмная или светлая в зависимости от фона под ней
-    const probe = header.offsetHeight / 2;
-    const overDark = darkSections.some((s) => { const b = s.getBoundingClientRect(); return b.top <= probe && b.bottom >= probe; });
+    const overDark = darkSections.some((s) => { const b = AN.box(s); return b.top <= y + probe && b.top + b.height >= y + probe; });
     header.classList.toggle("is-light", !overDark);
     header.classList.toggle("is-dark", overDark && y > 40);
   }
 
-  let ticking = false;
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => { update(); ticking = false; });
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", () => { sizeCanvas(); sizeTypes(); update(); });
+  AN.onScroll(update);
+  // на телефоне при прокрутке прячется панель адреса и меняется высота окна — на это не перестраиваемся
+  let lastW = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (AN.isPhone() && window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    sizeCanvas(); sizeTypes();
+  });
 
   /* ===== Появление и счётчики ===== */
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -376,28 +398,23 @@
   });
   nav.addEventListener("mouseleave", () => { hovered = null; placePill(); });
 
-  let spyTick = false;
+  const navSecs = navLinks.map((a) => document.querySelector(a.getAttribute("href")));
   const touch = window.matchMedia("(hover: none)");
-  function spy() {
+  function spy(y) {
     // на телефоне «наведение» после тапа залипает — при прокрутке отпускаем его
     if (hovered && touch.matches) { hovered = null; placePill(); }
-    const mid = window.innerHeight * 0.45;
-    const found = navLinks.find((a) => {
-      const sec = document.querySelector(a.getAttribute("href"));
-      if (!sec) return false;
-      const r = sec.getBoundingClientRect();
-      return r.top <= mid && r.bottom > mid;
+    const mid = y + AN.vh * 0.45;
+    const found = navLinks.find((a, i) => {
+      if (!navSecs[i]) return false;
+      const b = AN.box(navSecs[i]);
+      return b.top <= mid && b.top + b.height > mid;
     }) || null;
     if (found !== current) { current = found; placePill(); }
   }
-  window.addEventListener("scroll", () => {
-    if (spyTick) return;
-    spyTick = true;
-    requestAnimationFrame(() => { spy(); spyTick = false; });
-  }, { passive: true });
+  AN.onScroll(spy);
   window.addEventListener("resize", placePill);
   document.fonts && document.fonts.ready.then(placePill);
-  spy();
+  spy(window.scrollY);
 
   /* ===== Частые вопросы: раскрытие ответа ===== */
   $$(".qa__q").forEach((q) => q.addEventListener("click", () => {
@@ -413,7 +430,6 @@
   /* ===== Старт ===== */
   sizeCanvas();
   sizeTypes();
-  update();
-  requestAnimationFrame(drawFlow);
-  document.fonts && document.fonts.ready.then(() => { sizeTypes(); update(); });
+  update(window.scrollY);
+  document.fonts && document.fonts.ready.then(sizeTypes);
 })();

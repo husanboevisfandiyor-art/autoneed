@@ -50,7 +50,10 @@ t("<span>Контакты</span></a>", "<span>Aloqa</span></a>");
 
 /* ---------- 1. первый экран ---------- */
 t("Работаем с 09:00 до 21:00", "09:00 dan 21:00 gacha ishlaymiz");
-t('<h1>Чистое масло.<br /><span class="accent">Чистый воздух.</span><br />Долгая жизнь мотора.</h1>', '<h1>Toza moy.<br /><span class="accent">Toza havo.</span><br />Motorning uzoq umri.</h1>');
+t("<h1>Фильтры для легковых и&nbsp;грузовых авто</h1>", "<h1>Yengil va yuk mashinalari uchun&nbsp;filtrlar</h1>");
+t("<p>Масляные, воздушные, салонные, топливные и для АКПП. Доставка в течение дня</p>", "<p>Moy, havo, salon, yoqilg'i va avtomat quti filtrlari. Bir kun ichida yetkazamiz</p>");
+t("Подобрать по VIN</a>", "VIN bo'yicha tanlash</a>");
+t('<h2>Чистое масло<br /><span class="accent">Чистый воздух</span><br />Долгая жизнь мотора</h2>', '<h2>Toza moy<br /><span class="accent">Toza havo</span><br />Motorning uzoq umri</h2>');
 t("Листайте вниз", "Pastga suring");
 
 /* ---------- 01 зачем нужен фильтр ---------- */
@@ -61,7 +64,7 @@ t("Фильтр — самая маленькая деталь под капот
 
 /* ---------- 02 частицы ---------- */
 t("02 — Каждая частица на счету", "02 — Har bir zarra hisobda");
-t('Пыль, песок, стружка —<br /><span class="accent">фильтр соберёт всё</span>', 'Chang, qum, qirindi —<br /><span class="accent">filtr hammasini ushlaydi</span>');
+t('Пыль, песок, стружка&nbsp;—<br /><span class="accent">фильтр соберёт всё</span>', 'Chang, qum, qirindi&nbsp;—<br /><span class="accent">filtr hammasini ushlaydi</span>');
 t("Тысячи частиц каждый день летят в мотор. Хороший фильтр ловит их и держит при себе — как это колесо из золотой пыли.",
   "Har kuni motorga minglab zarralar uchadi. Yaxshi filtr ularni tutib, o'zida saqlab qoladi — xuddi oltin changdan yasalgan mana bu g'ildirak kabi.");
 t("Наведите — частицы разлетятся · Потяните — колесо закрутится", "Kursorni yaqinlashtiring — zarralar tarqaladi · Torting — g'ildirak aylanadi");
@@ -98,7 +101,7 @@ t("Легковые и грузовые · Пришлите VIN — найдём
 
 /* ---------- 06 когда менять ---------- */
 t("06 — Когда менять", "06 — Qachon almashtirish kerak");
-t("Вовремя заменённый фильтр —<br /><span>самый дешёвый ремонт</span>", "O'z vaqtida almashtirilgan filtr —<br /><span>eng arzon ta'mir</span>");
+t("Вовремя заменённый фильтр&nbsp;—<br /><span>самый дешёвый ремонт</span>", "O'z vaqtida almashtirilgan filtr&nbsp;—<br /><span>eng arzon ta'mir</span>");
 t("Забитый фильтр не ломается сразу: мотор просто начинает работать хуже, расходует больше топлива и быстрее изнашивается. Вот примерные сроки замены.",
   "Tiqilib qolgan filtr birdaniga buzilmaydi: motor shunchaki yomonroq ishlay boshlaydi, ko'proq yoqilg'i sarflaydi va tezroq yeyiladi. Mana almashtirishning taxminiy muddatlari.");
 t("Масляный<small>вместе с заменой масла</small>", "Moy filtri<small>moy almashtirilganda birga</small>");
@@ -125,8 +128,8 @@ t("При заказе от 1 миллиона сум доставка за на
 t("<h3>Скидка за самовывоз</h3>", "<h3>Olib ketganda chegirma</h3>");
 t("Заберите заказ сами и сэкономьте 5%.", "Buyurtmani o'zingiz olib keting va 5% tejang.");
 t("<small>часов</small>", "<small>soat</small>");
-t("<h3>Часов на связи</h3>", "<h3>Soat aloqadamiz</h3>");
-t("С 09:00 до 21:00 — отвечаем в Telegram и по телефону.", "09:00 dan 21:00 gacha — Telegram va telefon orqali javob beramiz.");
+t("<h3>На связи с 9 до 21</h3>", "<h3>9 dan 21 gacha aloqadamiz</h3>");
+t("Отвечаем в Telegram и по телефону.", "Telegram va telefon orqali javob beramiz.");
 
 /* ---------- 08 как заказать ---------- */
 t("08 — Как заказать", "08 — Qanday buyurtma berish");

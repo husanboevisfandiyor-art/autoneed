@@ -123,7 +123,9 @@ void main(){
   function mount(host) {
     const kind = host.dataset.shader;
     if (!SHADERS[kind]) return;
-    if (window.AN && window.AN.isLite()) return; // слабое устройство — без шейдерного фона
+    const phone = window.AN.isPhone();
+    if (window.AN.isLite()) return; // слабое устройство — без шейдерного фона
+    if (phone && kind === "contours") return; // на телефоне без золотых линий под текстом
     const canvas = document.createElement("canvas");
     canvas.className = "shader-bg shader-bg--" + kind;
     canvas.setAttribute("aria-hidden", "true");
@@ -159,17 +161,20 @@ void main(){
       if (!running) draw(performance.now());
     };
     const draw = (now) => {
-      const r = host.getBoundingClientRect();
-      const tx = (mouse.x - r.left) / r.width, ty = 1 - (mouse.y - r.top) / r.height;
-      sm.x += ((isFinite(tx) ? tx : 0.5) - sm.x) * 0.06;
-      sm.y += ((isFinite(ty) ? ty : 0.5) - sm.y) * 0.06;
+      if (!phone) { // курсора на телефоне нет — и мерить нечего
+        const r = host.getBoundingClientRect();
+        const tx = (mouse.x - r.left) / r.width, ty = 1 - (mouse.y - r.top) / r.height;
+        sm.x += ((isFinite(tx) ? tx : 0.5) - sm.x) * 0.06;
+        sm.y += ((isFinite(ty) ? ty : 0.5) - sm.y) * 0.06;
+      }
       gl.uniform1f(u.time, now / 1000);
       gl.uniform2f(u.mouse, sm.x, sm.y);
-      gl.uniform1f(u.p, scrollHost ? parseFloat(getComputedStyle(scrollHost).getPropertyValue("--p")) || 0 : 0);
+      gl.uniform1f(u.p, window.AN.progress.get(scrollHost) || 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
-    let running = false, raf = 0;
-    const loop = (now) => { draw(now); raf = requestAnimationFrame(loop); };
+    let running = false, raf = 0, n = 0;
+    // на телефоне — через кадр: фон плывёт медленно, разницы не видно
+    const loop = (now) => { if (!phone || (n++ & 1)) draw(now); raf = requestAnimationFrame(loop); };
     const start = () => { if (reduced) { draw(performance.now()); return; } if (!running) { running = true; raf = requestAnimationFrame(loop); } };
     const stop = () => { running = false; cancelAnimationFrame(raf); };
     new ResizeObserver(resize).observe(host);

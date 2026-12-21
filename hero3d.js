@@ -32,6 +32,7 @@ if (renderer) {
   canvas.setAttribute("aria-hidden", "true");
   stage.appendChild(canvas);
   stage.classList.add("has-3d");
+  renderer.debug.checkShaderErrors = false; // проверка шейдеров останавливает страницу на доли секунды
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -234,11 +235,39 @@ if (renderer) {
   /* ---------- объекты и их места на экране ---------- */
   // x, y — место на экране (-1…1), size — ширина в долях от меньшей стороны экрана,
   // fly — куда улетает при прокрутке, rot — базовый наклон
-  const items = [
-    { obj: panelFilter(M.paper, "air"),    base: 2.16, desk: { x: -0.62, y: 0.46, size: 0.26 }, mob: { x: -0.46, y: 0.58, size: 0.38 }, fly: [-0.8, 1.0],  rot: [0.35, 0.5, -0.28], phase: 0 },
-    { obj: fuelFilter(),                   base: 2.2,  desk: { x: 0.68, y: 0.5,  size: 0.22 }, mob: { x: 0.6,  y: 0.64, size: 0.3  }, fly: [0.8, 1.2],   rot: [0.2, 0, 0.5],      phase: 1.7, spinAxis: true },
-    { obj: panelFilter(M.carbon, "cabin"), base: 2.16, desk: { x: 0.62, y: -0.5, size: 0.24 }, mob: { x: 0.44, y: -0.53, size: 0.34 }, fly: [0.8, -0.9], rot: [-0.4, -0.45, 0.2], phase: 3.1 },
+  const parts = [
+    { obj: panelFilter(M.paper, "air"),    base: 2.16, desk: { x: -0.62, y: 0.46, size: 0.26 }, fly: [-0.8, 1.0],  rot: [0.35, 0.5, -0.28], phase: 0 },
+    { obj: fuelFilter(),                   base: 2.2,  desk: { x: 0.68, y: 0.5,  size: 0.22 }, fly: [0.8, 1.2],   rot: [0.2, 0, 0.5],      phase: 1.7, spinAxis: true },
+    { obj: panelFilter(M.carbon, "cabin"), base: 2.16, desk: { x: 0.85, y: -0.6, size: 0.21 }, fly: [0.8, -0.9], rot: [-0.4, -0.45, 0.2], phase: 3.1 },
   ];
+  /* Каждая модель собрана из десятков деталей. Склеиваем детали одного материала
+     в одну: выглядит так же, а рисуется в несколько раз быстрее. */
+  function bake(group) {
+    group.updateMatrixWorld(true);
+    const byMat = new Map();
+    group.traverse((o) => { if (o.isMesh) (byMat.get(o.material) || byMat.set(o.material, []).get(o.material)).push(o); });
+    const out = new THREE.Group();
+    byMat.forEach((meshes, mat) => {
+      const pos = [], nor = [], uv = [], idx = [];
+      meshes.forEach((m) => {
+        const g = m.geometry.clone().applyMatrix4(m.matrixWorld), a = g.attributes, base = pos.length / 3;
+        for (const v of a.position.array) pos.push(v);
+        for (const v of a.normal.array) nor.push(v);
+        for (const v of a.uv.array) uv.push(v);
+        if (g.index) for (const i of g.index.array) idx.push(base + i);
+        else for (let i = 0; i < a.position.count; i++) idx.push(base + i);
+        g.dispose();
+      });
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+      geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+      geo.setIndex(idx);
+      out.add(new THREE.Mesh(geo, mat));
+    });
+    return out;
+  }
+  const items = parts.map((it) => ({ ...it, obj: bake(it.obj) }));
   items.forEach((it) => scene.add(it.obj));
 
   /* ---------- большой масляный фильтр ---------- */
@@ -326,10 +355,19 @@ if (renderer) {
     return (a) => mats.forEach((m) => { m.opacity = m.userData.base * a; m.visible = a > 0.01; });
   }
 
-  const oil = oilFilter();
+  const oil = bake(oilFilter());
   const oilFade = fadeable(oil);
   scene.add(oil);
   stage.classList.add("has-3d-oil");
+  // запасные картинки больше не нужны: невидимые, но при прокрутке пересчитываются
+  stage.querySelectorAll(".hero__float, .hero__filter").forEach((el) => el.remove());
+
+  // готовим всё заранее, чтобы первая прокрутка не дёргалась
+  const warm = () => {
+    scene.traverse((o) => { if (o.material && o.material.map) renderer.initTexture(o.material.map); });
+    renderer.compileAsync(scene, camera).catch(() => {});
+  };
+  warm();
 
   /* ---------- объёмные буквы AUTO / NEED сзади ---------- */
   const words = [];
@@ -349,15 +387,30 @@ if (renderer) {
       return { grp, width, side, fade: fadeable(grp) };
     };
     words.push(make("AUTO", 0xf5f5f0, 0.45, -1), make("NEED", 0xc9a227, 0.85, 1));
+    warm();
     stage.classList.add("has-3d-words");
+    stage.querySelectorAll(".hero__word").forEach((el) => el.remove());
     if (!running) render(performance.now());
   }).catch(() => { /* шрифт не загрузился — остаются обычные контурные буквы */ });
 
   /* ---------- размер ---------- */
   let W = 1, H = 1, viewW = 1, viewH = 1;
+  const logoEl = stage.querySelector(".hero__logo"), introEl = stage.querySelector(".hero__intro"), headerEl = document.querySelector(".header");
+  /* На телефоне места моделей считаем от настоящих блоков:
+     верхние две — под шапкой по углам, третья — справа между логотипом и заголовком. */
+  function placeOnPhone() {
+    const top = headerEl.offsetHeight + 14, cy = logoEl.offsetTop, textTop = introEl.offsetTop;
+    const big = Math.min(0.29 * W, 170, (cy - top) * 0.72);
+    const small = Math.min(0.23 * W, 140, (textTop - cy - logoEl.offsetWidth * 0.12) * 0.8);
+    const at = (px, py, w) => ({ x: (px / W) * 2 - 1, y: 1 - (py / H) * 2, size: w / Math.min(W, H) });
+    items[0].mob = at(W * 0.03 + big * 0.55, top + big * 0.5, big);
+    items[1].mob = at(W * 0.97 - big * 0.42, top + big * 0.55, big * 0.94);
+    items[2].mob = at(W * 0.97 - small * 0.55, textTop - small * 0.62, small);
+  }
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight;
-    const mobile = W < 700;
+    const mobile = W <= 960;
+    if (mobile) placeOnPhone();
     const lite = window.AN && window.AN.isLite();
     renderer.setPixelRatio(lite ? 0.85 : Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
     renderer.setSize(W, H, false);
@@ -381,8 +434,8 @@ if (renderer) {
   /* ---------- кадр ---------- */
   function render(now) {
     const t = now / 1000;
-    const p = parseFloat(getComputedStyle(hero).getPropertyValue("--p")) || 0;
-    const mobile = W < 700;
+    const p = window.AN.progress.get(hero) || 0;
+    const mobile = W <= 960;
     const vmin = Math.min(W, H);
     mouse.x += (mouse.tx - mouse.x) * 0.05;
     mouse.y += (mouse.ty - mouse.y) * 0.05;
@@ -394,7 +447,7 @@ if (renderer) {
       const o = it.obj;
       o.scale.setScalar(scale * (1 + p * 0.25));
 
-      const bob = reduced ? 0 : Math.sin(t * 0.9 + it.phase) * 0.012;
+      const bob = reduced ? 0 : Math.sin(t * 0.9 + it.phase) * (mobile ? 0.0015 : 0.012);
       o.position.x = ((pos.x + it.fly[0] * p) * viewW) / 2 + mouse.x * 0.15 * (i + 1);
       o.position.y = ((pos.y + it.fly[1] * p + bob * 8) * viewH) / 2 - mouse.y * 0.1 * (i + 1);
       o.position.z = Math.sin(t * 0.6 + it.phase) * 0.3;
@@ -414,7 +467,7 @@ if (renderer) {
 
     // большой масляный фильтр (проявляется после логотипа, растёт и поворачивается)
     const appear = Math.min(1, Math.max(0, (p - 0.1) * 6));
-    const basePx = mobile ? 0.58 * W : Math.min(340, Math.max(200, 0.3 * vmin));
+    const basePx = mobile ? Math.min(0.58 * W, 0.34 * H) : Math.min(340, Math.max(200, 0.3 * vmin));
     oil.scale.setScalar(((basePx * (0.7 + 0.6 * p)) / W) * viewW / 2.0);
     const bobPx = reduced ? 0 : Math.sin(t * 1.25) * 6;
     const yPx = (mobile ? 0.13 * H : 0.1 * H) + p * 0.06 * H + bobPx;
@@ -424,7 +477,7 @@ if (renderer) {
 
     // объёмные буквы AUTO / NEED: разъезжаются в стороны при прокрутке
     if (words.length) {
-      const fs = mobile ? 0.3 * W : Math.min(340, Math.max(90, 0.22 * W));
+      const fs = mobile ? Math.min(0.3 * W, 180) : Math.min(340, Math.max(90, 0.22 * W));
       const zW = -2.5;
       const upp = (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.position.z - zW)) / H;
       const a = Math.min(1, Math.max(0, (p - 0.08) * 6));
@@ -442,11 +495,11 @@ if (renderer) {
   }
 
   /* ---------- цикл: только пока первый экран виден ---------- */
-  let running = false, raf = 0;
+  let running = false, raf = 0, visible = false;
   const loop = (now) => { render(now); raf = requestAnimationFrame(loop); };
-  const start = () => { if (reduced) { render(performance.now()); return; } if (running) return; running = true; raf = requestAnimationFrame(loop); };
+  const start = () => { if (reduced) { render(performance.now()); return; } if (running || !visible || document.hidden) return; running = true; raf = requestAnimationFrame(loop); };
   const stop = () => { running = false; cancelAnimationFrame(raf); };
-  new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? start() : stop())).observe(stage);
+  new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; visible ? start() : stop(); }).observe(stage);
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
   new ResizeObserver(resize).observe(stage);
   resize();

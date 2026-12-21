@@ -20,7 +20,8 @@
     : ["Подбор по VIN", "Доставка за день", "−5% самовывоз", "Бесплатно от 1 млн", "Легковые", "Грузовые", "09:00 — 21:00"];
   const TYPE_LABEL = UZ ? "filtrlari" : "фильтры";
 
-  let rings = [], spacing = 320, L = 1;
+  const AN = window.AN;
+  let rings = [], spacing = 320, L = 1, fade = 3600, steps = 40;
 
   function build() {
     const mobile = window.innerWidth < 700;
@@ -29,7 +30,9 @@
     spacing = tileH + 40;
     const per = Math.max(8, Math.floor((2 * Math.PI * R) / (tileW + 16)));
     const N = mobile ? 12 : 14;
+    fade = AN.isPhone() ? 1700 : 3600; // на телефоне дальние кольца растворяются раньше — вдвое меньше слоёв
     L = N * spacing + 600;
+    steps = AN.isPhone() ? 16 : 40;
     world.innerHTML = "";
     rings = [];
     let b = 0, ty = 0, fa = 0;
@@ -53,27 +56,32 @@
       }
       ring.style.transform = `translateZ(${z}px)`;
       world.appendChild(ring);
-      rings.push({ el: ring, z });
+      rings.push({ el: ring, z, tiles: [...ring.children] });
     }
-    update();
+    lastP = -1;
+    update(window.scrollY);
   }
 
-  function progress() {
-    const r = sec.getBoundingClientRect();
-    const range = r.height - window.innerHeight;
-    return range > 0 ? Math.min(1, Math.max(0, -r.top / range)) : 0;
+  const stage = sec.querySelector(".tunnel__stage"), ringEl = sec.querySelector(".tunnel__ring");
+  function progress(y) {
+    const b = AN.box(sec), range = b.height - AN.box(stage).height;
+    return range > 0 ? Math.min(1, Math.max(0, (y - b.top) / range)) : 0;
   }
 
-  let lastBrand = -1;
-  function update() {
-    const p = reduced ? 0.3 : progress();
+  let lastBrand = -1, lastP = -1;
+  function update(y) {
+    const p = reduced ? 0.3 : progress(y);
+    if (p === lastP) return; // раздел не на экране — ничего не трогаем
+    lastP = p;
     const travel = p * (L - 300);
     world.style.transform = `translateZ(${travel}px) rotateZ(${p * 70}deg)`;
     rings.forEach((r) => {
       const ze = r.z + travel; // >0 — уже пролетели
-      let o = ze > 0 ? 1 - ze / 260 : 1 + ze / 3600;
-      o = Math.max(0, Math.min(1, o));
-      r.el.style.setProperty("--o", o.toFixed(3)); // прозрачность на плитках: opacity на самом кольце «сплющила» бы 3D
+      let o = ze > 0 ? 1 - ze / 260 : 1 + ze / fade;
+      o = Math.round(Math.max(0, Math.min(1, o)) * steps) / steps;
+      if (o === r.o) return;
+      r.o = o;
+      r.tiles.forEach((t) => { t.style.opacity = o; }); // прозрачность на плитках: opacity на самом кольце «сплющила» бы 3D
       r.el.style.visibility = o < 0.01 ? "hidden" : "visible";
     });
     const idx = Math.min(BRANDS.length - 1, Math.floor(p * BRANDS.length));
@@ -84,18 +92,15 @@
       brandEl.textContent = BRANDS[idx];
       brandEl.classList.add("is-in");
     }
-    sec.style.setProperty("--tp", p.toFixed(4));
+    ringEl.style.setProperty("--tp", p.toFixed(4));
+    brandEl.style.setProperty("--tp", p.toFixed(4));
   }
 
-  let ticking = false;
-  window.addEventListener("scroll", () => {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(() => { update(); ticking = false; });
-  }, { passive: true });
+  AN.onScroll(update);
   // перестраиваем только при смене ширины (на телефоне высота меняется от панели адреса при прокрутке)
   let rt, lastW = window.innerWidth;
   window.addEventListener("resize", () => {
-    if (window.innerWidth === lastW) return update();
+    if (window.innerWidth === lastW) return;
     lastW = window.innerWidth;
     clearTimeout(rt); rt = setTimeout(build, 200);
   });

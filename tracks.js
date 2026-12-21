@@ -2,6 +2,8 @@
    Золотые линии-«трассы» в фоне разделов (как у сайта Хэмилтона).
    Петли медленно перетекают, по каждой едет светящийся «болид»,
    курсор отталкивает линии.
+   Только на компьютере: на телефоне линии мешали читать, поэтому там
+   не создаётся ни сами линии, ни их анимация.
    Подключение:  <div data-tracks>          — тёмный фон
                  <div data-tracks="light">  — молочный фон
                  <div data-tracks="hero">   — первый экран (больше петель,
@@ -11,6 +13,7 @@
   "use strict";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const NS = "http://www.w3.org/2000/svg";
+  const AN = window.AN;
   const mouse = { x: -9999, y: -9999 };
   window.addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
 
@@ -68,7 +71,7 @@
     const sm = { x: -9999, y: -9999 };
     function frame(now) {
       const t = now / 1000;
-      const p = scrollHost ? parseFloat(getComputedStyle(scrollHost).getPropertyValue("--p")) || 0 : 0;
+      const p = AN.progress.get(scrollHost) || 0;
       const rect = host.getBoundingClientRect();
       sm.x += (mouse.x - rect.left - sm.x) * 0.08; sm.y += (mouse.y - rect.top - sm.y) * 0.08;
       // для высоких разделов размер петель считаем от ширины экрана, а не от высоты блока
@@ -110,15 +113,30 @@
     const loop = (now) => { if (!(window.AN && window.AN.isLite() && (fn++ & 1))) frame(now); raf = requestAnimationFrame(loop); };
     const start = () => { if (running || reduced) return; running = true; raf = requestAnimationFrame(loop); };
     const stop = () => { running = false; cancelAnimationFrame(raf); };
-    new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? start() : stop())).observe(host);
-    document.addEventListener("visibilitychange", () => {
+    const io = new IntersectionObserver((es) => (es[es.length - 1].isIntersecting && !document.hidden ? start() : stop()));
+    const ro = new ResizeObserver(resize);
+    io.observe(host); ro.observe(host);
+    const onVis = () => {
       if (document.hidden) return stop();
       const r = host.getBoundingClientRect();
       if (r.bottom > 0 && r.top < window.innerHeight) start();
-    });
-    new ResizeObserver(resize).observe(host);
-    if (reduced) window.addEventListener("scroll", () => frame(performance.now()), { passive: true });
+    };
+    const onScroll = () => frame(performance.now());
+    document.addEventListener("visibilitychange", onVis);
+    if (reduced) window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      stop(); io.disconnect(); ro.disconnect(); svg.remove();
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("scroll", onScroll);
+    };
   }
 
-  document.querySelectorAll("[data-tracks]").forEach(mount);
+  // компьютер — рисуем; окно сузили до размера телефона — убираем совсем
+  let unmount = [];
+  const sync = () => {
+    unmount.forEach((fn) => fn());
+    unmount = AN.isPhone() ? [] : [...document.querySelectorAll("[data-tracks]")].map(mount);
+  };
+  sync();
+  AN.onPhoneChange(sync);
 })();
