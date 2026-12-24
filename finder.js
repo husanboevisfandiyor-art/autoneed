@@ -83,7 +83,7 @@
       if (type === "diff") r.hidden = !found.length;
       else if (fixed) { // электромобилю нужен только салонный фильтр
         const o = engine.selectedOptions && engine.selectedOptions[0], only = o && o.dataset.only;
-        r.hidden = !!only && only !== type;
+        r.hidden = (!!only && only !== type) || (type === "trans" && !found.length && window.AN_GEAR(engine.value) === "механика"); // на механике такого фильтра нет
       }
       if (r.hidden) st.picked.delete(type);
       r.disabled = !ok;
