@@ -21,7 +21,7 @@
       для которых он есть в этом списке.
    ========================================================= */
 window.AN_CARS = {
-  "Chevrolet": ["Cobalt", "Gentra", "Nexia 3", "Spark", "Damas", "Labo", "Lacetti", "Onix", "Tracker", "Captiva", "Malibu", "Equinox", "Trailblazer", "Traverse", "Tahoe", "Orlando"],
+  "Chevrolet": ["Cobalt", "Gentra", "Nexia 3", "Spark", "Damas", "Labo", "Lacetti", "Onix", "Tracker", "Captiva", "Malibu", "Equinox", "Trailblazer", "Traverse", "Tahoe", "Orlando", "Cruze", "Epica", "Aveo", "Monza"],
   "BYD": ["Song Plus DM-i", "Yuan Up", "Song Pro DM-i", "Chazor", "Qin Plus DM-i", "Han DM-i", "Tang DM-i"],
   "Kia": ["K5", "K3", "Sportage", "Sorento", "Seltos", "Sonet", "Carnival", "Cerato", "Rio", "K8", "Bongo"],
   "Hyundai": ["Sonata", "Elantra", "Tucson", "Santa Fe", "Creta", "Mufasa", "Accent", "Palisade", "Staria", "Porter", "H-1"],
