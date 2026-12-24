@@ -52,7 +52,26 @@ t("<span>Контакты</span></a>", "<span>Aloqa</span></a>");
 t("Работаем с 09:00 до 21:00", "09:00 dan 21:00 gacha ishlaymiz");
 t("<h1>Фильтры для легковых и&nbsp;грузовых авто</h1>", "<h1>Yengil va yuk mashinalari uchun&nbsp;filtrlar</h1>");
 t("<p>Масляные, воздушные, салонные, топливные и для АКПП. Доставка в течение дня</p>", "<p>Moy, havo, salon, yoqilg'i va avtomat quti filtrlari. Bir kun ichida yetkazamiz</p>");
-t("Подобрать по VIN</a>", "VIN bo'yicha tanlash</a>");
+t(">Выбрать машину</a>", ">Mashinani tanlash</a>");
+t("По VIN</a>", "VIN orqali</a>");
+
+/* ---------- подбор по машине ---------- */
+t('Фильтры <span class="accent">на вашу машину</span>', 'Mashinangiz uchun <span class="accent">filtrlar</span>');
+t('<h3 id="fL1">Марка</h3>', '<h3 id="fL1">Marka</h3>');
+t('<h3 id="fL2">Модель</h3>', '<h3 id="fL2">Model</h3>');
+t("<span>Напишите модель</span>", "<span>Modelni yozing</span>");
+t('aria-live="polite">Выберите машину</h3>', 'aria-live="polite">Mashinangizni tanlang</h3>');
+t("<span>Год</span>", "<span>Yil</span>");
+t('<option value="">Любой</option>', '<option value="">Istalgan</option>');
+t("<span>Двигатель</span>", "<span>Dvigatel</span>");
+t("<b>Масляный</b>", "<b>Moy filtri</b>");
+t("<b>Воздушный</b>", "<b>Havo filtri</b>");
+t("<b>Салонный</b>", "<b>Salon filtri</b>");
+t("<b>Топливный</b>", "<b>Yoqilg'i filtri</b>");
+t("<b>Для трансмиссии</b>", "<b>Transmissiya filtri</b>");
+t("<b>Для дифференциала</b>", "<b>Differensial filtri</b>");
+t("<span>Подобрать по VIN</span>", "<span>VIN bo'yicha tanlash</span>");
+t("Отметьте нужные фильтры. Наличие и цену уточним в Telegram", "Kerakli filtrlarni belgilang. Mavjudligi va narxini Telegramda aniqlaymiz");
 t('<h2>Чистое масло<br /><span class="accent">Чистый воздух</span><br />Долгая жизнь мотора</h2>', '<h2>Toza moy<br /><span class="accent">Toza havo</span><br />Motorning uzoq umri</h2>');
 t("Листайте вниз", "Pastga suring");
 
@@ -146,8 +165,8 @@ t("Перейти в Telegram</a>", "Telegramga o'tish</a>", true);
 t("09 — Вопросы", "09 — Savollar");
 t("Частые<br /><span>вопросы</span>", "Ko'p beriladigan<br /><span>savollar</span>");
 t("Как подобрать фильтр под мою машину?", "Mashinamga filtrni qanday tanlayman?");
-t("Напишите нам в Telegram VIN-номер или марку, модель, год и объём двигателя. Менеджер подберёт подходящие фильтры — гадать по каталогу не придётся.",
-  "Telegramda bizga VIN raqamini yoki marka, model, yil va dvigatel hajmini yozing. Menejer mos filtrlarni tanlab beradi — katalogdan taxmin qilishingiz shart emas.");
+t('Выберите марку и модель <a href="#finder">в начале страницы</a> или пришлите нам в Telegram VIN-номер. Менеджер проверит и подберёт подходящие фильтры.',
+  '<a href="#finder">Sahifa boshida</a> marka va modelni tanlang yoki Telegramda bizga VIN raqamini yuboring. Menejer tekshirib, mos filtrlarni tanlab beradi.');
 t("Как быстро вы доставляете?", "Qancha tez yetkazib berasiz?");
 t("Доставляем в течение дня. При заказе от 1 млн сум доставка бесплатная.", "Bir kun ichida yetkazamiz. 1 mln so'mdan buyurtma berilsa, yetkazish bepul.");
 t("Можно забрать заказ самому?", "Buyurtmani o'zim olib ketsam bo'ladimi?");

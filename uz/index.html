@@ -57,8 +57,8 @@
   <link rel="alternate" hreflang="x-default" href="https://husanboevisfandiyor-art.github.io/autoneed/" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-  <script src="../perf.js?v=20261221212206"></script>
-  <link rel="stylesheet" href="../styles.css?v=20261221212206" />
+  <script src="../perf.js?v=20261224192616"></script>
+  <link rel="stylesheet" href="../styles.css?v=20261224192616" />
 </head>
 <body>
   <!-- заставка: показывается один раз за визит -->
@@ -113,7 +113,10 @@
         <div class="hero__intro">
           <h1>Yengil va yuk mashinalari uchun&nbsp;filtrlar</h1>
           <p>Moy, havo, salon, yoqilg'i va avtomat quti filtrlari. Bir kun ichida yetkazamiz</p>
-          <a class="btn btn--accent btn--lg ihb js-tg" href="#" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.1-7.4c.9-.3 1.7.2 1.4 1.8z"/></svg>VIN bo'yicha tanlash</a>
+          <div class="hero__btns">
+            <a class="btn btn--accent btn--lg" href="#finder">Mashinani tanlash</a>
+            <a class="btn btn--line btn--lg js-tg" href="#" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.1-7.4c.9-.3 1.7.2 1.4 1.8z"/></svg>VIN orqali</a>
+          </div>
         </div>
 
         <div class="hero__copy">
@@ -124,6 +127,41 @@
         <div class="hero__hint">
           <span class="mouse"><span></span></span>
           Pastga suring
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 1b. Подбор по машине (finder.js, данные в cars.js) ===== -->
+    <section class="finder" id="finder" data-dark>
+      <div class="container">
+        <h2>Mashinangiz uchun <span class="accent">filtrlar</span></h2>
+        <div class="finder__grid">
+          <div class="finder__form">
+            <h3 id="fL1">Marka</h3>
+            <div class="fchips" id="fBrands" role="group" aria-labelledby="fL1"></div>
+            <h3 id="fL2">Model</h3>
+            <div class="fchips" id="fModels" role="group" aria-labelledby="fL2"></div>
+            <label class="ffield" id="fOtherRow" hidden><span>Modelni yozing</span><input id="fOther" type="text" maxlength="60" autocomplete="off" /></label>
+          </div>
+          <div class="finder__more">
+            <div class="fcard">
+              <h3 class="fcard__car" id="fCar" aria-live="polite">Mashinangizni tanlang</h3>
+              <div class="fcard__opt">
+                <label class="ffield"><span>Yil</span><select id="fYear"><option value="">Istalgan</option></select></label>
+                <label class="ffield"><span>Dvigatel</span><input id="fEngine" type="text" maxlength="30" autocomplete="off" placeholder="1.5" /></label>
+              </div>
+              <div class="fcard__rows">
+            <button type="button" class="frow" data-type="oil" aria-pressed="false" disabled><span class="frow__i" data-svg="oil"></span><span class="frow__t"><b>Moy filtri</b><span class="frow__s"></span></span><span class="frow__c" aria-hidden="true"></span></button>
+            <button type="button" class="frow" data-type="air" aria-pressed="false" disabled><span class="frow__i" data-svg="air"></span><span class="frow__t"><b>Havo filtri</b><span class="frow__s"></span></span><span class="frow__c" aria-hidden="true"></span></button>
+            <button type="button" class="frow" data-type="cabin" aria-pressed="false" disabled><span class="frow__i" data-svg="cabin"></span><span class="frow__t"><b>Salon filtri</b><span class="frow__s"></span></span><span class="frow__c" aria-hidden="true"></span></button>
+            <button type="button" class="frow" data-type="fuel" aria-pressed="false" disabled><span class="frow__i" data-svg="fuel"></span><span class="frow__t"><b>Yoqilg'i filtri</b><span class="frow__s"></span></span><span class="frow__c" aria-hidden="true"></span></button>
+            <button type="button" class="frow" data-type="trans" aria-pressed="false" disabled><span class="frow__i" data-svg="trans"></span><span class="frow__t"><b>Transmissiya filtri</b><span class="frow__s"></span></span><span class="frow__c" aria-hidden="true"></span></button>
+            <button type="button" class="frow" data-type="diff" aria-pressed="false" disabled hidden><span class="frow__i" data-svg="trans"></span><span class="frow__t"><b>Differensial filtri</b><span class="frow__s"></span></span><span class="frow__c" aria-hidden="true"></span></button>
+              </div>
+              <a class="btn btn--accent btn--lg js-tg" id="fSend" href="#" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.1-7.4c.9-.3 1.7.2 1.4 1.8z"/></svg><span>VIN bo'yicha tanlash</span></a>
+              <p class="fcard__note" id="fNote">Kerakli filtrlarni belgilang. Mavjudligi va narxini Telegramda aniqlaymiz</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -368,7 +406,7 @@
         <div class="faq__list">
           <div class="qa reveal open">
             <button class="qa__q" aria-expanded="true">Mashinamga filtrni qanday tanlayman?<span class="qa__plus" aria-hidden="true"></span></button>
-            <div class="qa__a"><div><p>Telegramda bizga VIN raqamini yoki marka, model, yil va dvigatel hajmini yozing. Menejer mos filtrlarni tanlab beradi — katalogdan taxmin qilishingiz shart emas.</p></div></div>
+            <div class="qa__a"><div><p><a href="#finder">Sahifa boshida</a> marka va modelni tanlang yoki Telegramda bizga VIN raqamini yuboring. Menejer tekshirib, mos filtrlarni tanlab beradi.</p></div></div>
           </div>
           <div class="qa reveal">
             <button class="qa__q" aria-expanded="false">Qancha tez yetkazib berasiz?<span class="qa__plus" aria-hidden="true"></span></button>
@@ -418,15 +456,17 @@
   </button>
 
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-  <script src="../velaris.js?v=20261221212206"></script>
-  <script src="../app.js?v=20261221212206"></script>
-  <script src="../shaders.js?v=20261221212206"></script>
-  <script src="../tracks.js?v=20261221212206"></script>
-  <script src="../tunnel.js?v=20261221212206"></script>
-  <script src="../lang-hint.js?v=20261221212206"></script>
-  <script src="../analytics.js?v=20261221212206"></script>
-  <script src="../fx.js?v=20261221212206"></script>
-  <script type="module" src="../particles.js?v=20261221212206"></script>
-  <script type="module" src="../hero3d.js?v=20261221212206"></script>
+  <script src="../velaris.js?v=20261224192616"></script>
+  <script src="../app.js?v=20261224192616"></script>
+  <script src="../cars.js?v=20261224192616"></script>
+  <script src="../finder.js?v=20261224192616"></script>
+  <script src="../shaders.js?v=20261224192616"></script>
+  <script src="../tracks.js?v=20261224192616"></script>
+  <script src="../tunnel.js?v=20261224192616"></script>
+  <script src="../lang-hint.js?v=20261224192616"></script>
+  <script src="../analytics.js?v=20261224192616"></script>
+  <script src="../fx.js?v=20261224192616"></script>
+  <script type="module" src="../particles.js?v=20261224192616"></script>
+  <script type="module" src="../hero3d.js?v=20261224192616"></script>
 </body>
 </html>
