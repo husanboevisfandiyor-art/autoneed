@@ -69,15 +69,19 @@ window.AN_PARTS = [
 
   { car: "Chevrolet Damas", years: "", engine: "0.8", type: "oil", code: "94599006", price: "" },
   { car: "Chevrolet Damas", years: "", engine: "0.8", type: "air", code: "94581621", price: "" },
+  { car: "Chevrolet Damas", years: "", engine: "0.8", type: "fuel", code: "94581791", price: "" },
 
   { car: "Chevrolet Labo", years: "", engine: "0.8", type: "oil", code: "94599006", price: "" },
   { car: "Chevrolet Labo", years: "", engine: "0.8", type: "air", code: "94581621", price: "" },
+  { car: "Chevrolet Labo", years: "", engine: "0.8", type: "fuel", code: "94581791", price: "" },
 
   { car: "Daewoo Damas", years: "", engine: "0.8", type: "oil", code: "94599006", price: "" },
   { car: "Daewoo Damas", years: "", engine: "0.8", type: "air", code: "94581621", price: "" },
+  { car: "Daewoo Damas", years: "", engine: "0.8", type: "fuel", code: "94581791", price: "" },
 
   { car: "Daewoo Labo", years: "", engine: "0.8", type: "oil", code: "94599006", price: "" },
   { car: "Daewoo Labo", years: "", engine: "0.8", type: "air", code: "94581621", price: "" },
+  { car: "Daewoo Labo", years: "", engine: "0.8", type: "fuel", code: "94581791", price: "" },
 
   { car: "Chevrolet Lacetti", years: "", engine: "1.4/1.6", type: "oil", code: "96879797", price: "" },
 
@@ -175,6 +179,7 @@ window.AN_PARTS = [
 
   { car: "Chevrolet Monza", years: "2019-", engine: "1.0/1.3", type: "oil", code: "24113717", price: "" },
   { car: "Chevrolet Monza", years: "2019-", engine: "1.0/1.3", type: "air", code: "26694183", price: "" },
+  { car: "Chevrolet Monza", years: "2019-", engine: "1.0/1.3", type: "cabin", code: "13271191", price: "" },
 
   { car: "BYD Song Plus DM-i", years: "", engine: "1.5 гибрид", type: "oil", code: "473QA-1017010", price: "" },
   { car: "BYD Song Plus DM-i", years: "", engine: "1.5 гибрид", type: "air", code: "13011363-00", price: "" },
@@ -198,6 +203,7 @@ window.AN_PARTS = [
   { car: "BYD Han DM-i", years: "2022-", engine: "", type: "cabin", code: "HCE-8121211F-E1", price: "" },
 
   { car: "BYD Tang DM-i", years: "", engine: "1.5 гибрид", type: "oil", code: "473QA-1017010", price: "" },
+  { car: "BYD Tang DM-i", years: "", engine: "1.5 гибрид", type: "cabin", code: "ST-8121211E-E1", price: "" },
 
   { car: "Kia K5", years: "2020-", engine: "2.5", type: "oil", code: "26350-2S000", price: "" },
   { car: "Kia K5", years: "2020-", engine: "2.0/2.5", type: "air", code: "28113-L1000", price: "" },
@@ -232,6 +238,7 @@ window.AN_PARTS = [
 
   { car: "Kia Sonet", years: "2020-", engine: "1.5", type: "oil", code: "26350-2M000", price: "" },
   { car: "Kia Sonet", years: "2024-", engine: "1.5", type: "air", code: "28113-Q5000", price: "" },
+  { car: "Kia Sonet", years: "2020-", engine: "1.5", type: "cabin", code: "97133-D1000", price: "" },
 
   { car: "Kia Carnival", years: "2021-", engine: "3.5", type: "oil", code: "26320-3N000", price: "" },
   { car: "Kia Carnival", years: "2021-", engine: "3.5", type: "air", code: "28113-L1000", price: "" },
@@ -264,6 +271,7 @@ window.AN_PARTS = [
 
   { car: "Kia Bongo", years: "2012-", engine: "2.5 дизель", type: "oil", code: "26330-4X000", price: "" },
   { car: "Kia Bongo", years: "2012-", engine: "2.5 дизель", type: "fuel", code: "31922-4H001", price: "" },
+  { car: "Kia Bongo", years: "2004-", engine: "", type: "cabin", code: "97619-4E000", price: "" },
 
   { car: "Hyundai Sonata", years: "2020-", engine: "2.5", type: "oil", code: "26350-2S000", price: "" },
   { car: "Hyundai Sonata", years: "2020-", engine: "2.0/2.5", type: "air", code: "28113-L1000", price: "" },
@@ -466,19 +474,23 @@ window.AN_PARTS = [
   { car: "Isuzu NMR", years: "", engine: "3.0", type: "oil", code: "8-98018858-0", price: "" },
   { car: "Isuzu NMR", years: "", engine: "3.0", type: "air", code: "8-97062294-0", price: "" },
   { car: "Isuzu NMR", years: "", engine: "3.0", type: "fuel", code: "8-98037011-0", price: "" },
+  { car: "Isuzu NMR", years: "2007-", engine: "", type: "cabin", code: "8-98025006-1", price: "" },
 
   { car: "Isuzu NPR", years: "", engine: "4.6/5.2", type: "oil", code: "8-97096777-0", price: "" },
   { car: "Isuzu NPR", years: "", engine: "5.2", type: "air", code: "8-97062294-0", price: "" },
   { car: "Isuzu NPR", years: "", engine: "3.0/5.2", type: "fuel", code: "8-98037011-0", price: "" },
   { car: "Isuzu NPR", years: "1998-2007", engine: "5.2", type: "trans", code: "8-97202-067-0", price: "", gear: "автомат" },
+  { car: "Isuzu NPR", years: "2007-", engine: "", type: "cabin", code: "8-98025006-1", price: "" },
 
   { car: "Isuzu NQR", years: "", engine: "4.6/5.2", type: "oil", code: "8-97096777-0", price: "" },
   { car: "Isuzu NQR", years: "", engine: "5.2", type: "air", code: "8-97062294-0", price: "" },
   { car: "Isuzu NQR", years: "", engine: "5.2", type: "fuel", code: "8-98037011-0", price: "" },
   { car: "Isuzu NQR", years: "1998-2007", engine: "5.2", type: "trans", code: "8-97202-067-0", price: "", gear: "автомат" },
+  { car: "Isuzu NQR", years: "2007-", engine: "", type: "cabin", code: "8-98025006-1", price: "" },
 
   { car: "Isuzu FVR", years: "", engine: "7.8", type: "oil", code: "1-13240232-1", price: "" },
   { car: "Isuzu FVR", years: "", engine: "7.8", type: "fuel", code: "8-98037011-0", price: "" },
+  { car: "Isuzu FVR", years: "2007-", engine: "", type: "cabin", code: "8-98025006-1", price: "" },
 
   { car: "Isuzu D-Max", years: "2012-2019", engine: "3.0 дизель", type: "oil", code: "8-98165071-0", price: "" },
   { car: "Isuzu D-Max", years: "2012-2019", engine: "3.0 дизель", type: "air", code: "8-98140265-0", price: "" },
@@ -515,10 +527,12 @@ window.AN_PARTS = [
   { car: "КАМАЗ 4308", years: "", engine: "4.5/5.9/6.7", type: "oil", code: "LF16015", price: "" },
   { car: "КАМАЗ 4308", years: "", engine: "4.5/5.9", type: "air", code: "012.1109080", price: "" },
   { car: "КАМАЗ 4308", years: "", engine: "4.5/5.9/6.7", type: "fuel", code: "3978040", price: "" },
+  { car: "КАМАЗ 4308", years: "", engine: "", type: "cabin", code: "5320-8101294", price: "" },
 
   { car: "КАМАЗ 43118", years: "", engine: "10.8/11.8", type: "oil", code: "7405.1012040", price: "" },
   { car: "КАМАЗ 43118", years: "", engine: "10.8/11.8", type: "air", code: "7405.1109560", price: "" },
   { car: "КАМАЗ 43118", years: "", engine: "10.8/11.8", type: "fuel", code: "740.1117040", price: "" },
+  { car: "КАМАЗ 43118", years: "", engine: "", type: "cabin", code: "5320-8101294", price: "" },
 
   { car: "КАМАЗ 5320", years: "", engine: "10.8", type: "oil", code: "740.1012040", price: "" },
   { car: "КАМАЗ 5320", years: "", engine: "10.8", type: "air", code: "740.1109560", price: "" },
@@ -531,6 +545,7 @@ window.AN_PARTS = [
   { car: "КАМАЗ 6520", years: "", engine: "11.8", type: "oil", code: "7405.1012040", price: "" },
   { car: "КАМАЗ 6520", years: "", engine: "11.8", type: "fuel", code: "740.1117040", price: "" },
   { car: "КАМАЗ 6520", years: "", engine: "", type: "trans", code: "0501.318.802", price: "", box: "ZF" },
+  { car: "КАМАЗ 6520", years: "", engine: "", type: "cabin", code: "5320-8101294", price: "" },
 
   { car: "КАМАЗ 65115", years: "", engine: "10.8/11.8", type: "oil", code: "7405.1012040", price: "" },
   { car: "КАМАЗ 65115", years: "", engine: "6.7", type: "oil", code: "LF16015", price: "" },
@@ -538,22 +553,26 @@ window.AN_PARTS = [
   { car: "КАМАЗ 65115", years: "", engine: "10.8/11.8", type: "fuel", code: "740.1117040", price: "" },
   { car: "КАМАЗ 65115", years: "", engine: "6.7", type: "fuel", code: "3978040", price: "" },
   { car: "КАМАЗ 65115", years: "", engine: "6.7/10.8/11.8", type: "trans", code: "0501.318.802", price: "", box: "ZF" },
+  { car: "КАМАЗ 65115", years: "", engine: "", type: "cabin", code: "5320-8101294", price: "" },
 
   { car: "КАМАЗ 65116", years: "", engine: "6.7", type: "oil", code: "LF16015", price: "" },
   { car: "КАМАЗ 65116", years: "", engine: "10.8/11.8", type: "air", code: "7405.1109560", price: "" },
   { car: "КАМАЗ 65116", years: "", engine: "10.8/11.8", type: "fuel", code: "740.1117040", price: "" },
   { car: "КАМАЗ 65116", years: "", engine: "6.7", type: "fuel", code: "3978040", price: "" },
   { car: "КАМАЗ 65116", years: "", engine: "6.7/10.8/11.8", type: "trans", code: "0501.318.802", price: "", box: "ZF" },
+  { car: "КАМАЗ 65116", years: "", engine: "", type: "cabin", code: "5320-8101294", price: "" },
 
   { car: "Daewoo Matiz", years: "", engine: "0.8/1.0", type: "oil", code: "25183779", price: "" },
   { car: "Daewoo Matiz", years: "", engine: "0.8/1.0", type: "air", code: "96591485", price: "" },
   { car: "Daewoo Matiz", years: "", engine: "0.8/1.0", type: "fuel", code: "96444649", price: "" },
   { car: "Daewoo Matiz", years: "", engine: "0.8", type: "trans", code: "96567688", price: "", gear: "автомат" },
+  { car: "Daewoo Matiz", years: "", engine: "0.8/1.0", type: "cabin", code: "96425700", price: "" },
 
   { car: "Daewoo Nexia", years: "", engine: "1.5/1.6", type: "oil", code: "96395221", price: "" },
   { car: "Daewoo Nexia", years: "", engine: "1.5/1.6", type: "air", code: "96182220", price: "" },
   { car: "Daewoo Nexia", years: "", engine: "1.5", type: "fuel", code: "96130396", price: "" },
   { car: "Daewoo Nexia", years: "2008-2016", engine: "1.6", type: "fuel", code: "96444649", price: "" },
+  { car: "Daewoo Nexia", years: "", engine: "1.5/1.6", type: "cabin", code: "28828822", price: "" },
 
   { car: "Daewoo Tico", years: "", engine: "0.8", type: "oil", code: "94599006", price: "" },
   { car: "Daewoo Tico", years: "", engine: "0.8", type: "air", code: "13780A78B00", price: "" },

@@ -250,11 +250,11 @@ const MODELS = [
     tip: { ru: "Fortuner бывает бензиновым, 2.7 или 4.0, и дизельным, 2.4, 2.8 или 3.0. Фильтры у них разные, поэтому укажите объём и топливо.",
       uz: "Fortuner benzinli, 2.7 yoki 4.0, va dizel, 2.4, 2.8 yoki 3.0, bo'ladi. Ularning filtrlari har xil, shuning uchun hajmini va yoqilg'isini ko'rsating." } },
 
-  { slug: "daewoo-matiz", cars: ["Daewoo Matiz"], name: "Daewoo Matiz", short: "Matiz", auto: true,
+  { slug: "daewoo-matiz", cars: ["Daewoo Matiz"], name: "Daewoo Matiz", short: "Matiz", auto: true, cabin: "ask",
     engines: [["0.8", MT], ["0.8", AT], ["1.0", MT]],
     tip: { ru: "У Matiz два двигателя: 0.8 и 1.0. Это разные моторы. Объём написан в техпаспорте, выберите его перед запросом.",
       uz: "Matizda ikki xil dvigatel bo'ladi: 0.8 va 1.0. Bular boshqa-boshqa motorlar. Hajmi texpasportda yozilgan, so'rovdan oldin uni tanlang." } },
-  { slug: "daewoo-nexia", cars: ["Daewoo Nexia"], name: "Daewoo Nexia", short: "Nexia", auto: false,
+  { slug: "daewoo-nexia", cars: ["Daewoo Nexia"], name: "Daewoo Nexia", short: "Nexia", auto: false, cabin: "ask",
     engines: [["1.5", MT], ["1.6", MT]],
     tip: { ru: "Это прежняя Daewoo Nexia, её выпускали до 2016 года с двигателями 1.5 и 1.6. Chevrolet Nexia 3 — другая машина, для неё есть отдельная страница.",
       uz: "Bu avvalgi Daewoo Nexia, u 2016-yilgacha 1.5 va 1.6 dvigatellar bilan chiqarilgan. Chevrolet Nexia 3 — boshqa mashina, uning alohida sahifasi bor." } },
