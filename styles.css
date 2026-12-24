@@ -998,3 +998,71 @@ h1 .accent, h2 .accent, .service h2 > span:not(.sw), .faq h2 > span:not(.sw), .t
   .hero__btns .btn { padding: 0 14px; font-size: 15px; }
   .fcard > .btn { padding: 0 10px; font-size: 15px; }
 }
+
+/* ссылки на страницы моделей под подбором */
+.fpages { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(245,245,240,.16); }
+.fpages h3 { font-size: 16px; font-weight: 700; color: rgba(245,245,240,.75); }
+.fpages div { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.fpages a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(201,162,39,.7); text-underline-offset: 5px; }
+.fpages a:hover { color: var(--gold); }
+@media (max-width: 560px) { .fpages { margin-top: 32px; } }
+
+/* =========================================================
+   Страницы моделей (tools/make-models.js)
+   ========================================================= */
+.mpage .lang { margin-left: auto; }
+.mpage .header .btn { margin-left: 0; }
+.mpage .finder { padding: calc(var(--header-h) + 56px) 0 96px; }
+@media (min-width: 961px) { .mpage .finder__grid { align-items: center; } }
+.mpage__back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: rgba(245,245,240,.8); }
+.mpage__back:hover { color: var(--gold); }
+.mpage__back svg { width: 18px; height: 18px; }
+.mpage h1 { margin: 12px 0 20px; font-size: clamp(38px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
+.mpage h1 .accent { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; letter-spacing: -.02em; }
+.mpage__lead { max-width: 480px; font-size: 18px; color: rgba(245,245,240,.82); }
+.mpage .fcard__car { letter-spacing: -.02em; margin: 0; font-size: 26px; line-height: 1.15; }
+.mpage .fcard__opt { grid-template-columns: 1.6fr 1fr; }
+.mpage .fcard__note { min-height: 0; }
+.mwhen { padding: 96px 0; background: var(--white); color: var(--black); }
+.mwhen__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: start; }
+.mwhen h2, .mmore h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.12; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; }
+.mwhen__list { margin-top: 20px; list-style: none; }
+.mwhen__list li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.mwhen__i { flex: none; width: 52px; height: 52px; padding: 8px; border-radius: 14px; background: var(--forest); display: grid; place-items: center; }
+.mwhen__i svg { width: auto; height: 100%; max-width: 100%; }
+.mwhen__list div { flex: 1; min-width: 0; }
+.mwhen__list b { display: block; font-size: 18px; line-height: 1.25; }
+.mwhen__list div span { display: block; font-size: 15px; color: var(--muted); }
+.mwhen__list strong { font-size: 17px; font-weight: 800; text-align: right; }
+.mwhen__note { margin-top: 16px; font-size: 14px; color: var(--muted); }
+.mtip { padding: 32px; border-radius: 28px; background: var(--black); color: var(--white); }
+.mtip p { margin-top: 16px; font-size: 17px; color: rgba(245,245,240,.82); }
+.mtip__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.mmore { padding: 72px 0 80px; background: var(--forest); color: var(--white); }
+.mmore .fchips { margin: 24px 0 0; }
+.mmore .fchip { display: inline-flex; align-items: center; }
+@media (max-width: 960px) {
+  .mwhen__grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .mpage .finder__more { margin-top: 32px; }
+}
+@media (max-width: 560px) {
+  .mpage .finder { padding: calc(var(--header-h) + 12px) 0 64px; }
+  .mpage h1 { margin: 4px 0 12px; font-size: 38px; }
+  .mpage__lead { font-size: 16px; }
+  .mpage .finder__more { margin-top: 24px; }
+  .mpage .fcard__car { font-size: 22px; }
+  .mwhen { padding: 64px 0; }
+  .mwhen__list li { gap: 12px; }
+  .mwhen__i { width: 44px; height: 44px; padding: 6px; border-radius: 12px; }
+  .mwhen__list b { font-size: 16px; }
+  .mwhen__list div span { font-size: 14px; }
+  .mwhen__list strong { font-size: 15px; max-width: 110px; }
+  .mtip { padding: 24px 20px; border-radius: 24px; }
+  .mtip__btns .btn { width: 100%; }
+  .mmore { padding: 56px 0; }
+  .mpage .footer__inner { padding: 28px 0; }
+}
+@media (max-width: 350px) {
+  .mpage .header .js-tg span { display: none; }
+  .mpage .fcard__opt { grid-template-columns: minmax(0, 1fr); }
+}

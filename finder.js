@@ -2,6 +2,7 @@
    Блок «Выберите машину»: марка → модель → год и двигатель →
    нужные фильтры → готовый запрос в Telegram.
    Марки, модели и артикулы лежат в cars.js.
+   На страницах моделей (filtry/…) машина уже выбрана: data-cars у раздела.
    ========================================================= */
 (() => {
   "use strict";
@@ -27,6 +28,7 @@
   };
   const brandLabel = (b) => (UZ && b === "КАМАЗ" ? "KAMAZ" : b);
 
+  const fixed = sec.dataset.cars ? sec.dataset.cars.split("|") : null; // страница одной модели
   const brandBox = $("#fBrands"), modelBox = $("#fModels"), otherRow = $("#fOtherRow"), other = $("#fOther");
   const year = $("#fYear"), engine = $("#fEngine"), title = $("#fCar"), btn = $("#fSend"), note = $("#fNote"), card = $(".fcard");
   const rows = $$(".frow");
@@ -41,9 +43,11 @@
   const clearDetails = () => { year.value = ""; engine.value = ""; };
   const press = (box, v) => box.querySelectorAll(".fchip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.v === v)));
 
-  Object.keys(CARS).forEach((b) => brandBox.append(chip(brandLabel(b), b)));
-  const thisYear = new Date().getFullYear();
-  for (let y = thisYear; y >= 1990; y--) year.add(new Option(y, y));
+  if (!fixed) {
+    Object.keys(CARS).forEach((b) => brandBox.append(chip(brandLabel(b), b)));
+    for (let y = new Date().getFullYear(); y >= 1990; y--) year.add(new Option(y, y));
+  }
+  const cars = () => fixed || [`${st.brand} ${st.model}`]; // как машина записана в cars.js
 
   function drawModels() {
     modelBox.replaceChildren(...CARS[st.brand].map((m) => chip(m, m)), chip(T.other, "*"));
@@ -55,13 +59,14 @@
     return y >= a && y <= b;
   };
   function partsFor(type) {
-    const car = `${st.brand} ${st.model}`, e = engine.value.trim().replace(",", ".").toLowerCase();
-    return PARTS.filter((p) => p.type === type && p.car === car && inYears(p.years, +year.value) && (!p.engine || !e || String(p.engine).toLowerCase().includes(e) || e.includes(String(p.engine).toLowerCase())));
+    const e = engine.value.trim().replace(",", ".").toLowerCase();
+    return PARTS.filter((p) => p.type === type && cars().includes(p.car) && inYears(p.years, +year.value) && (!p.engine || !e || String(p.engine).toLowerCase().includes(e) || e.includes(String(p.engine).toLowerCase())));
   }
 
   const modelName = () => (st.other ? other.value.trim() : st.model);
-  const ready = () => !!modelName();
-  const carName = () => [`${brandLabel(st.brand)} ${modelName()}`, year.value && `${year.value} ${T.year}`, engine.value.trim() && `${T.engine} ${engine.value.trim()}`].filter(Boolean).join(", ");
+  const ready = () => !!fixed || !!modelName();
+  const shortName = () => (fixed ? sec.dataset.name : `${brandLabel(st.brand)} ${modelName()}`);
+  const carName = () => [shortName(), year.value && `${year.value} ${T.year}`, engine.value.trim() && `${T.engine} ${engine.value.trim()}`].filter(Boolean).join(", ");
   function message() {
     const list = [...st.picked].map((t) => {
       const codes = partsFor(t).map((p) => p.code).filter(Boolean);
@@ -73,9 +78,9 @@
   function draw() {
     const ok = ready();
     card.classList.toggle("is-ready", ok);
-    title.textContent = ok ? `${brandLabel(st.brand)} ${modelName()}` : T.empty;
+    if (!fixed) title.textContent = ok ? shortName() : T.empty;
     // если по этой машине уже есть артикулы, у остальных типов честно пишем «уточним»
-    const known = ok && !st.other && PARTS.some((p) => p.car === `${st.brand} ${st.model}`);
+    const known = ok && !st.other && PARTS.some((p) => cars().includes(p.car));
     rows.forEach((r) => {
       const type = r.dataset.type, found = ok && !st.other ? partsFor(type) : [];
       if (type === "diff") r.hidden = !found.length;
@@ -92,12 +97,12 @@
   }
   note.dataset.text = note.textContent;
 
-  brandBox.addEventListener("click", (e) => {
+  if (!fixed) brandBox.addEventListener("click", (e) => {
     const c = e.target.closest(".fchip"); if (!c) return;
     st.brand = c.dataset.v; st.model = ""; st.other = false; other.value = ""; otherRow.hidden = true;
     clearDetails(); press(brandBox, st.brand); drawModels(); draw();
   });
-  modelBox.addEventListener("click", (e) => {
+  if (!fixed) modelBox.addEventListener("click", (e) => {
     const c = e.target.closest(".fchip"); if (!c) return;
     st.other = c.dataset.v === "*"; st.model = st.other ? "" : c.dataset.v;
     clearDetails(); otherRow.hidden = !st.other; press(modelBox, c.dataset.v); draw();
@@ -106,7 +111,7 @@
     // на телефоне карточка с фильтрами ниже: подводим к ней
     if (window.innerWidth <= 960) $(".finder__more").scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  [other, engine].forEach((i) => i.addEventListener("input", draw));
+  [other, engine].forEach((i) => i && i.addEventListener("input", draw));
   year.addEventListener("change", draw);
   rows.forEach((r) => r.addEventListener("click", () => {
     const t = r.dataset.type;
@@ -119,7 +124,6 @@
     navigator.clipboard.writeText(message()).then(() => { note.textContent = T.copied; note.classList.add("is-copied"); }).catch(() => {});
   });
 
-  press(brandBox, st.brand);
-  drawModels();
+  if (!fixed) { press(brandBox, st.brand); drawModels(); }
   draw();
 })();

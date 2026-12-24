@@ -23,15 +23,18 @@
   if (!want || want === page || chosen === page || sessionStorage.getItem("an_langhint")) return;
 
   const T = want === "ru"
-    ? { text: "Есть русская версия сайта", go: "Перейти", href: "../", close: "Закрыть" }
-    : { text: "Saytning o'zbekcha versiyasi bor", go: "O'tish", href: "uz/", close: "Yopish" };
+    ? { text: "Есть русская версия сайта", go: "Перейти", close: "Закрыть" }
+    : { text: "Saytning o'zbekcha versiyasi bor", go: "O'tish", close: "Yopish" };
+
+  // адрес той же страницы на другом языке берём у переключателя в шапке
+  const to = document.querySelector(`.lang [data-lang-switch="${want}"]`).getAttribute("href");
 
   setTimeout(() => {
     const bar = document.createElement("div");
     bar.className = "langhint";
     bar.setAttribute("role", "dialog");
     bar.innerHTML = `<span>${T.text}</span>
-      <a class="langhint__go" href="${T.href}" data-lang-switch="${want}">${T.go} →</a>
+      <a class="langhint__go" href="${to}" data-lang-switch="${want}">${T.go} →</a>
       <button class="langhint__x" type="button" aria-label="${T.close}">×</button>`;
     document.body.appendChild(bar);
     requestAnimationFrame(() => bar.classList.add("is-in"));

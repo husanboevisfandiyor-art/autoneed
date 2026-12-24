@@ -182,6 +182,11 @@ t("Пришлите VIN или модель авто — менеджер под
 t("<span>Автомобильные фильтры AUTONEED</span>", "<span>AUTONEED avtomobil filtrlari</span>");
 t('aria-label="Наверх"', 'aria-label="Yuqoriga"');
 
+/* ---------- страницы моделей ---------- */
+t('<h3 id="fL3">Подробнее о фильтрах для Chevrolet</h3>', '<h3 id="fL3">Chevrolet filtrlari haqida batafsil</h3>');
+t("Lacetti и Gentra</a>", "Lacetti va Gentra</a>");
+t('href="filtry/', 'href="filtrlar/', true);
+
 /* ---------- проверка: не осталось ли русского текста ---------- */
 const visible = h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ");
 const leftovers = (visible.match(/[А-Яа-яЁё][А-Яа-яЁё\s,.—-]{2,}/g) || []).map((s) => s.trim()).filter((s) => !/^(Язык)$/.test(s));
@@ -191,3 +196,6 @@ fs.writeFileSync(path.join(root, "uz", "index.html"), h);
 if (missing.length) console.log("⚠ Не найдено в index.html (текст изменился? обновите перевод):\n - " + missing.join("\n - "));
 if (leftovers.length) console.log("⚠ Остался русский текст:\n - " + [...new Set(leftovers)].join("\n - "));
 if (!missing.length && !leftovers.length) console.log("✓ uz/index.html собран, всё переведено");
+
+// страницы популярных моделей и карта сайта
+require("./make-models");
