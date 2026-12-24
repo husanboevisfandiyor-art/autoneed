@@ -694,5 +694,6 @@ window.AN_LABEL = (p, engine, year, uz) => {
   const who = [!engine && p.engine.replace(/\//g, " / ").replace(/дизель|гибрид/, (w) => (uz ? { дизель: "dizel", гибрид: "gibrid" }[w] : w)), p.gear && !window.AN_GEAR(engine) && (uz ? { автомат: "avtomat", вариатор: "variator", робот: "robot" }[p.gear] : p.gear), p.box && window.AN_BOX(p.box, uz), !+year && from].filter(Boolean).join(", ");
   return p.code + (who ? ` (${who})` : "") + (p.price ? " · " + p.price : "");
 };
-// несколько номеров идут с новой строки, скобки внутри себя не переносятся
-window.AN_LINES = (labels) => labels.join("\n").replace(/ (?=[^(\n]*\))/g, "\u00a0").replace(/–/g, "\u2060–\u2060");
+// несколько номеров идут с новой строки; скобка держится целиком, а если не помещается, переносится после запятой
+window.AN_LINES = (labels) => labels.join("\n").replace(/&/g, "&amp;").replace(/</g, "&lt;")
+  .replace(/\([^)\n]*\)/g, (s) => `<span>${s.replace(/([^,]) /g, "$1\u00a0")}</span>`).replace(/–/g, "\u2060–\u2060");

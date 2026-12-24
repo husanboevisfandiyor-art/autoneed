@@ -967,6 +967,7 @@ h1 .accent, h2 .accent, .service h2 > span:not(.sw), .faq h2 > span:not(.sw), .t
 .frow__t { flex: 1; min-width: 0; }
 .frow__t b { display: block; font-size: 17px; font-weight: 700; line-height: 1.25; }
 .frow__s { display: block; font-size: 14px; color: var(--muted); white-space: pre-line; }
+.frow__s span { display: inline-block; }
 .frow__s:empty { display: none; }
 .frow.has-code .frow__s { color: var(--black); font-weight: 700; }
 .frow__c { flex: none; width: 26px; height: 26px; border-radius: 8px; border: 2px solid #8f8f84; transition: background .2s, border-color .2s; }

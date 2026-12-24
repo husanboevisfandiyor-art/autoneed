@@ -88,7 +88,7 @@
       if (r.hidden) st.picked.delete(type);
       r.disabled = !ok;
       r.setAttribute("aria-pressed", String(ok && st.picked.has(type)));
-      r.querySelector(".frow__s").textContent = !known ? "" : found.length ? window.AN_LINES(found) : T.ask;
+      r.querySelector(".frow__s").innerHTML = !known ? "" : found.length ? window.AN_LINES(found) : T.ask;
       r.classList.toggle("has-code", !!found.length);
     });
     btn.querySelector("span").textContent = ok ? T.askBtn : T.vinBtn;

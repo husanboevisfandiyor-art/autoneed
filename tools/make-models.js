@@ -521,7 +521,7 @@ function page(m, l) {
   const T = L[l], n = fullName(m, l), short = loc(m.cars[0], l) + (m.also ? ` / ${m.also}` : ''), parts = PARTS.filter((p) => m.cars.includes(p.car));
   const types = ["oil", "air", "cabin", "fuel", ...(m.auto || parts.some((p) => p.type === "trans") ? ["trans"] : []), ...(parts.some((p) => p.type === "diff") ? ["diff"] : [])];
   const pic = (t) => SVG[t === "diff" ? "trans" : t]();
-  const codes = (t) => esc(win.AN_LINES(win.AN_CODES(m.cars, t).map((p) => win.AN_LABEL(p, "", "", l === "uz")))) || (parts.length ? T.unknown : "");
+  const codes = (t) => win.AN_LINES(win.AN_CODES(m.cars, t).map((p) => win.AN_LABEL(p, "", "", l === "uz"))) || (parts.length ? T.unknown : "");
   const has = (t) => parts.some((p) => p.type === t);
   const row = (t) => `            <button type="button" class="frow${has(t) ? " has-code" : ""}" data-type="${t}" aria-pressed="false"><span class="frow__i">${pic(t)}</span><span class="frow__t"><b>${T.names[t]}</b><span class="frow__s">${codes(t)}</span></span><span class="frow__c" aria-hidden="true"></span></button>`;
   const when = types.filter((t) => KM[t]).map((t) => `          <li><span class="mwhen__i">${pic(t)}</span><div><b>${T.names[t]}</b><span>${T.rows[t === "cabin" && (m.truck || m.cabin === "ask") ? "cabinAsk" : t === "trans" && (m.truck || m.trans === "ask") ? "transAsk" : t === "trans" && m.cvt ? "transCvt" : t]}</span></div>${m.truck ? "" : `<strong>${(m.book || []).includes(t) ? T.book : `${KM[t].replace(/ /g, "&nbsp;")}&nbsp;${T.km}`}</strong>`}</li>`).join("\n");
