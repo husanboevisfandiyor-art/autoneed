@@ -1002,7 +1002,7 @@ h1 .accent, h2 .accent, .service h2 > span:not(.sw), .faq h2 > span:not(.sw), .t
 /* ссылки на страницы моделей под подбором */
 .fpages { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(245,245,240,.16); }
 .fpages h3 { font-size: 16px; font-weight: 700; color: rgba(245,245,240,.75); }
-.fpb { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 0 16px; }
+.fpb { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 0 16px; align-items: start; }
 .fpb p { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .fpb b { display: flex; align-items: center; min-height: 44px; font-weight: 800; }
 .fpb button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; font: inherit; color: inherit; text-align: left; }
