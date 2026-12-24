@@ -16,12 +16,14 @@
   const T = UZ ? {
     other: "Boshqa model", ask: "Telegramda aniqlaymiz", askBtn: "Telegramda narxini so'rash", vinBtn: "VIN bo'yicha tanlash",
     empty: "Mashinangizni tanlang", copied: "So'rov nusxalandi. Chatda ko'rinmasa, uni qo'yib yuboring.",
+    factory: "Raqamlar zavodniki. Mavjudligi, narxi va o'xshashlarini Telegramda aniqlaymiz",
     all: "barchasi", engine: "dvigatel", year: "yil",
     msg: (car, list) => `Assalomu alaykum! ${car} uchun filtrlar kerak. Qaysilari: ${list}.`,
     types: { oil: "moy", air: "havo", cabin: "salon", fuel: "yoqilg'i", trans: "transmissiya", diff: "differensial" },
   } : {
     other: "Другая модель", ask: "Уточним в Telegram", askBtn: "Спросить цену в Telegram", vinBtn: "Подобрать по VIN",
     empty: "Выберите машину", copied: "Запрос скопирован. Если в чате его нет, вставьте и отправьте.",
+    factory: "Номера заводские. Наличие, цену и аналоги уточним в Telegram",
     all: "все", engine: "двигатель", year: "год",
     msg: (car, list) => `Здравствуйте! Нужны фильтры для ${car}. Какие: ${list}.`,
     types: { oil: "масляный", air: "воздушный", cabin: "салонный", fuel: "топливный", trans: "трансмиссии", diff: "дифференциала" },
@@ -53,15 +55,8 @@
     modelBox.replaceChildren(...CARS[st.brand].map((m) => chip(m, m)), chip(T.other, "*"));
   }
 
-  const inYears = (range, y) => {
-    if (!range || !y) return true;
-    const [a, b = a] = String(range).split("-").map(Number);
-    return y >= a && y <= b;
-  };
-  function partsFor(type) {
-    const e = engine.value.trim().replace(",", ".").toLowerCase();
-    return PARTS.filter((p) => p.type === type && cars().includes(p.car) && inYears(p.years, +year.value) && (!p.engine || !e || String(p.engine).toLowerCase().includes(e) || e.includes(String(p.engine).toLowerCase())));
-  }
+  const partsFor = (type) => window.AN_CODES(cars(), type, engine.value.trim(), year.value)
+    .map((p) => window.AN_LABEL(p, engine.value.trim(), year.value, UZ));
 
   const modelName = () => (st.other ? other.value.trim() : st.model);
   const ready = () => !!fixed || !!modelName();
@@ -71,8 +66,8 @@
   const carName = () => [shortName(), year.value && `${year.value} ${T.year}`, engineLabel()].filter(Boolean).join(", ");
   function message() {
     const list = [...st.picked].map((t) => {
-      const codes = partsFor(t).map((p) => p.code).filter(Boolean);
-      return T.types[t] + (codes.length ? ` (${codes.join(", ")})` : "");
+      const codes = st.other ? [] : partsFor(t);
+      return T.types[t] + (codes.length ? ` ${codes.join("; ")}` : "");
     });
     return T.msg(carName(), list.length ? list.join(", ") : T.all);
   }
@@ -93,13 +88,13 @@
       if (r.hidden) st.picked.delete(type);
       r.disabled = !ok;
       r.setAttribute("aria-pressed", String(ok && st.picked.has(type)));
-      r.querySelector(".frow__s").textContent = !known ? "" : found.length ? found.map((p) => [p.code, p.price].filter(Boolean).join(" · ")).join(", ") : T.ask;
+      r.querySelector(".frow__s").textContent = !known ? "" : found.length ? window.AN_LINES(found) : T.ask;
       r.classList.toggle("has-code", !!found.length);
     });
     btn.querySelector("span").textContent = ok ? T.askBtn : T.vinBtn;
     btn.href = ok ? `${BOT}?text=${encodeURIComponent(message())}` : BOT;
     note.classList.remove("is-copied");
-    note.textContent = note.dataset.text;
+    note.textContent = known ? T.factory : note.dataset.text;
   }
   note.dataset.text = note.textContent;
 

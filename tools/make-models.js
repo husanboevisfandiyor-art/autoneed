@@ -462,7 +462,7 @@ const L = {
     h1: (n) => `Фильтры для <span class="accent">${n}</span>`,
     lead: "Выберите двигатель, отметьте фильтры и спросите цену. Менеджер проверит, что они подходят, и привезём в течение дня.",
     back: "Все машины", pick: "Какие фильтры нужны?", year: "Год", anyYear: "Любой", engine: "Двигатель и коробка", anyEngine: "Не знаю",
-    ask: "Спросить цену в Telegram", note: "Наличие и цену уточним в Telegram", msg: (n) => `Здравствуйте! Нужны фильтры для ${n}. Какие: все.`,
+    ask: "Спросить цену в Telegram", note: "Наличие и цену уточним в Telegram", factory: "Номера заводские. Наличие, цену и аналоги уточним в Telegram", unknown: "Уточним в Telegram", msg: (n) => `Здравствуйте! Нужны фильтры для ${n}. Какие: все.`,
     names: { oil: "Масляный", air: "Воздушный", cabin: "Салонный", fuel: "Топливный", trans: "Для трансмиссии", diff: "Для дифференциала" },
     when: (n) => `Когда менять фильтры на ${n}`, km: "км",
     rows: { oil: "Вместе с маслом", air: "На пыльных дорогах чаще", cabin: "Или раз в год", cabinAsk: "Есть не в каждой комплектации, уточним", fuel: "Защищает форсунки и насос", trans: "Нужен машинам с автоматом", transCvt: "Нужен машинам с вариатором", transAsk: "Есть не на каждой коробке, уточним" }, book: "по сервисной книжке",
@@ -478,7 +478,7 @@ const L = {
     h1: (n) => `${n} uchun <span class="accent">filtrlar</span>`,
     lead: "Dvigatelni tanlang, filtrlarni belgilang va narxini so'rang. Menejer mos kelishini tekshiradi, bir kun ichida yetkazamiz.",
     back: "Barcha mashinalar", pick: "Qaysi filtrlar kerak?", year: "Yil", anyYear: "Istalgan", engine: "Dvigatel va quti", anyEngine: "Bilmayman",
-    ask: "Telegramda narxini so'rash", note: "Mavjudligi va narxini Telegramda aniqlaymiz", msg: (n) => `Assalomu alaykum! ${n} uchun filtrlar kerak. Qaysilari: barchasi.`,
+    ask: "Telegramda narxini so'rash", note: "Mavjudligi va narxini Telegramda aniqlaymiz", factory: "Raqamlar zavodniki. Mavjudligi, narxi va o'xshashlarini Telegramda aniqlaymiz", unknown: "Telegramda aniqlaymiz", msg: (n) => `Assalomu alaykum! ${n} uchun filtrlar kerak. Qaysilari: barchasi.`,
     names: { oil: "Moy filtri", air: "Havo filtri", cabin: "Salon filtri", fuel: "Yoqilg'i filtri", trans: "Transmissiya filtri", diff: "Differensial filtri" },
     when: (n) => `${n} filtrlarini qachon almashtirish kerak`, km: "km",
     rows: { oil: "Moy bilan birga", air: "Changli yo'llarda tez-tez", cabin: "Yoki yiliga bir marta", cabinAsk: "Har bir komplektatsiyada bo'lmaydi, aniqlaymiz", fuel: "Forsunka va nasosni himoya qiladi", trans: "Avtomat qutili mashinalarga kerak", transCvt: "Variatorli mashinalarga kerak", transAsk: "Har bir qutida bo'lmaydi, aniqlaymiz" }, book: "servis daftarchasi bo'yicha",
@@ -521,8 +521,9 @@ function page(m, l) {
   const T = L[l], n = fullName(m, l), short = loc(m.cars[0], l) + (m.also ? ` / ${m.also}` : ''), parts = PARTS.filter((p) => m.cars.includes(p.car));
   const types = ["oil", "air", "cabin", "fuel", ...(m.auto || parts.some((p) => p.type === "trans") ? ["trans"] : []), ...(parts.some((p) => p.type === "diff") ? ["diff"] : [])];
   const pic = (t) => SVG[t === "diff" ? "trans" : t]();
-  const codes = (t) => esc(parts.filter((p) => p.type === t).map((p) => [p.code, p.price].filter(Boolean).join(" · ")).join(", "));
-  const row = (t) => `            <button type="button" class="frow${codes(t) ? " has-code" : ""}" data-type="${t}" aria-pressed="false"><span class="frow__i">${pic(t)}</span><span class="frow__t"><b>${T.names[t]}</b><span class="frow__s">${codes(t)}</span></span><span class="frow__c" aria-hidden="true"></span></button>`;
+  const codes = (t) => esc(win.AN_LINES(win.AN_CODES(m.cars, t).map((p) => win.AN_LABEL(p, "", "", l === "uz")))) || (parts.length ? T.unknown : "");
+  const has = (t) => parts.some((p) => p.type === t);
+  const row = (t) => `            <button type="button" class="frow${has(t) ? " has-code" : ""}" data-type="${t}" aria-pressed="false"><span class="frow__i">${pic(t)}</span><span class="frow__t"><b>${T.names[t]}</b><span class="frow__s">${codes(t)}</span></span><span class="frow__c" aria-hidden="true"></span></button>`;
   const when = types.filter((t) => KM[t]).map((t) => `          <li><span class="mwhen__i">${pic(t)}</span><div><b>${T.names[t]}</b><span>${T.rows[t === "cabin" && (m.truck || m.cabin === "ask") ? "cabinAsk" : t === "trans" && (m.truck || m.trans === "ask") ? "transAsk" : t === "trans" && m.cvt ? "transCvt" : t]}</span></div>${m.truck ? "" : `<strong>${(m.book || []).includes(t) ? T.book : `${KM[t].replace(/ /g, "&nbsp;")}&nbsp;${T.km}`}</strong>`}</li>`).join("\n");
   const years = Array.from({ length: new Date().getFullYear() - 1989 }, (_, k) => new Date().getFullYear() - k).map((y) => `<option>${y}</option>`).join("");
   const engines = m.engines.map((e) => `<option${e === EV ? ' data-only="cabin"' : ""}>${engineText(e, l)}</option>`).join("");
@@ -590,7 +591,7 @@ ${FONTS}  <link rel="icon" href="${T.up}favicon.svg" type="image/svg+xml" />
 ${types.map(row).join("\n")}
             </div>
             <a class="btn btn--accent btn--lg js-tg" id="fSend" href="${BOT}?text=${encodeURIComponent(T.msg(short))}" target="_blank" rel="noopener">${TG}<span>${T.ask}</span></a>
-            <p class="fcard__note" id="fNote">${T.note}</p>
+            <p class="fcard__note" id="fNote">${parts.length ? T.factory : T.note}</p>
           </div>
         </div>
       </div>
