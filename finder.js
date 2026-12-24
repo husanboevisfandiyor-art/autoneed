@@ -66,7 +66,9 @@
   const modelName = () => (st.other ? other.value.trim() : st.model);
   const ready = () => !!fixed || !!modelName();
   const shortName = () => (fixed ? sec.dataset.name : `${brandLabel(st.brand)} ${modelName()}`);
-  const carName = () => [shortName(), year.value && `${year.value} ${T.year}`, engine.value.trim() && `${T.engine} ${engine.value.trim()}`].filter(Boolean).join(", ");
+  // «двигатель 1.5», но просто «электромобиль» и «гибрид DM-i»
+  const engineLabel = () => { const e = engine.value.trim(); return !e ? "" : fixed && !/^\d/.test(e) ? e[0].toLowerCase() + e.slice(1) : `${T.engine} ${e}`; };
+  const carName = () => [shortName(), year.value && `${year.value} ${T.year}`, engineLabel()].filter(Boolean).join(", ");
   function message() {
     const list = [...st.picked].map((t) => {
       const codes = partsFor(t).map((p) => p.code).filter(Boolean);
@@ -84,6 +86,10 @@
     rows.forEach((r) => {
       const type = r.dataset.type, found = ok && !st.other ? partsFor(type) : [];
       if (type === "diff") r.hidden = !found.length;
+      else if (fixed) { // электромобилю нужен только салонный фильтр
+        const o = engine.selectedOptions && engine.selectedOptions[0], only = o && o.dataset.only;
+        r.hidden = !!only && only !== type;
+      }
       if (r.hidden) st.picked.delete(type);
       r.disabled = !ok;
       r.setAttribute("aria-pressed", String(ok && st.picked.has(type)));
