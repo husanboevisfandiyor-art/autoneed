@@ -557,6 +557,8 @@ window.AN_PARTS = [
   { car: "Volkswagen Passat", years: "2015-2023", engine: "", type: "cabin", code: "5Q0819653", price: "" },
   { car: "Volkswagen Passat", years: "2015-2023", engine: "2.0 дизель", type: "fuel", code: "5Q0127177", price: "" },
   { car: "Volkswagen Passat", years: "2005-2014", engine: "2.0 дизель", type: "trans", code: "02E 305 051 C", price: "", gear: "робот" },
+  { car: "Volkswagen Passat", years: "2005-2007", engine: "", type: "diff", code: "02D 598 574", price: "", box: "haldex" },
+  { car: "Volkswagen Passat", years: "2011-2014", engine: "", type: "diff", code: "0BR 525 558", price: "", box: "haldex" },
 
   { car: "Volkswagen Golf", years: "2013-2020", engine: "1.2/1.4", type: "oil", code: "04E115561H", price: "" },
   { car: "Volkswagen Golf", years: "2013-2020", engine: "1.2/1.4", type: "air", code: "04E129620", price: "" },
@@ -564,6 +566,8 @@ window.AN_PARTS = [
   { car: "Volkswagen Golf", years: "2013-2020", engine: "2.0 дизель", type: "fuel", code: "5Q0127177", price: "" },
   { car: "Volkswagen Golf", years: "2004-2016", engine: "2.0", type: "trans", code: "02E 305 051 C", price: "", gear: "робот" },
   { car: "Volkswagen Golf", years: "2004-2016", engine: "2.0 дизель", type: "trans", code: "02E 305 051 C", price: "", gear: "робот" },
+  { car: "Volkswagen Golf", years: "2004-2008", engine: "", type: "diff", code: "02D 598 574", price: "", box: "haldex" },
+  { car: "Volkswagen Golf", years: "2010-2012", engine: "", type: "diff", code: "0BR 525 558", price: "", box: "haldex" },
 
   { car: "Volkswagen Tiguan", years: "2018-2023", engine: "2.0", type: "oil", code: "06L115562B", price: "" },
   { car: "Volkswagen Tiguan", years: "2018-2023", engine: "", type: "cabin", code: "5Q0819653", price: "" },
@@ -571,6 +575,7 @@ window.AN_PARTS = [
   { car: "Volkswagen Tiguan", years: "2017-2023", engine: "2.0 дизель", type: "fuel", code: "5Q0127177", price: "" },
   { car: "Volkswagen Tiguan", years: "2009-2016", engine: "2.0", type: "trans", code: "09M 325 429", price: "", gear: "автомат" },
   { car: "Volkswagen Tiguan", years: "2017-2022", engine: "2.0", type: "trans", code: "0BH 325 183 B", price: "", gear: "робот", box: "DQ500" },
+  { car: "Volkswagen Tiguan", years: "2008-2012", engine: "", type: "diff", code: "0BR 525 558", price: "", box: "haldex" },
 
   { car: "Volkswagen Teramont", years: "2018-2023", engine: "3.6", type: "oil", code: "03H115562", price: "" },
   { car: "Volkswagen Teramont", years: "2018-2023", engine: "", type: "cabin", code: "5Q0819653", price: "" },
@@ -588,12 +593,15 @@ window.AN_PARTS = [
   { car: "Volkswagen Caddy", years: "2004-2015", engine: "", type: "cabin", code: "1K1819653A", price: "" },
   { car: "Volkswagen Caddy", years: "2011-2020", engine: "1.2/1.4/1.6", type: "fuel", code: "1K0201051K", price: "" },
   { car: "Volkswagen Caddy", years: "2010-2020", engine: "2.0 дизель", type: "trans", code: "02E 305 051 C", price: "", gear: "робот" },
+  { car: "Volkswagen Caddy", years: "2010-2015", engine: "", type: "diff", code: "0BR 525 558", price: "", box: "haldex" },
 
   { car: "Volkswagen Transporter", years: "2010-2019", engine: "2.0 дизель", type: "oil", code: "03L115562", price: "" },
   { car: "Volkswagen Transporter", years: "2003-2019", engine: "1.9/2.0/2.5 дизель", type: "air", code: "7H0129620A", price: "" },
   { car: "Volkswagen Transporter", years: "2003-2019", engine: "", type: "cabin", code: "7H0819631", price: "" },
   { car: "Volkswagen Transporter", years: "2010-2019", engine: "2.0 дизель", type: "fuel", code: "7E0127401A", price: "" },
   { car: "Volkswagen Transporter", years: "2003-2009", engine: "2.5 дизель", type: "fuel", code: "7H0127401D", price: "" },
+  { car: "Volkswagen Transporter", years: "2003-2009", engine: "", type: "diff", code: "02D 598 574", price: "", box: "haldex" },
+  { car: "Volkswagen Transporter", years: "2010-2015", engine: "", type: "diff", code: "0BR 525 558", price: "", box: "haldex" },
 
   { car: "Mercedes-Benz C-Class", years: "2014-2021", engine: "1.6/2.0", type: "oil", code: "270 180 01 09", price: "" },
   { car: "Mercedes-Benz C-Class", years: "2014-2021", engine: "", type: "cabin", code: "205 835 01 47", price: "" },
@@ -688,7 +696,7 @@ window.AN_CODES = (cars, type, engine, year) => {
   });
 };
 // box — тип коробки, если у одной машины они бывают разные: 6T30, 5 (ступеней), ZF…
-window.AN_BOX = (b, uz) => (/^\d$/.test(b) ? (uz ? b + " pog'onali" : b + " ступеней") : b === "интардер" ? (uz ? "intarderli" : "с интардером") : uz ? b + " quti" : "коробка " + b);
+window.AN_BOX = (b, uz) => (/^\d$/.test(b) ? (uz ? b + " pog'onali" : b + " ступеней") : b === "haldex" ? (uz ? "faqat 4Motion, Haldex muftasi" : "только 4Motion, муфта Haldex") : b === "интардер" ? (uz ? "intarderli" : "с интардером") : uz ? b + " quti" : "коробка " + b);
 window.AN_LABEL = (p, engine, year, uz) => {
   const from = p.years.endsWith("-") ? (uz ? p.years.slice(0, 4) + " yildan" : "с " + p.years.slice(0, 4)) : p.years.replace("-", "–");
   const who = [!engine && p.engine.replace(/\//g, " / ").replace(/дизель|гибрид/, (w) => (uz ? { дизель: "dizel", гибрид: "gibrid" }[w] : w)), p.gear && !window.AN_GEAR(engine) && (uz ? { автомат: "avtomat", вариатор: "variator", робот: "robot" }[p.gear] : p.gear), p.box && window.AN_BOX(p.box, uz), !+year && from].filter(Boolean).join(", ");
