@@ -108,6 +108,8 @@ window.AN_PARTS = [
   { car: "Chevrolet Captiva", years: "2019-", engine: "1.5", type: "air", code: "23909020", price: "" },
   { car: "Chevrolet Captiva", years: "2019-", engine: "1.5", type: "cabin", code: "23889973", price: "" },
   { car: "Chevrolet Captiva", years: "2011-2018", engine: "2.4/3.0", type: "trans", code: "24230708", price: "", gear: "автомат" },
+  { car: "Chevrolet Captiva", years: "2006-2010", engine: "2.0 дизель", type: "fuel", code: "96629454", price: "" },
+  { car: "Chevrolet Captiva", years: "2011-2012", engine: "2.2 дизель", type: "fuel", code: "95492920", price: "" },
 
   { car: "Chevrolet Malibu", years: "2016-", engine: "1.5", type: "oil", code: "12706595", price: "" },
   { car: "Chevrolet Malibu", years: "2016-", engine: "1.5", type: "air", code: "23430312", price: "" },
@@ -142,6 +144,7 @@ window.AN_PARTS = [
   { car: "Chevrolet Tahoe", years: "2018-2020", engine: "6.2", type: "trans", code: "24291343", price: "", gear: "автомат" },
   { car: "Chevrolet Tahoe", years: "2021-", engine: "5.3/6.2", type: "trans", code: "24294355", price: "", gear: "автомат" },
   { car: "Chevrolet Tahoe", years: "2021-", engine: "3.0 дизель", type: "trans", code: "24294355", price: "", gear: "автомат" },
+  { car: "Chevrolet Tahoe", years: "2021-", engine: "3.0 дизель", type: "fuel", code: "13539108", price: "" },
 
   { car: "Chevrolet Orlando", years: "2011-2018", engine: "1.8", type: "oil", code: "93185674", price: "" },
   { car: "Chevrolet Orlando", years: "2011-2018", engine: "1.8", type: "air", code: "13272717", price: "" },
@@ -257,6 +260,7 @@ window.AN_PARTS = [
   { car: "Kia K8", years: "2021-", engine: "1.6 гибрид", type: "air", code: "28113-L5100", price: "" },
   { car: "Kia K8", years: "2021-", engine: "", type: "cabin", code: "97133-L1100", price: "" },
   { car: "Kia K8", years: "2021-", engine: "3.5", type: "trans", code: "46321-4G100", price: "", gear: "автомат" },
+  { car: "Kia K8", years: "2021-", engine: "3.5", type: "fuel", code: "31112-L1000", price: "" },
 
   { car: "Kia Bongo", years: "2012-", engine: "2.5 дизель", type: "oil", code: "26330-4X000", price: "" },
   { car: "Kia Bongo", years: "2012-", engine: "2.5 дизель", type: "fuel", code: "31922-4H001", price: "" },
@@ -336,12 +340,17 @@ window.AN_PARTS = [
   { car: "Toyota Camry", years: "2010-2017", engine: "2.5", type: "trans", code: "35330-73010", price: "", gear: "автомат" },
   { car: "Toyota Camry", years: "2007-2017", engine: "3.5", type: "trans", code: "35330-48020", price: "", gear: "автомат" },
   { car: "Toyota Camry", years: "2018-2024", engine: "2.5/3.5", type: "trans", code: "35330-06020", price: "", gear: "автомат" },
+  { car: "Toyota Camry", years: "2011-2017", engine: "2.0/2.5", type: "fuel", code: "77024-33090", price: "" },
+  { car: "Toyota Camry", years: "2018-2024", engine: "2.5/3.5", type: "fuel", code: "77024-06300", price: "", box: "сборка США" },
 
   { car: "Toyota RAV4", years: "2019-2024", engine: "2.5", type: "air", code: "17801-F0050", price: "" },
   { car: "Toyota RAV4", years: "2019-2024", engine: "2.5", type: "oil", code: "90915-YZZN1", price: "" },
   { car: "Toyota RAV4", years: "2019-2024", engine: "", type: "cabin", code: "87139-58010", price: "" },
   { car: "Toyota RAV4", years: "2013-2018", engine: "2.5", type: "trans", code: "35330-73010", price: "", gear: "автомат" },
   { car: "Toyota RAV4", years: "2019-", engine: "2.5", type: "trans", code: "35330-06020", price: "", gear: "автомат" },
+  { car: "Toyota RAV4", years: "2009-2018", engine: "2.5", type: "fuel", code: "77024-42070", price: "", box: "сборка Япония" },
+  { car: "Toyota RAV4", years: "2009-2018", engine: "2.5", type: "fuel", code: "77024-0R010", price: "", box: "сборка Канада" },
+  { car: "Toyota RAV4", years: "2019-2024", engine: "2.5", type: "fuel", code: "77024-0R040", price: "" },
 
   { car: "Toyota Corolla", years: "2009-2018", engine: "1.8", type: "oil", code: "04152-YZZA6", price: "" },
   { car: "Toyota Corolla", years: "2009-2018", engine: "1.8", type: "air", code: "17801-21050", price: "" },
@@ -349,6 +358,7 @@ window.AN_PARTS = [
   { car: "Toyota Corolla", years: "2020-", engine: "", type: "cabin", code: "87139-58010", price: "" },
   { car: "Toyota Corolla", years: "2013-2022", engine: "1.6", type: "trans", code: "35330-12050", price: "", gear: "вариатор" },
   { car: "Toyota Corolla", years: "2014-2018", engine: "1.8", type: "trans", code: "35330-12050", price: "", gear: "вариатор" },
+  { car: "Toyota Corolla", years: "2014-2019", engine: "1.8", type: "fuel", code: "77024-02230", price: "" },
 
   { car: "Toyota Land Cruiser", years: "2012-2021", engine: "4.6", type: "oil", code: "04152-YZZA4", price: "" },
   { car: "Toyota Land Cruiser", years: "2008-2021", engine: "", type: "cabin", code: "87139-50100", price: "" },
@@ -415,6 +425,10 @@ window.AN_PARTS = [
   { car: "Lexus NX", years: "2015-2017", engine: "2.0", type: "oil", code: "04152-YZZA1", price: "" },
   { car: "Lexus NX", years: "2015-2021", engine: "", type: "cabin", code: "87139-50100", price: "" },
   { car: "Lexus NX", years: "2015-2021", engine: "2.0", type: "trans", code: "35330-48020", price: "", gear: "автомат" },
+  { car: "Lexus NX", years: "2015-2017", engine: "2.0", type: "fuel", code: "77024-78020", price: "", box: "NX 200t" },
+  { car: "Lexus NX", years: "2018-2021", engine: "2.0", type: "fuel", code: "77024-78040", price: "", box: "NX 300" },
+  { car: "Lexus NX", years: "2015-2017", engine: "2.5 гибрид", type: "fuel", code: "77024-78020", price: "", box: "NX 300h" },
+  { car: "Lexus NX", years: "2018-2021", engine: "2.5 гибрид", type: "fuel", code: "77024-78040", price: "", box: "NX 300h" },
 
   { car: "Lexus ES", years: "2007-", engine: "3.5", type: "oil", code: "04152-YZZA1", price: "" },
   { car: "Lexus ES", years: "2013-2018", engine: "3.5", type: "air", code: "17801-YZZ11", price: "" },
@@ -425,6 +439,10 @@ window.AN_PARTS = [
   { car: "Lexus ES", years: "2007-2018", engine: "3.5", type: "trans", code: "35330-48020", price: "", gear: "автомат" },
   { car: "Lexus ES", years: "2019-2024", engine: "3.5", type: "trans", code: "35330-06020", price: "", gear: "автомат" },
   { car: "Lexus ES", years: "2021-2024", engine: "2.5", type: "trans", code: "35330-06020", price: "", gear: "автомат" },
+  { car: "Lexus ES", years: "2007-2012", engine: "3.5", type: "fuel", code: "23300-21010", price: "" },
+  { car: "Lexus ES", years: "2019-2024", engine: "3.5", type: "fuel", code: "77024-33350", price: "" },
+  { car: "Lexus ES", years: "2021-2024", engine: "2.5", type: "fuel", code: "77024-06320", price: "" },
+  { car: "Lexus ES", years: "2022-2024", engine: "2.5 гибрид", type: "fuel", code: "77024-06330", price: "" },
 
   { car: "Lexus LS", years: "2007-2017", engine: "4.6", type: "oil", code: "04152-YZZA5", price: "" },
   { car: "Lexus LS", years: "2001-2006", engine: "4.3", type: "oil", code: "90915-YZZD3", price: "" },
@@ -434,6 +452,8 @@ window.AN_PARTS = [
   { car: "Lexus LS", years: "2007-2017", engine: "4.6", type: "trans", code: "35330-50030", price: "", gear: "автомат" },
   { car: "Lexus LS", years: "2001-2002", engine: "4.3", type: "trans", code: "35330-30070", price: "", gear: "автомат" },
   { car: "Lexus LS", years: "2005-2006", engine: "4.3", type: "trans", code: "35330-50020", price: "", gear: "автомат" },
+  { car: "Lexus LS", years: "2001-2006", engine: "4.3", type: "fuel", code: "23300-21010", price: "" },
+  { car: "Lexus LS", years: "2007-2017", engine: "4.6", type: "fuel", code: "77024-50021", price: "" },
 
   { car: "Lexus IS", years: "2006-2020", engine: "2.5/3.5", type: "oil", code: "04152-YZZA1", price: "" },
   { car: "Lexus IS", years: "2015-2020", engine: "2.0", type: "oil", code: "04152-YZZA1", price: "" },
@@ -537,6 +557,7 @@ window.AN_PARTS = [
 
   { car: "Daewoo Tico", years: "", engine: "0.8", type: "oil", code: "94599006", price: "" },
   { car: "Daewoo Tico", years: "", engine: "0.8", type: "air", code: "13780A78B00", price: "" },
+  { car: "Daewoo Tico", years: "", engine: "0.8", type: "fuel", code: "15410A78B00", price: "" },
 
   { car: "Volkswagen Polo", years: "2010-2015", engine: "1.6", type: "oil", code: "03C115561H", price: "" },
   { car: "Volkswagen Polo", years: "2016-", engine: "1.6", type: "oil", code: "04E115561H", price: "" },
@@ -550,6 +571,7 @@ window.AN_PARTS = [
   { car: "Volkswagen Jetta", years: "2019-", engine: "", type: "cabin", code: "5Q0819653", price: "" },
   { car: "Volkswagen Jetta", years: "2006-2017", engine: "2.0", type: "trans", code: "09G 325 429 A", price: "", gear: "автомат" },
   { car: "Volkswagen Jetta", years: "2006-2018", engine: "2.0", type: "trans", code: "02E 305 051 C", price: "", gear: "робот" },
+  { car: "Volkswagen Jetta", years: "2006-2018", engine: "1.4/2.0", type: "fuel", code: "1K0201051K", price: "" },
 
   { car: "Volkswagen Passat", years: "2015-2023", engine: "1.4", type: "oil", code: "04E115561H", price: "" },
   { car: "Volkswagen Passat", years: "2015-2023", engine: "1.8/2.0", type: "oil", code: "06L115562B", price: "" },
@@ -607,6 +629,7 @@ window.AN_PARTS = [
   { car: "Mercedes-Benz C-Class", years: "2014-2021", engine: "", type: "cabin", code: "205 835 01 47", price: "" },
   { car: "Mercedes-Benz C-Class", years: "2014-2018", engine: "2.0", type: "air", code: "274 094 01 04", price: "" },
   { car: "Mercedes-Benz C-Class", years: "2007-2010", engine: "3.0/3.5", type: "trans", code: "221 277 02 00", price: "", gear: "автомат" },
+  { car: "Mercedes-Benz C-Class", years: "2014-2018", engine: "2.1 дизель", type: "fuel", code: "651 090 28 52", price: "" },
 
   { car: "Mercedes-Benz E-Class", years: "2006-2018", engine: "3.0 дизель", type: "oil", code: "642 180 00 09", price: "" },
   { car: "Mercedes-Benz E-Class", years: "2013-2023", engine: "2.0", type: "oil", code: "270 180 01 09", price: "" },
@@ -623,18 +646,22 @@ window.AN_PARTS = [
   { car: "Mercedes-Benz S-Class", years: "2014-2017", engine: "3.5", type: "air", code: "276 094 00 04", price: "" },
   { car: "Mercedes-Benz S-Class", years: "2014-2017", engine: "4.7", type: "air", code: "278 094 00 04", price: "" },
   { car: "Mercedes-Benz S-Class", years: "2005-2010", engine: "3.5", type: "trans", code: "221 277 02 00", price: "", gear: "автомат" },
+  { car: "Mercedes-Benz S-Class", years: "2013-2017", engine: "3.0 дизель", type: "fuel", code: "642 090 60 52", price: "" },
 
   { car: "Mercedes-Benz GLC", years: "2015-2022", engine: "2.0", type: "oil", code: "270 180 01 09", price: "" },
   { car: "Mercedes-Benz GLC", years: "2015-2022", engine: "", type: "cabin", code: "205 835 01 47", price: "" },
   { car: "Mercedes-Benz GLC", years: "2015-2019", engine: "2.0", type: "air", code: "274 094 01 04", price: "" },
   { car: "Mercedes-Benz GLC", years: "2015-2022", engine: "2.0", type: "trans", code: "725 270 37 07", price: "", gear: "автомат" },
   { car: "Mercedes-Benz GLC", years: "2015-2022", engine: "2.0/2.1 дизель", type: "trans", code: "725 270 37 07", price: "", gear: "автомат" },
+  { car: "Mercedes-Benz GLC", years: "2015-2019", engine: "2.1 дизель", type: "fuel", code: "651 090 28 52", price: "" },
 
   { car: "Mercedes-Benz GLE", years: "2015-2018", engine: "3.0/3.5", type: "oil", code: "276 180 00 09", price: "" },
   { car: "Mercedes-Benz GLE", years: "2015-2018", engine: "3.5", type: "air", code: "276 094 00 04", price: "" },
   { car: "Mercedes-Benz GLE", years: "2015-2018", engine: "3.0", type: "air", code: "276 094 05 04", price: "" },
   { car: "Mercedes-Benz GLE", years: "2015-2018", engine: "", type: "cabin", code: "166 830 02 18", price: "" },
   { car: "Mercedes-Benz GLE", years: "2015-2018", engine: "3.0 дизель", type: "trans", code: "725 270 37 07", price: "", gear: "автомат" },
+  { car: "Mercedes-Benz GLE", years: "2015-2018", engine: "2.1 дизель", type: "fuel", code: "651 090 28 52", price: "" },
+  { car: "Mercedes-Benz GLE", years: "2015-2018", engine: "3.0 дизель", type: "fuel", code: "642 090 60 52", price: "" },
 
   { car: "Mercedes-Benz Vito", years: "2010-2023", engine: "2.1 дизель", type: "oil", code: "651 180 01 09", price: "" },
   { car: "Mercedes-Benz Vito", years: "2003-2013", engine: "", type: "cabin", code: "639 835 03 47", price: "" },
@@ -670,6 +697,7 @@ window.AN_PARTS = [
   { car: "Lexus RX", years: "2007-2009", engine: "3.5", type: "trans", code: "35330-08010", price: "", gear: "автомат" },
   { car: "Lexus RX", years: "2010-2011", engine: "3.5", type: "trans", code: "35330-48020", price: "", gear: "автомат" },
   { car: "Lexus RX", years: "2016-2022", engine: "3.5", type: "trans", code: "35330-48010", price: "", gear: "автомат" },
+  { car: "Lexus RX", years: "2010-2015", engine: "3.5", type: "fuel", code: "77024-0E030", price: "" },
 ];
 
 /* ---------- ниже код, менять не нужно ----------
@@ -695,8 +723,8 @@ window.AN_CODES = (cars, type, engine, year) => {
     return !seen.has(key) && seen.add(key);
   });
 };
-// box — тип коробки, если у одной машины они бывают разные: 6T30, 5 (ступеней), ZF…
-window.AN_BOX = (b, uz) => (/^\d$/.test(b) ? (uz ? b + " pog'onali" : b + " ступеней") : b === "haldex" ? (uz ? "faqat 4Motion, Haldex muftasi" : "только 4Motion, муфта Haldex") : b === "интардер" ? (uz ? "intarderli" : "с интардером") : uz ? b + " quti" : "коробка " + b);
+// box — тип коробки, если у одной машины они бывают разные: 6T30, 5 (ступеней), ZF… Ещё бывает муфта (haldex), страна сборки или точная модель (NX 200t)
+window.AN_BOX = (b, uz) => (/^\d$/.test(b) ? (uz ? b + " pog'onali" : b + " ступеней") : b === "haldex" ? (uz ? "faqat 4Motion, Haldex muftasi" : "только 4Motion, муфта Haldex") : b === "интардер" ? (uz ? "intarderli" : "с интардером") : /^сборка /.test(b) ? (uz ? { США: "AQShda", Япония: "Yaponiyada", Канада: "Kanadada" }[b.slice(7)] + " yig'ilgan" : b) : /^[A-Z]+ \d/.test(b) ? b : uz ? b + " quti" : "коробка " + b);
 window.AN_LABEL = (p, engine, year, uz) => {
   const from = p.years.endsWith("-") ? (uz ? p.years.slice(0, 4) + " yildan" : "с " + p.years.slice(0, 4)) : p.years.replace("-", "–");
   const who = [!engine && p.engine.replace(/\//g, " / ").replace(/дизель|гибрид/, (w) => (uz ? { дизель: "dizel", гибрид: "gibrid" }[w] : w)), p.gear && !window.AN_GEAR(engine) && (uz ? { автомат: "avtomat", вариатор: "variator", робот: "robot" }[p.gear] : p.gear), p.box && window.AN_BOX(p.box, uz), !+year && from].filter(Boolean).join(", ");

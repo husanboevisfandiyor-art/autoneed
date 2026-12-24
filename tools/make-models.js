@@ -54,7 +54,7 @@ const MODELS = [
     tip: { ru: "Onix бывает двух видов: 1.2 без турбины с механикой и 1.2 турбо с автоматом. Это разные моторы, поэтому выберите свой вариант.",
       uz: "Onix ikki xil bo'ladi: turbinasiz 1.2 mexanika bilan va 1.2 turbo avtomat bilan. Bular boshqa-boshqa motorlar, shuning uchun o'zingiznikini tanlang." } },
   { slug: "chevrolet-captiva", cars: ["Chevrolet Captiva"], name: "Chevrolet Captiva", short: "Captiva", auto: true, trans: "ask", book: ["fuel"],
-    engines: [["1.5", CVT, TURBO], ["2.4", AT], ["2.4", MT], ["3.0", AT], ["2.2", null, DIESEL]],
+    engines: [["1.5", CVT, TURBO], ["2.4", AT], ["2.4", MT], ["3.0", AT], ["2.2", null, DIESEL], ["2.0", null, DIESEL]],
     tip: { ru: "Новая Captiva с двигателем 1.5 турбо и прежняя с 2.4 или 3.0 — разные машины под одним именем. Фильтры у них разные, поэтому укажите год.",
       uz: "1.5 turbo dvigatelli yangi Captiva va 2.4 yoki 3.0 dvigatelli avvalgisi — bir nomdagi ikki xil mashina. Filtrlari har xil, shuning uchun yilini ko'rsating." } },
   { slug: "chevrolet-malibu", cars: ["Chevrolet Malibu"], name: "Chevrolet Malibu", short: "Malibu", auto: true, book: ["fuel"],
