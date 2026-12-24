@@ -24,7 +24,7 @@ window.AN_CARS = {
   "Chevrolet": ["Cobalt", "Gentra", "Nexia 3", "Spark", "Damas", "Labo", "Lacetti", "Onix", "Tracker", "Captiva", "Malibu", "Equinox", "Trailblazer", "Traverse", "Tahoe", "Orlando"],
   "BYD": ["Song Plus DM-i", "Yuan Up", "Song Pro DM-i", "Chazor", "Qin Plus DM-i", "Han DM-i", "Tang DM-i"],
   "Kia": ["K5", "K3", "Sportage", "Sorento", "Seltos", "Sonet", "Carnival", "Cerato", "Rio", "K8", "Bongo"],
-  "Hyundai": ["Sonata", "Elantra", "Tucson", "Santa Fe", "Creta", "Accent", "Palisade", "Staria", "Porter", "H-1"],
+  "Hyundai": ["Sonata", "Elantra", "Tucson", "Santa Fe", "Creta", "Mufasa", "Accent", "Palisade", "Staria", "Porter", "H-1"],
   "Toyota": ["Camry", "Corolla", "RAV4", "Land Cruiser", "Land Cruiser Prado", "Highlander", "Hilux", "Fortuner"],
   "Daewoo": ["Matiz", "Nexia", "Tico", "Damas", "Labo", "Lacetti", "Gentra"],
   "Volkswagen": ["Polo", "Jetta", "Passat", "Golf", "Tiguan", "Touareg", "Caddy", "Transporter"],

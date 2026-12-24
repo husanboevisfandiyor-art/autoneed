@@ -16,6 +16,7 @@ const SITE = "https://husanboevisfandiyor-art.github.io/autoneed/";
 
 const MT = { ru: "механика", uz: "mexanika" }, AT = { ru: "автомат", uz: "avtomat" }, TURBO = { ru: "турбо", uz: "turbo" };
 const CVT = { ru: "вариатор", uz: "variator" }, HYBRID = { ru: "гибрид DM-i", uz: "gibrid DM-i" }, EV = { ru: "Электромобиль", uz: "Elektromobil" };
+const HEV = { ru: "гибрид", uz: "gibrid" }, DIESEL = { ru: "дизель", uz: "dizel" };
 // cars — как машина называется в cars.js; engines — [объём, коробка]; auto — бывает ли автомат; cabin: "ask" — салонный есть не у всех
 // book — фильтры, по которым срок не пишем, а отправляем к сервисной книжке; EV вместо двигателя — электромобиль, ему нужен только салонный
 const MODELS = [
@@ -93,6 +94,60 @@ const MODELS = [
     engines: [["3.5", AT]],
     tip: { ru: "У нынешнего Carnival бензиновый двигатель 3.5 и автомат. Прежние поколения часто дизельные, и фильтры у них свои. Укажите год и тип топлива.",
       uz: "Hozirgi Carnivalda 3.5 benzin dvigateli va avtomat. Avvalgi avlodlar ko'pincha dizel, ularning filtrlari boshqa. Yilini va yoqilg'i turini ko'rsating." } },
+
+  { slug: "hyundai-elantra", cars: ["Hyundai Elantra"], name: "Hyundai Elantra", short: "Elantra", auto: true,
+    engines: [["1.6", AT], ["2.0"]],
+    tip: { ru: "Elantra у официальных дилеров продаётся с двигателем 1.6 и автоматом. У машин прошлых лет встречается и 2.0. Это разные моторы, поэтому выберите свой объём.",
+      uz: "Elantra rasmiy dilerlarda 1.6 dvigatel va avtomat bilan sotiladi. Oldingi yillardagi mashinalarda 2.0 ham uchraydi. Bular boshqa-boshqa motorlar, shuning uchun o'z hajmingizni tanlang." } },
+  { slug: "hyundai-sonata", cars: ["Hyundai Sonata"], name: "Hyundai Sonata", short: "Sonata", auto: true,
+    engines: [["2.5", AT], ["2.0"]],
+    tip: { ru: "У нынешней Sonata двигатель 2.5 и автомат. У прежних поколений чаще стоит 2.0. Модель выпускают давно, поэтому обязательно укажите год.",
+      uz: "Hozirgi Sonatada 2.5 dvigatel va avtomat. Avvalgi avlodlarda ko'proq 2.0 turadi. Model anchadan beri chiqadi, shuning uchun yilini albatta ko'rsating." } },
+  { slug: "hyundai-tucson", cars: ["Hyundai Tucson"], name: "Hyundai Tucson", short: "Tucson", auto: true,
+    engines: [["2.0", AT], ["1.6", null, TURBO], ["2.0", null, DIESEL]],
+    tip: { ru: "У Tucson от официальных дилеров двигатель 2.0 и автомат. У машин, привезённых из других стран, бывают 1.6 с турбиной и дизель 2.0. Фильтры у них свои.",
+      uz: "Rasmiy dilerlardagi Tucsonda 2.0 dvigatel va avtomat. Boshqa davlatlardan keltirilgan mashinalarda turbinali 1.6 va 2.0 dizel ham bo'ladi. Ularning filtrlari boshqa." } },
+  { slug: "hyundai-santa-fe", cars: ["Hyundai Santa Fe"], name: "Hyundai Santa Fe", short: "Santa Fe", auto: true,
+    engines: [["2.5", AT], ["2.5", null, TURBO], ["3.5", AT], ["2.2", null, DIESEL]],
+    tip: { ru: "Нынешний Santa Fe бывает с обычным мотором 2.5 и с 2.5 с турбиной. Объём одинаковый, а двигатели разные. У машин прошлых лет бывает 3.5 и дизель 2.2.",
+      uz: "Hozirgi Santa Fe oddiy 2.5 va turbinali 2.5 motor bilan bo'ladi. Hajmi bir xil, dvigatellari esa har xil. Oldingi yillarda 3.5 va 2.2 dizel ham bor." } },
+  { slug: "hyundai-creta", cars: ["Hyundai Creta"], name: "Hyundai Creta", short: "Creta", auto: true,
+    engines: [["1.6"], ["2.0", AT], ["1.5"]],
+    tip: { ru: "Creta в разных странах продавали с двигателями 1.5, 1.6 и 2.0, с механикой, автоматом и вариатором. Если не уверены, какая у вас, лучше сразу пришлите VIN.",
+      uz: "Creta turli davlatlarda 1.5, 1.6 va 2.0 dvigatel, mexanika, avtomat va variator bilan sotilgan. Qaysi biri sizda ekaniga ishonchingiz komil bo'lmasa, darhol VIN yuborgan ma'qul." } },
+  { slug: "hyundai-mufasa", cars: ["Hyundai Mufasa"], name: "Hyundai Mufasa", short: "Mufasa", auto: true,
+    engines: [["2.0", AT]],
+    tip: { ru: "У Mufasa один двигатель, 2.0, и автомат. Эту модель делают в Китае, и в каталогах запчастей для других стран её может не быть. Надёжнее подбирать по VIN.",
+      uz: "Mufasada bitta dvigatel, 2.0, va avtomat quti. Bu model Xitoyda ishlab chiqariladi, boshqa davlatlar uchun ehtiyot qismlar kataloglarida bo'lmasligi mumkin. VIN bo'yicha tanlash ishonchliroq." } },
+  { slug: "hyundai-palisade", cars: ["Hyundai Palisade"], name: "Hyundai Palisade", short: "Palisade", auto: true,
+    engines: [["2.5", null, TURBO], ["3.8", AT], ["2.2", AT, DIESEL]],
+    tip: { ru: "У нового Palisade двигатель 2.5 с турбиной. У машин прошлого поколения стоят 3.8 или дизель 2.2. Укажите год и тип топлива, чтобы не перепутать.",
+      uz: "Yangi Palisadeda turbinali 2.5 dvigatel. Avvalgi avlod mashinalarida 3.8 yoki 2.2 dizel turadi. Adashmaslik uchun yilini va yoqilg'i turini ko'rsating." } },
+  { slug: "hyundai-staria", cars: ["Hyundai Staria"], name: "Hyundai Staria", short: "Staria", auto: true,
+    engines: [["3.5", AT], ["2.2", null, DIESEL]],
+    tip: { ru: "Staria от официальных дилеров бензиновая: 3.5 и автомат. Машины, привезённые из Кореи, часто дизельные, 2.2. Фильтры у бензиновой и дизельной разные.",
+      uz: "Rasmiy dilerlardagi Staria benzinli: 3.5 va avtomat. Koreyadan keltirilgan mashinalar ko'pincha dizel, 2.2. Benzinli va dizel mashinaning filtrlari har xil." } },
+
+  { slug: "toyota-camry", cars: ["Toyota Camry"], name: "Toyota Camry", short: "Camry", auto: true, book: ["fuel"],
+    engines: [["2.5", HEV], ["2.5", AT], ["3.5", AT], ["2.0"]],
+    tip: { ru: "Новая Camry у официальных дилеров — гибрид. У машин прошлых лет чаще обычные 2.5 и 3.5 с автоматом. Гибриду тоже нужны масляный и воздушный фильтры.",
+      uz: "Rasmiy dilerlardagi yangi Camry — gibrid. Oldingi yillardagi mashinalarda ko'proq oddiy 2.5 va 3.5 avtomat bilan. Gibridga ham moy va havo filtrlari kerak." } },
+  { slug: "toyota-corolla", cars: ["Toyota Corolla"], name: "Toyota Corolla", short: "Corolla", auto: true, book: ["fuel"], cvt: true,
+    engines: [["1.6", CVT], ["1.6", MT], ["1.8", HEV], ["1.8"], ["1.2"]],
+    tip: { ru: "Corolla выпускают для многих стран, и моторы у неё разные: 1.2, 1.6, 1.8 и гибрид. Год и объём обязательны, а если машину привезли, лучше пришлите VIN.",
+      uz: "Corolla ko'p davlatlar uchun chiqariladi, motorlari ham har xil: 1.2, 1.6, 1.8 va gibrid. Yili va hajmi shart, mashina chetdan keltirilgan bo'lsa, VIN yuborgan ma'qul." } },
+  { slug: "toyota-rav4", cars: ["Toyota RAV4"], name: "Toyota RAV4", short: "RAV4", auto: true, book: ["fuel"],
+    engines: [["2.5", HEV], ["2.5"], ["2.0"]],
+    tip: { ru: "Новый RAV4 у официальных дилеров — гибрид с бензиновым мотором 2.5. У обычных RAV4 двигатель 2.0 или 2.5. Напишите, гибрид у вас или нет.",
+      uz: "Rasmiy dilerlardagi yangi RAV4 — 2.5 benzin motorli gibrid. Oddiy RAV4larda dvigatel 2.0 yoki 2.5. Mashinangiz gibridmi yoki yo'qmi, yozib yuboring." } },
+  { slug: "toyota-land-cruiser", cars: ["Toyota Land Cruiser"], name: "Toyota Land Cruiser", short: "Land Cruiser", auto: true, book: ["fuel"],
+    engines: [["4.0", AT], ["3.5", AT, TURBO], ["3.5", HEV], ["4.6", AT], ["4.5", null, DIESEL]],
+    tip: { ru: "Land Cruiser 300 бывает с 4.0, с 3.5 турбо и гибридом. У Land Cruiser 200 другие моторы, в том числе 4.6 и дизель 4.5. Напишите, 200 или 300 у вас.",
+      uz: "Land Cruiser 300 4.0, 3.5 turbo va gibrid bo'ladi. Land Cruiser 200da motorlar boshqa, jumladan 4.6 va 4.5 dizel. Sizniki 200 yoki 300 ekanini yozing." } },
+  { slug: "toyota-land-cruiser-prado", cars: ["Toyota Land Cruiser Prado"], name: "Toyota Land Cruiser Prado", short: "Prado", auto: true, book: ["fuel"],
+    engines: [["2.4", AT, TURBO], ["2.7"], ["4.0"], ["2.8", null, DIESEL]],
+    tip: { ru: "У нового Prado 250 двигатель 2.4 с турбиной. У Prado 150 чаще 2.7 или 4.0, есть и дизель 2.8. Год выпуска сразу подскажет, какой у вас Prado.",
+      uz: "Yangi Prado 250da turbinali 2.4 dvigatel. Prado 150da ko'proq 2.7 yoki 4.0, 2.8 dizel ham bor. Ishlab chiqarilgan yili qaysi Prado ekanini darhol ko'rsatadi." } },
 ];
 
 const L = {
