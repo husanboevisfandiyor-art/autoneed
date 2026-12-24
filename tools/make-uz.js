@@ -184,6 +184,7 @@ t('aria-label="Наверх"', 'aria-label="Yuqoriga"');
 
 /* ---------- страницы моделей ---------- */
 t('<h3 id="fL3">Фильтры по моделям</h3>', '<h3 id="fL3">Modellar bo\'yicha filtrlar</h3>');
+t("<b>КАМАЗ</b>", "<b>KAMAZ</b>");
 t("Lacetti и Gentra</a>", "Lacetti va Gentra</a>");
 t('href="filtry/', 'href="filtrlar/', true);
 

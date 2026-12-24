@@ -130,6 +130,17 @@
     navigator.clipboard.writeText(message()).then(() => { note.textContent = T.copied; note.classList.add("is-copied"); }).catch(() => {});
   });
 
+  // «Фильтры по моделям»: на телефоне марки раскрываются по нажатию, иначе список слишком длинный
+  if (window.matchMedia("(max-width: 700px)").matches) $$(".fpb").forEach((row) => {
+    const name = row.querySelector("b"), links = row.querySelector("p"), b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-expanded", "false");
+    b.innerHTML = '<span></span><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    b.querySelector("span").textContent = name.textContent;
+    b.querySelector("i").textContent = links.children.length;
+    b.addEventListener("click", () => b.setAttribute("aria-expanded", String(row.classList.toggle("is-open"))));
+    name.replaceChildren(b); row.classList.add("is-fold");
+  });
+
   if (!fixed) { press(brandBox, st.brand); drawModels(); }
   draw();
 })();

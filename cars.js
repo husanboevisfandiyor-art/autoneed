@@ -27,7 +27,7 @@ window.AN_CARS = {
   "Hyundai": ["Sonata", "Elantra", "Tucson", "Santa Fe", "Creta", "Mufasa", "Accent", "Palisade", "Staria", "Porter", "H-1"],
   "Toyota": ["Camry", "Corolla", "RAV4", "Land Cruiser", "Land Cruiser Prado", "Highlander", "Hilux", "Fortuner"],
   "Daewoo": ["Matiz", "Nexia", "Tico", "Damas", "Labo", "Lacetti", "Gentra"],
-  "Volkswagen": ["Polo", "Jetta", "Passat", "Golf", "Tiguan", "Touareg", "Caddy", "Transporter"],
+  "Volkswagen": ["Polo", "Jetta", "Passat", "Golf", "Tiguan", "Teramont", "Touareg", "Caddy", "Transporter"],
   "Mercedes-Benz": ["C-Class", "E-Class", "S-Class", "GLC", "GLE", "Vito", "Sprinter", "Actros", "Axor"],
   "Lexus": ["RX", "LX", "GX", "NX", "ES", "LS", "IS"],
   "Isuzu": ["NMR", "NPR", "NQR", "FVR", "D-Max"],

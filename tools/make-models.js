@@ -16,8 +16,9 @@ const SITE = "https://husanboevisfandiyor-art.github.io/autoneed/";
 
 const MT = { ru: "механика", uz: "mexanika" }, AT = { ru: "автомат", uz: "avtomat" }, TURBO = { ru: "турбо", uz: "turbo" };
 const CVT = { ru: "вариатор", uz: "variator" }, HYBRID = { ru: "гибрид DM-i", uz: "gibrid DM-i" }, EV = { ru: "Электромобиль", uz: "Elektromobil" };
-const HEV = { ru: "гибрид", uz: "gibrid" }, DIESEL = { ru: "дизель", uz: "dizel" }, LPG = { ru: "газ", uz: "gaz" };
-// cars — как машина называется в cars.js; engines — [объём, коробка]; auto — бывает ли автомат; cabin: "ask" — салонный есть не у всех
+const HEV = { ru: "гибрид", uz: "gibrid" }, DIESEL = { ru: "дизель", uz: "dizel" }, LPG = { ru: "газ", uz: "gaz" }, ROBOT = { ru: "робот", uz: "robot" };
+// cars — как машина называется в cars.js; engines — [объём, коробка]; auto — бывает ли автомат; cabin: "ask" — салонный есть не у всех, trans: "ask" — фильтр есть не на каждой коробке
+// truck — грузовик: сроки в километрах не пишем, они зависят от нагрузки
 // book — фильтры, по которым срок не пишем, а отправляем к сервисной книжке; EV вместо двигателя — электромобиль, ему нужен только салонный
 const MODELS = [
   { slug: "chevrolet-cobalt", cars: ["Chevrolet Cobalt"], name: "Chevrolet Cobalt", short: "Cobalt", auto: true,
@@ -164,6 +165,193 @@ const MODELS = [
     engines: [["2.7"], ["2.4", null, DIESEL], ["2.8", null, DIESEL], ["4.0"]],
     tip: { ru: "Hilux бывает бензиновым, 2.7 или 4.0, и дизельным, 2.4 или 2.8. Фильтры у них разные. Если часто ездите по пыли и бездорожью, проверяйте воздушный фильтр чаще.",
       uz: "Hilux benzinli, 2.7 yoki 4.0, va dizel, 2.4 yoki 2.8, bo'ladi. Ularning filtrlari har xil. Chang va yo'lsiz joylarda ko'p yursangiz, havo filtrini tez-tez tekshiring." } },
+
+  { slug: "daewoo-matiz", cars: ["Daewoo Matiz"], name: "Daewoo Matiz", short: "Matiz", auto: true,
+    engines: [["0.8", MT], ["0.8", AT], ["1.0", MT]],
+    tip: { ru: "У Matiz два двигателя: 0.8 и 1.0. Это разные моторы. Объём написан в техпаспорте, выберите его перед запросом.",
+      uz: "Matizda ikki xil dvigatel bo'ladi: 0.8 va 1.0. Bular boshqa-boshqa motorlar. Hajmi texpasportda yozilgan, so'rovdan oldin uni tanlang." } },
+  { slug: "daewoo-nexia", cars: ["Daewoo Nexia"], name: "Daewoo Nexia", short: "Nexia", auto: false,
+    engines: [["1.5", MT], ["1.6", MT]],
+    tip: { ru: "Это прежняя Daewoo Nexia, её выпускали до 2016 года с двигателями 1.5 и 1.6. Chevrolet Nexia 3 — другая машина, для неё есть отдельная страница.",
+      uz: "Bu avvalgi Daewoo Nexia, u 2016-yilgacha 1.5 va 1.6 dvigatellar bilan chiqarilgan. Chevrolet Nexia 3 — boshqa mashina, uning alohida sahifasi bor." } },
+  { slug: "daewoo-tico", cars: ["Daewoo Tico"], name: "Daewoo Tico", short: "Tico", auto: false, cabin: "ask",
+    engines: [["0.8", MT]],
+    tip: { ru: "У Tico двигатель 0.8 и механика. Машины уже в возрасте, и мотор могли менять. Если его меняли, напишите об этом менеджеру.",
+      uz: "Ticoda 0.8 dvigatel va mexanika. Mashinalar ancha eski, motori almashtirilgan bo'lishi mumkin. Almashtirilgan bo'lsa, menejerga yozing." } },
+
+  { slug: "volkswagen-polo", cars: ["Volkswagen Polo"], name: "Volkswagen Polo", short: "Polo", auto: true, trans: "ask", book: ["fuel"],
+    engines: [["1.6", MT], ["1.6", AT], ["1.4", ROBOT], ["1.4", MT], ["1.2"]],
+    tip: { ru: "Polo чаще всего встречается с двигателем 1.6, реже с 1.4 и 1.2. У разных лет моторы 1.6 отличаются, поэтому обязательно укажите год.",
+      uz: "Polo ko'proq 1.6 dvigatel bilan uchraydi, kamroq 1.4 va 1.2 bilan. Turli yillarda 1.6 motorlar har xil, shuning uchun yilini albatta ko'rsating." } },
+  { slug: "volkswagen-jetta", cars: ["Volkswagen Jetta"], name: "Volkswagen Jetta", short: "Jetta", auto: true, trans: "ask", book: ["fuel"],
+    engines: [["1.4"], ["1.6", MT], ["1.6", AT], ["1.5"], ["2.0"]],
+    tip: { ru: "Jetta бывает с двигателями 1.4, 1.5, 1.6 и 2.0. Если машина под маркой Jetta куплена недавно и собрана в Китае, лучше сразу пришлите VIN.",
+      uz: "Jetta 1.4, 1.5, 1.6 va 2.0 dvigatellar bilan bo'ladi. Jetta markali mashina yaqinda olingan va Xitoyda yig'ilgan bo'lsa, darhol VIN yuborgan ma'qul." } },
+  { slug: "volkswagen-passat", cars: ["Volkswagen Passat"], name: "Volkswagen Passat", short: "Passat", auto: true, trans: "ask", book: ["fuel"],
+    engines: [["1.8"], ["2.0"], ["1.4"], ["1.5"], ["2.0", null, DIESEL]],
+    tip: { ru: "Passat выпускают много лет, и двигателей у него больше десятка. С 2026 года в Узбекистане продают ещё и Passat Pro из Китая. Год и объём обязательны.",
+      uz: "Passat ko'p yildan beri chiqadi, dvigatellari o'ndan ortiq. 2026-yildan O'zbekistonda Xitoyda yig'ilgan Passat Pro ham sotiladi. Yili va hajmi shart." } },
+  { slug: "volkswagen-golf", cars: ["Volkswagen Golf"], name: "Volkswagen Golf", short: "Golf", auto: true, trans: "ask", book: ["fuel"],
+    engines: [["1.4"], ["1.6"], ["1.2"], ["1.5"], ["2.0"], ["2.0", null, DIESEL]],
+    tip: { ru: "У Golf одного и того же года могут стоять разные моторы: 1.2, 1.4, 1.6 или 2.0. Посмотрите объём в техпаспорте или пришлите VIN.",
+      uz: "Bir yilning o'zidagi Golflarda turli motor turishi mumkin: 1.2, 1.4, 1.6 yoki 2.0. Hajmini texpasportdan qarang yoki VIN yuboring." } },
+  { slug: "volkswagen-tiguan", cars: ["Volkswagen Tiguan"], name: "Volkswagen Tiguan", short: "Tiguan", auto: true, trans: "ask", book: ["fuel"],
+    engines: [["2.0"], ["1.4"], ["1.5"], ["2.0", null, DIESEL]],
+    tip: { ru: "Tiguan бывает с двигателями 1.4, 1.5 и 2.0. С 2026 года в Узбекистане официально продают Tiguan L Pro из Китая. Если у вас он, так и напишите.",
+      uz: "Tiguan 1.4, 1.5 va 2.0 dvigatellar bilan bo'ladi. 2026-yildan O'zbekistonda Xitoyda yig'ilgan Tiguan L Pro rasman sotiladi. Sizda o'sha bo'lsa, shunday yozing." } },
+  { slug: "volkswagen-teramont", cars: ["Volkswagen Teramont"], name: "Volkswagen Teramont", short: "Teramont", auto: true, book: ["fuel"],
+    engines: [["2.0", AT], ["3.6", AT], ["2.5"]],
+    tip: { ru: "У Teramont двигатель 2.0 с турбиной, 3.6 или 2.5. С 2026 года в Узбекистане официально продают Teramont Pro из Китая. Для него лучше сразу прислать VIN.",
+      uz: "Teramontda turbinali 2.0, 3.6 yoki 2.5 dvigatel. 2026-yildan O'zbekistonda Xitoyda yig'ilgan Teramont Pro rasman sotiladi. Uning uchun darhol VIN yuborgan ma'qul." } },
+  { slug: "volkswagen-touareg", cars: ["Volkswagen Touareg"], name: "Volkswagen Touareg", short: "Touareg", auto: true, book: ["fuel"],
+    engines: [["3.0", AT, DIESEL], ["3.0", AT], ["3.6", AT], ["2.0", AT], ["4.2", AT], ["2.5", null, DIESEL]],
+    tip: { ru: "Двигатель 3.0 у Touareg бывает и бензиновым, и дизельным, а фильтры у них разные. Обязательно напишите тип топлива и год.",
+      uz: "Touaregning 3.0 dvigateli benzinli ham, dizel ham bo'ladi, filtrlari esa har xil. Yoqilg'i turini va yilini albatta yozing." } },
+  { slug: "volkswagen-caddy", cars: ["Volkswagen Caddy"], name: "Volkswagen Caddy", short: "Caddy", auto: true, trans: "ask", book: ["fuel"], cabin: "ask",
+    engines: [["1.6", MT], ["1.4"], ["1.2"], ["1.6", null, DIESEL], ["2.0", null, DIESEL]],
+    tip: { ru: "Caddy с 2020 года собирали в Джизаке. У привезённых машин чаще встречается дизель. Напишите, бензин у вас или дизель, и укажите год.",
+      uz: "Caddy 2020-yildan Jizzaxda yig'ilgan. Chetdan keltirilgan mashinalarda dizel ko'proq uchraydi. Mashinangiz benzinlimi yoki dizelmi, yozing va yilini ko'rsating." } },
+  { slug: "volkswagen-transporter", cars: ["Volkswagen Transporter"], name: "Volkswagen Transporter", short: "Transporter", auto: true, trans: "ask", book: ["fuel"], cabin: "ask",
+    engines: [["2.0", null, DIESEL], ["1.9", null, DIESEL], ["2.5", null, DIESEL], ["2.0"]],
+    tip: { ru: "Transporter чаще всего дизельный: 1.9, 2.0 или 2.5. Поколения называют T4, T5 и T6. Если знаете своё, напишите его вместе с годом.",
+      uz: "Transporter ko'pincha dizel: 1.9, 2.0 yoki 2.5. Avlodlari T4, T5 va T6 deb ataladi. O'zingiznikini bilsangiz, yili bilan birga yozing." } },
+
+  { slug: "mercedes-c-class", cars: ["Mercedes-Benz C-Class"], name: "Mercedes-Benz C-Class", short: "C-Class", auto: true, book: ["fuel"],
+    engines: [["1.5"], ["1.6"], ["1.8"], ["2.0"], ["3.0"], ["2.1", null, DIESEL]],
+    tip: { ru: "Цифры на крышке багажника не всегда совпадают с объёмом мотора. Смотрите объём в техпаспорте или сразу пришлите VIN: для Mercedes это надёжнее всего.",
+      uz: "Yukxona qopqog'idagi raqamlar motor hajmiga har doim ham mos kelmaydi. Hajmini texpasportdan qarang yoki darhol VIN yuboring: Mercedes uchun bu eng ishonchlisi." } },
+  { slug: "mercedes-e-class", cars: ["Mercedes-Benz E-Class"], name: "Mercedes-Benz E-Class", short: "E-Class", auto: true, book: ["fuel"],
+    engines: [["2.0"], ["1.8"], ["3.0"], ["3.5"], ["2.0", null, DIESEL], ["2.1", null, DIESEL], ["3.0", null, DIESEL]],
+    tip: { ru: "У E-Class много двигателей, бензиновых и дизельных. Если знаете кузов, например W211, W212 или W213, напишите его: так подбор пройдёт быстрее.",
+      uz: "E-Classda benzinli va dizel dvigatellar ko'p. Kuzovini bilsangiz, masalan W211, W212 yoki W213, yozib yuboring: shunda tanlash tezroq bo'ladi." } },
+  { slug: "mercedes-s-class", cars: ["Mercedes-Benz S-Class"], name: "Mercedes-Benz S-Class", short: "S-Class", auto: true, book: ["fuel"],
+    engines: [["3.0"], ["3.5"], ["4.0"], ["4.7"], ["3.0", null, DIESEL]],
+    tip: { ru: "У S-Class стоят моторы от 3.0 и больше, и на одной модели они менялись по годам. Пришлите VIN: по нему менеджер точно определит двигатель.",
+      uz: "S-Classda 3.0 va undan katta motorlar turadi, bir modelning o'zida ular yillar bo'yicha almashgan. VIN yuboring: menejer u orqali dvigatelni aniq biladi." } },
+  { slug: "mercedes-glc", cars: ["Mercedes-Benz GLC"], name: "Mercedes-Benz GLC", short: "GLC", auto: true, book: ["fuel"],
+    engines: [["2.0"], ["2.0", null, DIESEL], ["2.1", null, DIESEL], ["3.0"]],
+    tip: { ru: "Чаще всего у GLC двигатель 2.0, бензиновый или дизельный. Объём одинаковый, а фильтры разные, поэтому напишите тип топлива.",
+      uz: "GLCda ko'pincha 2.0 dvigatel, benzinli yoki dizel. Hajmi bir xil, filtrlari esa har xil, shuning uchun yoqilg'i turini yozing." } },
+  { slug: "mercedes-gle", cars: ["Mercedes-Benz GLE"], name: "Mercedes-Benz GLE", short: "GLE", auto: true, book: ["fuel"],
+    engines: [["3.0"], ["3.5"], ["3.0", null, DIESEL], ["2.0", null, DIESEL], ["2.1", null, DIESEL]],
+    tip: { ru: "GLE выпускают с 2015 года, до этого модель называлась ML. Двигатель 3.0 бывает бензиновым и дизельным, поэтому укажите топливо и год.",
+      uz: "GLE 2015-yildan chiqadi, undan oldin model ML deb atalgan. 3.0 dvigatel benzinli va dizel bo'ladi, shuning uchun yoqilg'isini va yilini ko'rsating." } },
+  { slug: "mercedes-vito", cars: ["Mercedes-Benz Vito"], name: "Mercedes-Benz Vito", short: "Vito", auto: true, book: ["fuel"], cabin: "ask",
+    engines: [["2.1", null, DIESEL], ["1.6", null, DIESEL], ["2.0"], ["3.0", null, DIESEL]],
+    tip: { ru: "Vito чаще всего дизельный, 2.1. Его ещё пишут как 2.2: это один и тот же объём. Укажите год и кузов, если знаете: W638, W639 или W447.",
+      uz: "Vito ko'pincha dizel, 2.1. Uni 2.2 deb ham yozishadi: bu bir xil hajm. Yilini va bilsangiz kuzovini ko'rsating: W638, W639 yoki W447." } },
+  { slug: "mercedes-sprinter", cars: ["Mercedes-Benz Sprinter"], name: "Mercedes-Benz Sprinter", short: "Sprinter", auto: true, book: ["fuel"], cabin: "ask",
+    engines: [["2.1", null, DIESEL], ["3.0", null, DIESEL], ["2.7", null, DIESEL], ["1.8"]],
+    tip: { ru: "Sprinter обычно дизельный: 2.1, 2.7 или 3.0. Объём 2.1 часто пишут как 2.2. Если машина каждый день в рейсах, проверяйте воздушный фильтр чаще.",
+      uz: "Sprinter odatda dizel: 2.1, 2.7 yoki 3.0. 2.1 hajmni ko'pincha 2.2 deb yozishadi. Mashina har kuni qatnovda bo'lsa, havo filtrini tez-tez tekshiring." } },
+  { slug: "mercedes-actros", cars: ["Mercedes-Benz Actros"], name: "Mercedes-Benz Actros", short: "Actros", auto: true, truck: true,
+    engines: [["12.8"], ["11.9"], ["10.7"], ["7.7"], ["15.6"]],
+    tip: { ru: "У Actros с 2011 года моторы 7.7, 10.7, 12.8 и 15.6. У более ранних машин чаще стоит V6 объёмом 11.9. Год выпуска здесь важен не меньше объёма.",
+      uz: "2011-yildan chiqqan Actroslarda 7.7, 10.7, 12.8 va 15.6 motorlar. Avvalgi mashinalarda ko'proq 11.9 hajmli V6 turadi. Bu yerda yili ham hajmi kabi muhim." } },
+  { slug: "mercedes-axor", cars: ["Mercedes-Benz Axor"], name: "Mercedes-Benz Axor", short: "Axor", auto: true, truck: true,
+    engines: [["12.0"], ["7.2"], ["6.4"]],
+    tip: { ru: "У тягачей Axor обычно двигатель 12.0, у машин полегче 6.4 или 7.2. Объём указан в техпаспорте. Если сомневаетесь, пришлите VIN.",
+      uz: "Axor shatakchilarida odatda 12.0 dvigatel, yengilroq mashinalarda 6.4 yoki 7.2. Hajmi texpasportda yozilgan. Ikkilansangiz, VIN yuboring." } },
+
+  { slug: "lexus-rx", cars: ["Lexus RX"], name: "Lexus RX", short: "Lexus RX", auto: true, book: ["fuel"],
+    engines: [["3.5", null, "RX 350"], ["2.0", null, "RX 200t / 300"], ["2.4", null, "RX 350 / 500h"], ["2.5", HEV, "RX 350h"], ["3.0", null, "RX 300"]],
+    tip: { ru: "RX 350 до 2022 года ездит с мотором 3.5, а новый RX 350 — с 2.4 и турбиной. Название одно, а фильтры разные, поэтому укажите год.",
+      uz: "2022-yilgacha chiqqan RX 350da 3.5 motor, yangi RX 350da esa turbinali 2.4. Nomi bir xil, filtrlari har xil, shuning uchun yilini ko'rsating." } },
+  { slug: "lexus-lx", cars: ["Lexus LX"], name: "Lexus LX", short: "Lexus LX", auto: true, book: ["fuel"],
+    engines: [["5.7", null, "LX 570"], ["3.4", null, "LX 600"], ["4.5", DIESEL, "LX 450d"], ["3.3", DIESEL, "LX 500d"]],
+    tip: { ru: "По названию легко понять мотор: LX 570 — это 5.7, LX 600 — 3.4 с двумя турбинами, LX 450d и LX 500d — дизели. Выберите своё обозначение.",
+      uz: "Motorni nomidan bilish oson: LX 570 — 5.7, LX 600 — ikki turbinali 3.4, LX 450d va LX 500d — dizel. O'z belgingizni tanlang." } },
+  { slug: "lexus-gx", cars: ["Lexus GX"], name: "Lexus GX", short: "Lexus GX", auto: true, book: ["fuel"],
+    engines: [["4.6", null, "GX 460"], ["3.4", null, "GX 550"], ["4.7", null, "GX 470"]],
+    tip: { ru: "У GX 460 двигатель 4.6, у нового GX 550 — 3.4 с турбинами, у старого GX 470 — 4.7. Обозначение есть на задней двери.",
+      uz: "GX 460da 4.6 dvigatel, yangi GX 550da turbinali 3.4, eski GX 470da 4.7. Belgisi orqa eshikda yozilgan." } },
+  { slug: "lexus-nx", cars: ["Lexus NX"], name: "Lexus NX", short: "Lexus NX", auto: true, book: ["fuel"],
+    engines: [["2.0", null, "NX 200 / 200t / 300"], ["2.5", null, "NX 250"], ["2.5", HEV, "NX 350h"], ["2.4", null, "NX 350"]],
+    tip: { ru: "Двигатель 2.0 у NX бывает с турбиной, это NX 200t и NX 300, и без неё, это NX 200. Моторы разные, поэтому напишите полное обозначение.",
+      uz: "NXning 2.0 dvigateli turbinali bo'ladi, bu NX 200t va NX 300, va turbinasiz, bu NX 200. Motorlar har xil, shuning uchun to'liq belgisini yozing." } },
+  { slug: "lexus-es", cars: ["Lexus ES"], name: "Lexus ES", short: "Lexus ES", auto: true, book: ["fuel"],
+    engines: [["2.5", null, "ES 250"], ["3.5", null, "ES 350"], ["2.5", HEV, "ES 300h"], ["2.0", null, "ES 200"]],
+    tip: { ru: "У ES 250 обычный мотор 2.5, а у ES 300h — гибрид с другим мотором 2.5. Буква h в названии важна, не пропустите её в запросе.",
+      uz: "ES 250da oddiy 2.5 motor, ES 300hda esa boshqa 2.5 motorli gibrid. Nomidagi h harfi muhim, so'rovda uni tushirib qoldirmang." } },
+  { slug: "lexus-ls", cars: ["Lexus LS"], name: "Lexus LS", short: "Lexus LS", auto: true, book: ["fuel"],
+    engines: [["4.6", null, "LS 460"], ["3.4", null, "LS 500"], ["4.3", null, "LS 430"]],
+    tip: { ru: "У LS 430 двигатель 4.3, у LS 460 — 4.6, у LS 500 — 3.4 с турбинами. Модель редкая, поэтому перед заказом лучше прислать VIN.",
+      uz: "LS 430da 4.3 dvigatel, LS 460da 4.6, LS 500da turbinali 3.4. Model kam uchraydi, shuning uchun buyurtmadan oldin VIN yuborgan ma'qul." } },
+  { slug: "lexus-is", cars: ["Lexus IS"], name: "Lexus IS", short: "Lexus IS", auto: true, book: ["fuel"],
+    engines: [["2.5", null, "IS 250"], ["2.0", null, "IS 200t / 300"], ["3.5", null, "IS 350"], ["3.0", null, "IS 300"]],
+    tip: { ru: "IS 250 чаще всего с двигателем 2.5. А вот IS 300 бывает разным: у старых мотор 3.0, у новых 2.0 с турбиной или 3.5. Укажите год.",
+      uz: "IS 250da ko'pincha 2.5 dvigatel. IS 300 esa har xil bo'ladi: eskilarida 3.0 motor, yangilarida turbinali 2.0 yoki 3.5. Yilini ko'rsating." } },
+
+  { slug: "isuzu-nmr", cars: ["Isuzu NMR"], name: "Isuzu NMR", short: "Isuzu NMR", auto: true, truck: true,
+    engines: [["3.0"]],
+    tip: { ru: "NMR — младший грузовик серии N, обычно с дизелем 3.0. Полное обозначение, например NMR 85, есть в техпаспорте. Напишите его менеджеру.",
+      uz: "NMR — N seriyasining kichik yuk mashinasi, odatda 3.0 dizel bilan. To'liq belgisi, masalan NMR 85, texpasportda bor. Uni menejerga yozing." } },
+  { slug: "isuzu-npr", cars: ["Isuzu NPR"], name: "Isuzu NPR", short: "Isuzu NPR", auto: true, truck: true,
+    engines: [["5.2"], ["4.6"], ["3.0"], ["4.6", null, LPG]],
+    tip: { ru: "NPR бывает дизельным и газовым. У разных лет стоят моторы 3.0, 4.6 и 5.2. Напишите полное обозначение, например NPR 75 или NPR 82.",
+      uz: "NPR dizel va gazli bo'ladi. Turli yillarda 3.0, 4.6 va 5.2 motorlar turadi. To'liq belgisini yozing, masalan NPR 75 yoki NPR 82." } },
+  { slug: "isuzu-nqr", cars: ["Isuzu NQR"], name: "Isuzu NQR", short: "Isuzu NQR", auto: true, truck: true,
+    engines: [["5.2"], ["4.6"]],
+    tip: { ru: "У NQR 71 обычно двигатель 4.6, у NQR 75 и NQR 90 — 5.2. Цифры после букв важны: напишите обозначение полностью.",
+      uz: "NQR 71da odatda 4.6 dvigatel, NQR 75 va NQR 90da 5.2. Harflardan keyingi raqamlar muhim: belgisini to'liq yozing." } },
+  { slug: "isuzu-fvr", cars: ["Isuzu FVR"], name: "Isuzu FVR", short: "Isuzu FVR", auto: true, truck: true,
+    engines: [["7.8"], ["8.2"]],
+    tip: { ru: "FVR — тяжёлый грузовик с шестицилиндровым дизелем. У FVR 33 и FVR 34 моторы разные, поэтому пришлите обозначение полностью или VIN.",
+      uz: "FVR — olti silindrli dizelli og'ir yuk mashinasi. FVR 33 va FVR 34da motorlar har xil, shuning uchun belgisini to'liq yoki VIN yuboring." } },
+  { slug: "isuzu-d-max", cars: ["Isuzu D-Max"], name: "Isuzu D-Max", short: "D-Max", auto: true, book: ["fuel"],
+    engines: [["3.0", null, DIESEL], ["2.5", null, DIESEL], ["1.9", null, DIESEL]],
+    tip: { ru: "Пикап D-Max дизельный: 1.9, 2.5 или 3.0. Если часто ездите по пыли и бездорожью, проверяйте воздушный фильтр чаще.",
+      uz: "D-Max pikapi dizel: 1.9, 2.5 yoki 3.0. Chang va yo'lsiz joylarda ko'p yursangiz, havo filtrini tez-tez tekshiring." } },
+
+  { slug: "man-tgx", cars: ["MAN TGX"], name: "MAN TGX", short: "MAN TGX", auto: true, truck: true,
+    engines: [["12.4"], ["10.5"], ["15.2"]],
+    tip: { ru: "TGX — магистральный тягач, чаще всего с двигателем 12.4. У машин постарше бывает 10.5. Год и мощность есть в техпаспорте, напишите их.",
+      uz: "TGX — uzoq yo'l shatakchisi, ko'pincha 12.4 dvigatel bilan. Eskiroq mashinalarda 10.5 bo'ladi. Yili va quvvati texpasportda bor, ularni yozing." } },
+  { slug: "man-tgs", cars: ["MAN TGS"], name: "MAN TGS", short: "MAN TGS", auto: true, truck: true,
+    engines: [["12.4"], ["10.5"], ["9.0"]],
+    tip: { ru: "TGS бывает тягачом, самосвалом и миксером. Двигатели 12.4, 10.5, а у новых и 9.0. На стройке воздушный фильтр забивается быстрее, проверяйте его чаще.",
+      uz: "TGS shatakchi, samosval va mikser bo'ladi. Dvigatellari 12.4, 10.5, yangilarida 9.0 ham. Qurilishda havo filtri tezroq to'ladi, uni tez-tez tekshiring." } },
+  { slug: "man-tgm", cars: ["MAN TGM"], name: "MAN TGM", short: "MAN TGM", auto: true, truck: true,
+    engines: [["6.9"]],
+    tip: { ru: "У TGM шестицилиндровый двигатель 6.9. По годам он менялся под разные экологические классы, и фильтры могут отличаться. Напишите год или VIN.",
+      uz: "TGMda olti silindrli 6.9 dvigatel. U yillar davomida turli ekologik sinflarga moslab o'zgargan, filtrlari farq qilishi mumkin. Yilini yoki VIN yozing." } },
+  { slug: "man-tgl", cars: ["MAN TGL"], name: "MAN TGL", short: "MAN TGL", auto: true, truck: true,
+    engines: [["4.6"], ["6.9"]],
+    tip: { ru: "У TGL четырёхцилиндровый двигатель 4.6 или шестицилиндровый 6.9. Фильтры у них разные. Объём указан в техпаспорте.",
+      uz: "TGLda to'rt silindrli 4.6 yoki olti silindrli 6.9 dvigatel. Ularning filtrlari har xil. Hajmi texpasportda yozilgan." } },
+  { slug: "man-tga", cars: ["MAN TGA"], name: "MAN TGA", short: "MAN TGA", auto: true, truck: true,
+    engines: [["10.5"], ["12.4"]],
+    tip: { ru: "TGA — предшественник TGX и TGS, его уже не выпускают. У последних машин моторы 10.5 и 12.4, у ранних бывают другие. Надёжнее прислать VIN.",
+      uz: "TGA — TGX va TGSdan oldingi model, u endi chiqarilmaydi. Oxirgi mashinalarda 10.5 va 12.4 motorlar, dastlabkilarida boshqasi ham bo'ladi. VIN yuborgan ishonchliroq." } },
+
+  { slug: "kamaz-5490", cars: ["КАМАЗ 5490"], name: "КАМАЗ 5490", short: "КАМАЗ 5490", auto: true, truck: true,
+    engines: [["12.0", null, "Mercedes-Benz"], ["11.8", null, "V8"]],
+    tip: { ru: "У тягача 5490 чаще всего стоит двигатель Mercedes-Benz объёмом 12.0, но бывает и камазовский V8. Фильтры у них разные: уточните, какой у вас.",
+      uz: "5490 shatakchisida ko'pincha 12.0 hajmli Mercedes-Benz dvigateli turadi, KAMAZning V8 motori ham uchraydi. Filtrlari har xil: qaysi biri sizda ekanini aniqlang." } },
+  { slug: "kamaz-65115", cars: ["КАМАЗ 65115"], name: "КАМАЗ 65115", short: "КАМАЗ 65115", auto: false, truck: true,
+    engines: [["11.8"], ["10.8"], ["6.7", null, "Cummins"], ["11.8", null, LPG]],
+    tip: { ru: "Самосвал 65115 бывает с камазовским V8 и с Cummins 6.7, есть и газовые версии. Если работаете на стройке или в карьере, проверяйте воздушный фильтр чаще.",
+      uz: "65115 samosvali KAMAZ V8 va Cummins 6.7 bilan bo'ladi, gazli turlari ham bor. Qurilish yoki karyerda ishlasangiz, havo filtrini tez-tez tekshiring." } },
+  { slug: "kamaz-65116", cars: ["КАМАЗ 65116"], name: "КАМАЗ 65116", short: "КАМАЗ 65116", auto: false, truck: true,
+    engines: [["6.7", null, "Cummins"], ["11.8"], ["10.8"], ["11.8", null, LPG]],
+    tip: { ru: "У тягача 65116 встречаются Cummins 6.7 и камазовские V8 объёмом 10.8 и 11.8. Марка двигателя есть на табличке мотора, напишите её менеджеру.",
+      uz: "65116 shatakchisida Cummins 6.7 va 10.8 hamda 11.8 hajmli KAMAZ V8 motorlari uchraydi. Dvigatel markasi motor yorlig'ida bor, uni menejerga yozing." } },
+  { slug: "kamaz-6520", cars: ["КАМАЗ 6520"], name: "КАМАЗ 6520", short: "КАМАЗ 6520", auto: false, truck: true,
+    engines: [["11.8"], ["8.9", null, "Cummins"], ["11.6", null, LPG]],
+    tip: { ru: "Самосвал 6520 чаще всего с камазовским V8 объёмом 11.8, но бывает и 8.9. Пыль в карьере быстро забивает воздушный фильтр, держите запасной.",
+      uz: "6520 samosvali ko'pincha 11.8 hajmli KAMAZ V8 bilan, 8.9 ham uchraydi. Karyerdagi chang havo filtrini tez to'ldiradi, zaxirasini olib yuring." } },
+  { slug: "kamaz-43118", cars: ["КАМАЗ 43118"], name: "КАМАЗ 43118", short: "КАМАЗ 43118", auto: false, truck: true,
+    engines: [["10.8"], ["11.8"], ["11.8", null, LPG]],
+    tip: { ru: "Вездеход 43118 выпускают с девяностых, двигатели 10.8 и 11.8. На бездорожье фильтры служат меньше, проверяйте воздушный чаще.",
+      uz: "43118 yo'l tanlamasi to'qsoninchi yillardan beri chiqadi, dvigatellari 10.8 va 11.8. Yo'lsiz joylarda filtrlar kamroq xizmat qiladi, havo filtrini tez-tez tekshiring." } },
+  { slug: "kamaz-4308", cars: ["КАМАЗ 4308"], name: "КАМАЗ 4308", short: "КАМАЗ 4308", auto: false, truck: true,
+    engines: [["4.5", null, "Cummins"], ["6.7", null, "Cummins"], ["5.9", null, "Cummins"]],
+    tip: { ru: "У 4308 двигатели Cummins: 4.5, 5.9 или 6.7. Они отличаются от камазовских V8, и фильтры от других КАМАЗов сюда не подходят. Укажите объём.",
+      uz: "4308da Cummins dvigatellari: 4.5, 5.9 yoki 6.7. Ular KAMAZ V8 motorlaridan farq qiladi, boshqa KAMAZ filtrlari bu yerga to'g'ri kelmaydi. Hajmini ko'rsating." } },
+  { slug: "kamaz-5320", cars: ["КАМАЗ 5320"], name: "КАМАЗ 5320", short: "КАМАЗ 5320", auto: false, truck: true,
+    engines: [["10.8"], ["14.9"]],
+    tip: { ru: "У 5320 с завода стоял камазовский V8 объёмом 10.8. Машины старые, и мотор могли заменить, например на ЯМЗ 14.9. Напишите, что стоит у вас.",
+      uz: "5320da zavoddan 10.8 hajmli KAMAZ V8 turgan. Mashinalar eski, motori almashtirilgan bo'lishi mumkin, masalan YAMZ 14.9ga. Sizda nima turganini yozing." } },
 ];
 
 const L = {
@@ -177,7 +365,8 @@ const L = {
     ask: "Спросить цену в Telegram", note: "Наличие и цену уточним в Telegram", msg: (n) => `Здравствуйте! Нужны фильтры для ${n}. Какие: все.`,
     names: { oil: "Масляный", air: "Воздушный", cabin: "Салонный", fuel: "Топливный", trans: "Для трансмиссии", diff: "Для дифференциала" },
     when: (n) => `Когда менять фильтры на ${n}`, km: "км",
-    rows: { oil: "Вместе с маслом", air: "На пыльных дорогах чаще", cabin: "Или раз в год", cabinAsk: "Есть не в каждой комплектации, уточним", fuel: "Защищает форсунки и насос", trans: "Нужен машинам с автоматом", transCvt: "Нужен машинам с вариатором" }, book: "по сервисной книжке",
+    rows: { oil: "Вместе с маслом", air: "На пыльных дорогах чаще", cabin: "Или раз в год", cabinAsk: "Есть не в каждой комплектации, уточним", fuel: "Защищает форсунки и насос", trans: "Нужен машинам с автоматом", transCvt: "Нужен машинам с вариатором", transAsk: "Есть не на каждой коробке, уточним" }, book: "по сервисной книжке",
+    whenTruck: (n) => `Какие фильтры нужны ${n}`, approxTruck: "Когда менять фильтры, зависит от нагрузки и дорог. Точные сроки указаны в сервисной книжке машины.",
     approx: "Сроки примерные. Точные указаны в сервисной книжке вашей машины.",
     sure: "Чтобы фильтр точно подошёл", vin: "Не уверены в двигателе? Пришлите VIN-номер: он есть в техпаспорте. По нему менеджер определит вашу комплектацию.", vinBtn: "Подобрать по VIN",
     more: (b) => `Другие модели ${b}`, foot: "Автомобильные фильтры AUTONEED", lang: "Язык / Til", nav: "Путь по сайту",
@@ -192,7 +381,8 @@ const L = {
     ask: "Telegramda narxini so'rash", note: "Mavjudligi va narxini Telegramda aniqlaymiz", msg: (n) => `Assalomu alaykum! ${n} uchun filtrlar kerak. Qaysilari: barchasi.`,
     names: { oil: "Moy filtri", air: "Havo filtri", cabin: "Salon filtri", fuel: "Yoqilg'i filtri", trans: "Transmissiya filtri", diff: "Differensial filtri" },
     when: (n) => `${n} filtrlarini qachon almashtirish kerak`, km: "km",
-    rows: { oil: "Moy bilan birga", air: "Changli yo'llarda tez-tez", cabin: "Yoki yiliga bir marta", cabinAsk: "Har bir komplektatsiyada bo'lmaydi, aniqlaymiz", fuel: "Forsunka va nasosni himoya qiladi", trans: "Avtomat qutili mashinalarga kerak", transCvt: "Variatorli mashinalarga kerak" }, book: "servis daftarchasi bo'yicha",
+    rows: { oil: "Moy bilan birga", air: "Changli yo'llarda tez-tez", cabin: "Yoki yiliga bir marta", cabinAsk: "Har bir komplektatsiyada bo'lmaydi, aniqlaymiz", fuel: "Forsunka va nasosni himoya qiladi", trans: "Avtomat qutili mashinalarga kerak", transCvt: "Variatorli mashinalarga kerak", transAsk: "Har bir qutida bo'lmaydi, aniqlaymiz" }, book: "servis daftarchasi bo'yicha",
+    whenTruck: (n) => `${n} uchun qaysi filtrlar kerak`, approxTruck: "Filtrlarni qachon almashtirish yuk va yo'lga bog'liq. Aniq muddatlar mashinaning servis daftarchasida yozilgan.",
     approx: "Muddatlar taxminiy. Aniq muddatlar mashinangizning servis daftarchasida yozilgan.",
     sure: "Filtr aniq mos kelishi uchun", vin: "Dvigatelga ishonchingiz komil emasmi? VIN raqamini yuboring: u texpasportda bor. Menejer u orqali komplektatsiyani aniqlaydi.", vinBtn: "VIN bo'yicha tanlash",
     more: (b) => `${b}ning boshqa modellari`, foot: "AUTONEED avtomobil filtrlari", lang: "Til / Язык", nav: "Sayt bo'ylab yo'l",
@@ -216,7 +406,8 @@ const TG = index.match(/<svg class="tg-ico"[\s\S]*?<\/svg>/)[0];
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const names = Object.values(win.AN_CARS ? Object.entries(win.AN_CARS).flatMap(([b, m]) => m.map((x) => `${b} ${x}`)) : []);
 
-const fullName = (m, l) => (m.also ? `${m.name} ${L[l].and} ${m.also}` : m.name);
+const loc = (s, l) => (l === "uz" ? s.replace(/КАМАЗ/g, "KAMAZ") : s);
+const fullName = (m, l) => loc(m.also ? `${m.name} ${L[l].and} ${m.also}` : m.name, l);
 const url = (m, l) => `${SITE}${L[l].dir}/${m.slug}/`;
 const engineText = (engine, l) => {
   if (engine === EV) return EV[l];
@@ -227,12 +418,12 @@ const engineText = (engine, l) => {
 };
 
 function page(m, l) {
-  const T = L[l], n = fullName(m, l), short = m.cars[0] + (m.also ? ` / ${m.also}` : ''), parts = PARTS.filter((p) => m.cars.includes(p.car));
+  const T = L[l], n = fullName(m, l), short = loc(m.cars[0], l) + (m.also ? ` / ${m.also}` : ''), parts = PARTS.filter((p) => m.cars.includes(p.car));
   const types = ["oil", "air", "cabin", "fuel", ...(m.auto || parts.some((p) => p.type === "trans") ? ["trans"] : []), ...(parts.some((p) => p.type === "diff") ? ["diff"] : [])];
   const pic = (t) => SVG[t === "diff" ? "trans" : t]();
   const codes = (t) => esc(parts.filter((p) => p.type === t).map((p) => [p.code, p.price].filter(Boolean).join(" · ")).join(", "));
   const row = (t) => `            <button type="button" class="frow${codes(t) ? " has-code" : ""}" data-type="${t}" aria-pressed="false"><span class="frow__i">${pic(t)}</span><span class="frow__t"><b>${T.names[t]}</b><span class="frow__s">${codes(t)}</span></span><span class="frow__c" aria-hidden="true"></span></button>`;
-  const when = types.filter((t) => KM[t]).map((t) => `          <li><span class="mwhen__i">${pic(t)}</span><div><b>${T.names[t]}</b><span>${T.rows[t === "cabin" && m.cabin === "ask" ? "cabinAsk" : t === "trans" && m.cvt ? "transCvt" : t]}</span></div><strong>${(m.book || []).includes(t) ? T.book : `${KM[t].replace(/ /g, "&nbsp;")}&nbsp;${T.km}`}</strong></li>`).join("\n");
+  const when = types.filter((t) => KM[t]).map((t) => `          <li><span class="mwhen__i">${pic(t)}</span><div><b>${T.names[t]}</b><span>${T.rows[t === "cabin" && (m.truck || m.cabin === "ask") ? "cabinAsk" : t === "trans" && (m.truck || m.trans === "ask") ? "transAsk" : t === "trans" && m.cvt ? "transCvt" : t]}</span></div>${m.truck ? "" : `<strong>${(m.book || []).includes(t) ? T.book : `${KM[t].replace(/ /g, "&nbsp;")}&nbsp;${T.km}`}</strong>`}</li>`).join("\n");
   const years = Array.from({ length: new Date().getFullYear() - 1989 }, (_, k) => new Date().getFullYear() - k).map((y) => `<option>${y}</option>`).join("");
   const engines = m.engines.map((e) => `<option${e === EV ? ' data-only="cabin"' : ""}>${engineText(e, l)}</option>`).join("");
   const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -308,11 +499,11 @@ ${types.map(row).join("\n")}
     <section class="mwhen">
       <div class="container mwhen__grid">
         <div>
-          <h2>${T.when(m.short)}</h2>
+          <h2>${(m.truck ? T.whenTruck : T.when)(loc(m.short, l))}</h2>
           <ul class="mwhen__list">
 ${when}
           </ul>
-          <p class="mwhen__note">${T.approx}</p>
+          <p class="mwhen__note">${m.truck ? T.approxTruck : T.approx}</p>
         </div>
         <div class="mtip">
           <h2>${T.sure}</h2>
@@ -328,7 +519,7 @@ ${when}
 
     <section class="mmore">
       <div class="container">
-        <h2>${T.more(m.name.split(" ")[0])}</h2>
+        <h2>${T.more(loc(m.name.split(" ")[0], l))}</h2>
         <div class="fchips">
 ${MODELS.filter((x) => x !== m && x.name.split(" ")[0] === m.name.split(" ")[0]).map((x) => `          <a class="fchip" href="../${x.slug}/">${fullName(x, l)}</a>`).join("\n")}
           <a class="fchip" href="${T.home}#finder">${T.back}</a>
@@ -362,7 +553,7 @@ for (const m of MODELS) {
     const dir = path.join(root, L[l].dir, m.slug), html = page(m, l);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, "index.html"), html);
-    if (l === "uz" && /[А-Яа-яЁё]{3,}/.test(html.replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, "").replace("Til / Язык", ""))) warn.push(`${m.slug}: остался русский текст на узбекской странице`);
+    if (l === "uz" && /[А-Яа-яЁё]{3,}/.test(html.replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, "").replace("Til / Язык", "").replace(/data-cars="[^"]*"/, ""))) warn.push(`${m.slug}: остался русский текст на узбекской странице`);
   }
 }
 PARTS.forEach((p) => names.includes(p.car) || warn.push(`артикул ${p.code}: машины «${p.car}» нет в списке`));

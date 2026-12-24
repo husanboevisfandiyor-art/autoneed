@@ -1002,9 +1002,21 @@ h1 .accent, h2 .accent, .service h2 > span:not(.sw), .faq h2 > span:not(.sw), .t
 /* ссылки на страницы моделей под подбором */
 .fpages { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(245,245,240,.16); }
 .fpages h3 { font-size: 16px; font-weight: 700; color: rgba(245,245,240,.75); }
-.fpages div { display: flex; flex-wrap: wrap; gap: 0 24px; }
-.fpages b { display: flex; align-items: center; width: 92px; min-height: 44px; font-weight: 800; }
-@media (max-width: 560px) { .fpages b { width: 100%; min-height: 0; margin-top: 16px; } }
+.fpb { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 0 16px; }
+.fpb p { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.fpb b { display: flex; align-items: center; min-height: 44px; font-weight: 800; }
+.fpb button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; font: inherit; color: inherit; text-align: left; }
+.fpb i { margin-left: auto; font-style: normal; font-size: 15px; font-weight: 600; color: rgba(245,245,240,.7); }
+.fpb button svg { flex: none; width: 20px; height: 20px; color: var(--gold); transition: transform .3s; }
+.fpb.is-open button svg { transform: rotate(180deg); }
+/* на телефоне марки свёрнуты (кнопки ставит finder.js) */
+@media (max-width: 700px) {
+  .fpb { grid-template-columns: minmax(0, 1fr); }
+  .fpb.is-fold { border-bottom: 1px solid rgba(245,245,240,.14); }
+  .fpb.is-fold:not(.is-open) p { display: none; }
+  .fpb.is-open p { padding-bottom: 12px; }
+}
+@media (min-width: 701px) { .fpb button svg, .fpb i { display: none; } .fpb button { min-height: 44px; pointer-events: none; } }
 .fpages a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(201,162,39,.7); text-underline-offset: 5px; }
 .fpages a:hover { color: var(--gold); }
 @media (max-width: 560px) { .fpages { margin-top: 32px; } }
