@@ -129,6 +129,9 @@ window.AN_PARTS = [
   { car: "Chevrolet Aveo", years: "2005-2011", engine: "1.4", type: "oil", code: "96879797", price: "" },
   { car: "Chevrolet Aveo", years: "2005-2011", engine: "1.2/1.4", type: "fuel", code: "96537170", price: "" },
 
+  { car: "Chevrolet Monza", years: "2019-", engine: "1.0/1.3", type: "oil", code: "24113717", price: "" },
+  { car: "Chevrolet Monza", years: "2019-", engine: "1.0/1.3", type: "air", code: "26694183", price: "" },
+
   { car: "BYD Song Plus DM-i", years: "", engine: "1.5 гибрид", type: "oil", code: "473QA-1017010", price: "" },
   { car: "BYD Song Plus DM-i", years: "", engine: "1.5 гибрид", type: "air", code: "13011363-00", price: "" },
   { car: "BYD Song Plus DM-i", years: "", engine: "1.5 гибрид", type: "cabin", code: "SA2FC-8121211-E1", price: "" },
@@ -146,9 +149,18 @@ window.AN_PARTS = [
   { car: "BYD Qin Plus DM-i", years: "", engine: "1.5 гибрид", type: "air", code: "13011363-00", price: "" },
   { car: "BYD Qin Plus DM-i", years: "", engine: "1.5 гибрид", type: "cabin", code: "HAD-8121211", price: "" },
 
+  { car: "BYD Han DM-i", years: "", engine: "1.5 гибрид", type: "oil", code: "473QA-1017010", price: "" },
+  { car: "BYD Han DM-i", years: "2022-", engine: "", type: "cabin", code: "HCE-8121211F-E1", price: "" },
+
+  { car: "BYD Tang DM-i", years: "", engine: "1.5 гибрид", type: "oil", code: "473QA-1017010", price: "" },
+
   { car: "Kia K5", years: "2020-", engine: "2.5", type: "oil", code: "26350-2S000", price: "" },
   { car: "Kia K5", years: "2020-", engine: "2.0/2.5", type: "air", code: "28113-L1000", price: "" },
   { car: "Kia K5", years: "2020-", engine: "2.0/2.5", type: "cabin", code: "97133-L1000", price: "" },
+
+  { car: "Kia K3", years: "2019-", engine: "1.6", type: "oil", code: "26300-35505", price: "" },
+  { car: "Kia K3", years: "2019-2022", engine: "1.6", type: "air", code: "28113-F2000", price: "" },
+  { car: "Kia K3", years: "2019-2022", engine: "", type: "cabin", code: "97133-F2000", price: "" },
 
   { car: "Kia Sportage", years: "2022-", engine: "2.0/2.5", type: "air", code: "28113-N9000", price: "" },
   { car: "Kia Sportage", years: "2016-2021", engine: "2.0", type: "air", code: "28113-D3300", price: "" },
@@ -163,6 +175,9 @@ window.AN_PARTS = [
   { car: "Kia Seltos", years: "2020-", engine: "1.6/2.0", type: "oil", code: "26300-35505", price: "" },
   { car: "Kia Seltos", years: "2021-", engine: "2.0", type: "air", code: "28113-Q5000", price: "" },
 
+  { car: "Kia Sonet", years: "2020-", engine: "1.5", type: "oil", code: "26350-2M000", price: "" },
+  { car: "Kia Sonet", years: "2024-", engine: "1.5", type: "air", code: "28113-Q5000", price: "" },
+
   { car: "Kia Carnival", years: "2021-", engine: "3.5", type: "oil", code: "26320-3N000", price: "" },
   { car: "Kia Carnival", years: "2021-", engine: "3.5", type: "air", code: "28113-L1000", price: "" },
   { car: "Kia Carnival", years: "2021-", engine: "3.5", type: "cabin", code: "97133-R0000", price: "" },
@@ -174,6 +189,13 @@ window.AN_PARTS = [
   { car: "Kia Rio", years: "2011-2023", engine: "1.4/1.6", type: "oil", code: "26300-35505", price: "" },
   { car: "Kia Rio", years: "2011-2017", engine: "1.4/1.6", type: "air", code: "28113-1R100", price: "" },
   { car: "Kia Rio", years: "2011-2017", engine: "1.4/1.6", type: "cabin", code: "97133-4L000", price: "" },
+
+  { car: "Kia K8", years: "2021-", engine: "2.5", type: "oil", code: "26350-2S000", price: "" },
+  { car: "Kia K8", years: "2021-", engine: "3.5", type: "oil", code: "26320-3N000", price: "" },
+  { car: "Kia K8", years: "2021-", engine: "1.6 гибрид", type: "oil", code: "26350-2M000", price: "" },
+  { car: "Kia K8", years: "2021-", engine: "2.5/3.5", type: "air", code: "28113-L1000", price: "" },
+  { car: "Kia K8", years: "2021-", engine: "1.6 гибрид", type: "air", code: "28113-L5100", price: "" },
+  { car: "Kia K8", years: "2021-", engine: "", type: "cabin", code: "97133-L1100", price: "" },
 
   { car: "Kia Bongo", years: "2012-", engine: "2.5 дизель", type: "oil", code: "26330-4X000", price: "" },
 
@@ -200,6 +222,9 @@ window.AN_PARTS = [
   { car: "Hyundai Creta", years: "2016-2021", engine: "1.6/2.0", type: "oil", code: "26300-35505", price: "" },
   { car: "Hyundai Creta", years: "2016-2021", engine: "1.6/2.0", type: "air", code: "28113-M4000", price: "" },
   { car: "Hyundai Creta", years: "2016-2021", engine: "1.6/2.0", type: "cabin", code: "97133-D1000", price: "" },
+
+  { car: "Hyundai Mufasa", years: "2023-", engine: "2.0", type: "oil", code: "26350-2J001", price: "" },
+  { car: "Hyundai Mufasa", years: "2023-", engine: "2.0", type: "air", code: "28113-L4400", price: "" },
 
   { car: "Hyundai Accent", years: "2011-2017", engine: "1.4/1.6", type: "oil", code: "26300-35505", price: "" },
   { car: "Hyundai Accent", years: "2011-2017", engine: "1.4/1.6", type: "air", code: "28113-1R100", price: "" },
@@ -261,6 +286,20 @@ window.AN_PARTS = [
 
   { car: "Lexus ES", years: "2007-", engine: "3.5", type: "oil", code: "04152-YZZA1", price: "" },
 
+  { car: "Lexus LS", years: "2007-2017", engine: "4.6", type: "oil", code: "04152-YZZA5", price: "" },
+  { car: "Lexus LS", years: "2001-2006", engine: "4.3", type: "oil", code: "90915-YZZD3", price: "" },
+  { car: "Lexus LS", years: "2007-2017", engine: "4.6", type: "cabin", code: "87139-50100", price: "" },
+  { car: "Lexus LS", years: "2018-2024", engine: "3.4", type: "cabin", code: "87139-50110", price: "" },
+
+  { car: "Lexus IS", years: "2006-2020", engine: "2.5/3.5", type: "oil", code: "04152-YZZA1", price: "" },
+  { car: "Lexus IS", years: "2015-2020", engine: "2.0", type: "oil", code: "04152-YZZA1", price: "" },
+  { car: "Lexus IS", years: "2006-2013", engine: "2.5/3.5", type: "air", code: "17801-31110", price: "" },
+  { car: "Lexus IS", years: "2006-2013", engine: "", type: "cabin", code: "87139-50100", price: "" },
+
+  { car: "Isuzu NMR", years: "", engine: "3.0", type: "oil", code: "8-98018858-0", price: "" },
+  { car: "Isuzu NMR", years: "", engine: "3.0", type: "air", code: "8-97062294-0", price: "" },
+  { car: "Isuzu NMR", years: "", engine: "3.0", type: "fuel", code: "8-98037011-0", price: "" },
+
   { car: "Isuzu NPR", years: "", engine: "4.6/5.2", type: "oil", code: "8-97096777-0", price: "" },
   { car: "Isuzu NPR", years: "", engine: "5.2", type: "air", code: "8-97062294-0", price: "" },
 
@@ -288,6 +327,10 @@ window.AN_PARTS = [
   { car: "КАМАЗ 43118", years: "", engine: "10.8/11.8", type: "oil", code: "7405.1012040", price: "" },
   { car: "КАМАЗ 43118", years: "", engine: "10.8/11.8", type: "air", code: "7405.1109560", price: "" },
 
+  { car: "КАМАЗ 5320", years: "", engine: "10.8", type: "oil", code: "740.1012040", price: "" },
+  { car: "КАМАЗ 5320", years: "", engine: "10.8", type: "air", code: "740.1109560", price: "" },
+  { car: "КАМАЗ 5320", years: "", engine: "10.8", type: "fuel", code: "740.1117040", price: "" },
+
   { car: "КАМАЗ 5490", years: "", engine: "12.0", type: "oil", code: "000 180 29 09", price: "" },
 
   { car: "КАМАЗ 6520", years: "", engine: "11.8", type: "oil", code: "7405.1012040", price: "" },
@@ -308,6 +351,9 @@ window.AN_PARTS = [
   { car: "Daewoo Nexia", years: "", engine: "1.5", type: "fuel", code: "96130396", price: "" },
   { car: "Daewoo Nexia", years: "2008-2016", engine: "1.6", type: "fuel", code: "96444649", price: "" },
 
+  { car: "Daewoo Tico", years: "", engine: "0.8", type: "oil", code: "94599006", price: "" },
+  { car: "Daewoo Tico", years: "", engine: "0.8", type: "air", code: "13780A78B00", price: "" },
+
   { car: "Volkswagen Polo", years: "2010-2015", engine: "1.6", type: "oil", code: "03C115561H", price: "" },
   { car: "Volkswagen Polo", years: "2016-", engine: "1.6", type: "oil", code: "04E115561H", price: "" },
   { car: "Volkswagen Polo", years: "2016-", engine: "1.6", type: "air", code: "04E129620A", price: "" },
@@ -316,6 +362,11 @@ window.AN_PARTS = [
   { car: "Volkswagen Jetta", years: "2016-", engine: "1.4", type: "oil", code: "04E115561H", price: "" },
   { car: "Volkswagen Jetta", years: "2016-2018", engine: "1.4", type: "air", code: "04E129620", price: "" },
   { car: "Volkswagen Jetta", years: "2019-", engine: "", type: "cabin", code: "5Q0819653", price: "" },
+
+  { car: "Volkswagen Passat", years: "2015-2023", engine: "1.4", type: "oil", code: "04E115561H", price: "" },
+  { car: "Volkswagen Passat", years: "2015-2023", engine: "1.8/2.0", type: "oil", code: "06L115562B", price: "" },
+  { car: "Volkswagen Passat", years: "2015-2023", engine: "1.4", type: "air", code: "04E129620", price: "" },
+  { car: "Volkswagen Passat", years: "2015-2023", engine: "", type: "cabin", code: "5Q0819653", price: "" },
 
   { car: "Volkswagen Golf", years: "2013-2020", engine: "1.2/1.4", type: "oil", code: "04E115561H", price: "" },
   { car: "Volkswagen Golf", years: "2013-2020", engine: "1.2/1.4", type: "air", code: "04E129620", price: "" },
@@ -342,6 +393,9 @@ window.AN_PARTS = [
   { car: "Mercedes-Benz E-Class", years: "2012-2016", engine: "3.0/3.5", type: "oil", code: "276 180 00 09", price: "" },
   { car: "Mercedes-Benz E-Class", years: "2016-2023", engine: "", type: "cabin", code: "205 835 01 47", price: "" },
 
+  { car: "Mercedes-Benz S-Class", years: "2014-2017", engine: "3.0/4.7", type: "oil", code: "276 180 00 09", price: "" },
+  { car: "Mercedes-Benz S-Class", years: "2014-2020", engine: "", type: "cabin", code: "222 830 03 18", price: "" },
+
   { car: "Mercedes-Benz GLC", years: "2015-2022", engine: "2.0", type: "oil", code: "270 180 01 09", price: "" },
   { car: "Mercedes-Benz GLC", years: "2015-2022", engine: "", type: "cabin", code: "205 835 01 47", price: "" },
 
@@ -353,6 +407,10 @@ window.AN_PARTS = [
   { car: "Mercedes-Benz Sprinter", years: "2009-2018", engine: "2.1 дизель", type: "oil", code: "651 180 01 09", price: "" },
   { car: "Mercedes-Benz Sprinter", years: "2009-2018", engine: "2.1 дизель", type: "air", code: "000 090 37 51", price: "" },
   { car: "Mercedes-Benz Sprinter", years: "2009-2018", engine: "", type: "cabin", code: "906 830 03 18", price: "" },
+
+  { car: "Mercedes-Benz Actros", years: "2011-", engine: "12.8", type: "oil", code: "472 180 01 09", price: "" },
+  { car: "Mercedes-Benz Actros", years: "2003-2012", engine: "11.9", type: "oil", code: "541 180 02 09", price: "" },
+  { car: "Mercedes-Benz Actros", years: "2003-2012", engine: "11.9", type: "fuel", code: "541 090 01 51", price: "" },
 
   { car: "Mercedes-Benz Axor", years: "", engine: "12.0", type: "oil", code: "000 180 29 09", price: "" },
 
