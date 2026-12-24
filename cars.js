@@ -201,9 +201,11 @@ window.AN_PARTS = [
 
   { car: "BYD Han DM-i", years: "", engine: "1.5 гибрид", type: "oil", code: "473QA-1017010", price: "" },
   { car: "BYD Han DM-i", years: "2022-", engine: "", type: "cabin", code: "HCE-8121211F-E1", price: "" },
+  { car: "BYD Han DM-i", years: "2022-", engine: "1.5 гибрид", type: "air", code: "13708293-00", price: "" },
 
   { car: "BYD Tang DM-i", years: "", engine: "1.5 гибрид", type: "oil", code: "473QA-1017010", price: "" },
   { car: "BYD Tang DM-i", years: "", engine: "1.5 гибрид", type: "cabin", code: "ST-8121211E-E1", price: "" },
+  { car: "BYD Tang DM-i", years: "2021-", engine: "1.5 гибрид", type: "air", code: "TA5-1109210", price: "" },
 
   { car: "Kia K5", years: "2020-", engine: "2.5", type: "oil", code: "26350-2S000", price: "" },
   { car: "Kia K5", years: "2020-", engine: "2.0/2.5", type: "air", code: "28113-L1000", price: "" },
@@ -229,6 +231,7 @@ window.AN_PARTS = [
   { car: "Kia Sorento", years: "2021-", engine: "2.5", type: "fuel", code: "31112-L1000", price: "" },
   { car: "Kia Sorento", years: "2010-2018", engine: "2.4", type: "trans", code: "46321-26000", price: "", gear: "автомат" },
   { car: "Kia Sorento", years: "2021-", engine: "2.5", type: "trans", code: "46321-4G350", price: "", gear: "автомат", not: "турбо" },
+  { car: "Kia Sorento", years: "2021-", engine: "2.5", type: "air", code: "28113-L1000", price: "" },
 
   { car: "Kia Seltos", years: "2020-", engine: "1.6/2.0", type: "oil", code: "26300-35505", price: "" },
   { car: "Kia Seltos", years: "2021-", engine: "2.0", type: "air", code: "28113-Q5000", price: "" },
@@ -272,6 +275,7 @@ window.AN_PARTS = [
   { car: "Kia Bongo", years: "2012-", engine: "2.5 дизель", type: "oil", code: "26330-4X000", price: "" },
   { car: "Kia Bongo", years: "2012-", engine: "2.5 дизель", type: "fuel", code: "31922-4H001", price: "" },
   { car: "Kia Bongo", years: "2004-", engine: "", type: "cabin", code: "97619-4E000", price: "" },
+  { car: "Kia Bongo", years: "2008-", engine: "2.5/2.9 дизель", type: "air", code: "28113-4E500", price: "" },
 
   { car: "Hyundai Sonata", years: "2020-", engine: "2.5", type: "oil", code: "26350-2S000", price: "" },
   { car: "Hyundai Sonata", years: "2020-", engine: "2.0/2.5", type: "air", code: "28113-L1000", price: "" },
@@ -437,6 +441,11 @@ window.AN_PARTS = [
   { car: "Lexus NX", years: "2018-2021", engine: "2.0", type: "fuel", code: "77024-78040", price: "", box: "NX 300" },
   { car: "Lexus NX", years: "2015-2017", engine: "2.5 гибрид", type: "fuel", code: "77024-78020", price: "", box: "NX 300h" },
   { car: "Lexus NX", years: "2018-2021", engine: "2.5 гибрид", type: "fuel", code: "77024-78040", price: "", box: "NX 300h" },
+  { car: "Lexus NX", years: "2015-2017", engine: "2.0", type: "air", code: "17801-0P051", price: "", box: "NX 200t" },
+  { car: "Lexus NX", years: "2018-2021", engine: "2.0", type: "air", code: "17801-0P051", price: "", box: "NX 300" },
+  { car: "Lexus NX", years: "2015-2021", engine: "2.5 гибрид", type: "air", code: "17801-37021", price: "", box: "NX 300h" },
+  { car: "Lexus NX", years: "2022-", engine: "2.4/2.5", type: "air", code: "17801-F0050", price: "" },
+  { car: "Lexus NX", years: "2022-", engine: "2.5 гибрид", type: "air", code: "17801-77050", price: "", box: "NX 350h" },
 
   { car: "Lexus ES", years: "2007-", engine: "3.5", type: "oil", code: "04152-YZZA1", price: "" },
   { car: "Lexus ES", years: "2013-2018", engine: "3.5", type: "air", code: "17801-YZZ11", price: "" },
@@ -491,6 +500,7 @@ window.AN_PARTS = [
   { car: "Isuzu FVR", years: "", engine: "7.8", type: "oil", code: "1-13240232-1", price: "" },
   { car: "Isuzu FVR", years: "", engine: "7.8", type: "fuel", code: "8-98037011-0", price: "" },
   { car: "Isuzu FVR", years: "2007-", engine: "", type: "cabin", code: "8-98025006-1", price: "" },
+  { car: "Isuzu FVR", years: "", engine: "7.8", type: "air", code: "8-98071423-0", price: "" },
 
   { car: "Isuzu D-Max", years: "2012-2019", engine: "3.0 дизель", type: "oil", code: "8-98165071-0", price: "" },
   { car: "Isuzu D-Max", years: "2012-2019", engine: "3.0 дизель", type: "air", code: "8-98140265-0", price: "" },
@@ -514,9 +524,15 @@ window.AN_PARTS = [
 
   { car: "MAN TGM", years: "", engine: "6.9", type: "fuel", code: "51.12503-0063", price: "" },
   { car: "MAN TGM", years: "", engine: "", type: "cabin", code: "81.61910-0018", price: "" },
+  { car: "MAN TGM", years: "", engine: "", type: "air", code: "81.08405-0022", price: "", box: "корпус MANN Piclon" },
+  { car: "MAN TGM", years: "", engine: "", type: "air", code: "81.08405-0018", price: "", box: "корпус Mahle" },
+  { car: "MAN TGM", years: "2012-", engine: "", type: "air", code: "81.08405-0031", price: "", box: "Евро-6" },
 
   { car: "MAN TGL", years: "", engine: "4.6/6.9", type: "fuel", code: "51.12503-0063", price: "" },
   { car: "MAN TGL", years: "", engine: "", type: "cabin", code: "81.61910-0018", price: "" },
+  { car: "MAN TGL", years: "", engine: "", type: "air", code: "81.08405-0022", price: "", box: "корпус MANN Piclon" },
+  { car: "MAN TGL", years: "", engine: "", type: "air", code: "81.08405-0018", price: "", box: "корпус Mahle" },
+  { car: "MAN TGL", years: "2012-", engine: "", type: "air", code: "81.08405-0031", price: "", box: "Евро-6" },
 
   { car: "MAN TGA", years: "", engine: "10.5/12.4", type: "oil", code: "51.05504-0122", price: "" },
   { car: "MAN TGA", years: "", engine: "", type: "air", code: "81.08405-0021", price: "" },
@@ -541,11 +557,13 @@ window.AN_PARTS = [
   { car: "КАМАЗ 5490", years: "", engine: "12.0", type: "oil", code: "000 180 29 09", price: "" },
   { car: "КАМАЗ 5490", years: "", engine: "12.0", type: "cabin", code: "940 835 00 47", price: "" },
   { car: "КАМАЗ 5490", years: "", engine: "12.0", type: "fuel", code: "541 090 01 51", price: "" },
+  { car: "КАМАЗ 5490", years: "", engine: "12.0", type: "air", code: "4592057534", price: "" },
 
   { car: "КАМАЗ 6520", years: "", engine: "11.8", type: "oil", code: "7405.1012040", price: "" },
   { car: "КАМАЗ 6520", years: "", engine: "11.8", type: "fuel", code: "740.1117040", price: "" },
   { car: "КАМАЗ 6520", years: "", engine: "", type: "trans", code: "0501.318.802", price: "", box: "ZF" },
   { car: "КАМАЗ 6520", years: "", engine: "", type: "cabin", code: "5320-8101294", price: "" },
+  { car: "КАМАЗ 6520", years: "", engine: "11.8", type: "air", code: "721.1109560-10", price: "", box: "Евро-2" },
 
   { car: "КАМАЗ 65115", years: "", engine: "10.8/11.8", type: "oil", code: "7405.1012040", price: "" },
   { car: "КАМАЗ 65115", years: "", engine: "6.7", type: "oil", code: "LF16015", price: "" },
@@ -635,6 +653,7 @@ window.AN_PARTS = [
   { car: "Volkswagen Caddy", years: "2011-2020", engine: "1.2/1.4/1.6", type: "fuel", code: "1K0201051K", price: "" },
   { car: "Volkswagen Caddy", years: "2010-2020", engine: "2.0 дизель", type: "trans", code: "02E 305 051 C", price: "", gear: "робот" },
   { car: "Volkswagen Caddy", years: "2010-2015", engine: "", type: "diff", code: "0BR 525 558", price: "", box: "haldex" },
+  { car: "Volkswagen Caddy", years: "2010-2015", engine: "1.6/2.0 дизель", type: "air", code: "1K0129620D", price: "" },
 
   { car: "Volkswagen Transporter", years: "2010-2019", engine: "2.0 дизель", type: "oil", code: "03L115562", price: "" },
   { car: "Volkswagen Transporter", years: "2003-2019", engine: "1.9/2.0/2.5 дизель", type: "air", code: "7H0129620A", price: "" },
@@ -688,6 +707,8 @@ window.AN_PARTS = [
   { car: "Mercedes-Benz Vito", years: "2010-2014", engine: "2.1 дизель", type: "fuel", code: "651 090 28 52", price: "" },
   { car: "Mercedes-Benz Vito", years: "2015-2023", engine: "2.1 дизель", type: "fuel", code: "651 090 29 52", price: "" },
   { car: "Mercedes-Benz Vito", years: "2003-2014", engine: "2.1/3.0 дизель", type: "trans", code: "140 277 00 95", price: "", gear: "автомат" },
+  { car: "Mercedes-Benz Vito", years: "2010-2014", engine: "2.1 дизель", type: "air", code: "000 090 38 51", price: "" },
+  { car: "Mercedes-Benz Vito", years: "2015-2019", engine: "2.1 дизель", type: "air", code: "651 090 00 51", price: "" },
 
   { car: "Mercedes-Benz Sprinter", years: "2006-2018", engine: "3.0 дизель", type: "oil", code: "642 180 00 09", price: "" },
   { car: "Mercedes-Benz Sprinter", years: "2009-2018", engine: "2.1 дизель", type: "oil", code: "651 180 01 09", price: "" },
@@ -742,8 +763,8 @@ window.AN_CODES = (cars, type, engine, year) => {
     return !seen.has(key) && seen.add(key);
   });
 };
-// box — тип коробки, если у одной машины они бывают разные: 6T30, 5 (ступеней), ZF… Ещё бывает муфта (haldex), страна сборки или точная модель (NX 200t)
-window.AN_BOX = (b, uz) => (/^\d$/.test(b) ? (uz ? b + " pog'onali" : b + " ступеней") : b === "haldex" ? (uz ? "faqat 4Motion, Haldex muftasi" : "только 4Motion, муфта Haldex") : b === "интардер" ? (uz ? "intarderli" : "с интардером") : /^сборка /.test(b) ? (uz ? { США: "AQShda", Япония: "Yaponiyada", Канада: "Kanadada" }[b.slice(7)] + " yig'ilgan" : b) : /^[A-Z]+ \d/.test(b) ? b : uz ? b + " quti" : "коробка " + b);
+// box — тип коробки, если у одной машины они бывают разные: 6T30, 5 (ступеней), ZF… Ещё бывает муфта (haldex), страна сборки, корпус фильтра, норма Евро или точная модель (NX 200t)
+window.AN_BOX = (b, uz) => (/^\d$/.test(b) ? (uz ? b + " pog'onali" : b + " ступеней") : b === "haldex" ? (uz ? "faqat 4Motion, Haldex muftasi" : "только 4Motion, муфта Haldex") : b === "интардер" ? (uz ? "intarderli" : "с интардером") : /^сборка /.test(b) ? (uz ? { США: "AQShda", Япония: "Yaponiyada", Канада: "Kanadada" }[b.slice(7)] + " yig'ilgan" : b) : /^Евро-/.test(b) ? (uz ? b.replace("Евро", "Yevro") : b) : /^корпус /.test(b) ? (uz ? b.slice(7) + " korpusi" : b) : /^[A-Z]+ \d/.test(b) ? b : uz ? b + " quti" : "коробка " + b);
 window.AN_LABEL = (p, engine, year, uz) => {
   const from = p.years.endsWith("-") ? (uz ? p.years.slice(0, 4) + " yildan" : "с " + p.years.slice(0, 4)) : p.years.replace("-", "–");
   const who = [!engine && p.engine.replace(/\//g, " / ").replace(/дизель|гибрид/, (w) => (uz ? { дизель: "dizel", гибрид: "gibrid" }[w] : w)), p.gear && !window.AN_GEAR(engine) && (uz ? { автомат: "avtomat", вариатор: "variator", робот: "robot" }[p.gear] : p.gear), p.box && window.AN_BOX(p.box, uz), !+year && from].filter(Boolean).join(", ");
