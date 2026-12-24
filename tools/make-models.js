@@ -16,7 +16,7 @@ const SITE = "https://husanboevisfandiyor-art.github.io/autoneed/";
 
 const MT = { ru: "механика", uz: "mexanika" }, AT = { ru: "автомат", uz: "avtomat" }, TURBO = { ru: "турбо", uz: "turbo" };
 const CVT = { ru: "вариатор", uz: "variator" }, HYBRID = { ru: "гибрид DM-i", uz: "gibrid DM-i" }, EV = { ru: "Электромобиль", uz: "Elektromobil" };
-const HEV = { ru: "гибрид", uz: "gibrid" }, DIESEL = { ru: "дизель", uz: "dizel" };
+const HEV = { ru: "гибрид", uz: "gibrid" }, DIESEL = { ru: "дизель", uz: "dizel" }, LPG = { ru: "газ", uz: "gaz" };
 // cars — как машина называется в cars.js; engines — [объём, коробка]; auto — бывает ли автомат; cabin: "ask" — салонный есть не у всех
 // book — фильтры, по которым срок не пишем, а отправляем к сервисной книжке; EV вместо двигателя — электромобиль, ему нужен только салонный
 const MODELS = [
@@ -127,6 +127,14 @@ const MODELS = [
     engines: [["3.5", AT], ["2.2", null, DIESEL]],
     tip: { ru: "Staria от официальных дилеров бензиновая: 3.5 и автомат. Машины, привезённые из Кореи, часто дизельные, 2.2. Фильтры у бензиновой и дизельной разные.",
       uz: "Rasmiy dilerlardagi Staria benzinli: 3.5 va avtomat. Koreyadan keltirilgan mashinalar ko'pincha dizel, 2.2. Benzinli va dizel mashinaning filtrlari har xil." } },
+  { slug: "hyundai-accent", cars: ["Hyundai Accent"], name: "Hyundai Accent", short: "Accent", auto: true,
+    engines: [["1.6", AT], ["1.6", MT], ["1.4", AT], ["1.4", MT], ["1.5"]],
+    tip: { ru: "У Accent прошлых поколений двигатель 1.4 или 1.6, у новых — 1.5. Модель выпускают с девяностых, поэтому вместе с объёмом укажите год.",
+      uz: "Avvalgi avlod Accentlarda 1.4 yoki 1.6 dvigatel, yangilarida esa 1.5. Model to'qsoninchi yillardan beri chiqadi, shuning uchun hajmi bilan birga yilini ham ko'rsating." } },
+  { slug: "hyundai-porter", cars: ["Hyundai Porter"], name: "Hyundai Porter", short: "Porter", auto: true, cabin: "ask", book: ["fuel"],
+    engines: [["2.5", MT, DIESEL], ["2.5", AT, DIESEL], ["2.5", MT, LPG]],
+    tip: { ru: "Porter чаще всего дизельный, 2.5. Самые новые корейские Porter ездят на газе, и мотор у них другой. Напишите год и топливо. Если машина каждый день возит груз по пыльным дорогам, проверяйте воздушный фильтр чаще.",
+      uz: "Porter ko'pincha dizel, 2.5. Eng yangi koreys Porterlari gazda yuradi, ularning motori boshqa. Yilini va yoqilg'isini yozing. Mashina har kuni changli yo'lda yuk tashisa, havo filtrini tez-tez tekshiring." } },
 
   { slug: "toyota-camry", cars: ["Toyota Camry"], name: "Toyota Camry", short: "Camry", auto: true, book: ["fuel"],
     engines: [["2.5", HEV], ["2.5", AT], ["3.5", AT], ["2.0"]],
@@ -148,6 +156,14 @@ const MODELS = [
     engines: [["2.4", AT, TURBO], ["2.7"], ["4.0"], ["2.8", null, DIESEL]],
     tip: { ru: "У нового Prado 250 двигатель 2.4 с турбиной. У Prado 150 чаще 2.7 или 4.0, есть и дизель 2.8. Год выпуска сразу подскажет, какой у вас Prado.",
       uz: "Yangi Prado 250da turbinali 2.4 dvigatel. Prado 150da ko'proq 2.7 yoki 4.0, 2.8 dizel ham bor. Ishlab chiqarilgan yili qaysi Prado ekanini darhol ko'rsatadi." } },
+  { slug: "toyota-highlander", cars: ["Toyota Highlander"], name: "Toyota Highlander", short: "Highlander", auto: true, book: ["fuel"],
+    engines: [["3.5", AT], ["2.5", HEV], ["2.4", null, TURBO], ["2.7"]],
+    tip: { ru: "Highlander бывает с обычным мотором 3.5, гибридом 2.5 и 2.4 с турбиной. У машин постарше встречается 2.7. Напишите, гибрид у вас или нет, и укажите год.",
+      uz: "Highlander oddiy 3.5 motor, 2.5 gibrid va turbinali 2.4 bilan bo'ladi. Eskiroq mashinalarda 2.7 uchraydi. Mashinangiz gibridmi yoki yo'qmi, yozing va yilini ko'rsating." } },
+  { slug: "toyota-hilux", cars: ["Toyota Hilux"], name: "Toyota Hilux", short: "Hilux", auto: true, book: ["fuel"],
+    engines: [["2.7"], ["2.4", null, DIESEL], ["2.8", null, DIESEL], ["4.0"]],
+    tip: { ru: "Hilux бывает бензиновым, 2.7 или 4.0, и дизельным, 2.4 или 2.8. Фильтры у них разные. Если часто ездите по пыли и бездорожью, проверяйте воздушный фильтр чаще.",
+      uz: "Hilux benzinli, 2.7 yoki 4.0, va dizel, 2.4 yoki 2.8, bo'ladi. Ularning filtrlari har xil. Chang va yo'lsiz joylarda ko'p yursangiz, havo filtrini tez-tez tekshiring." } },
 ];
 
 const L = {
